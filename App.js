@@ -9,6 +9,7 @@ import {
   LogBox,
   Modal,
   Platform,
+  RefreshControl,
   SafeAreaView,
   ScrollView,
   StatusBar as RNStatusBar,
@@ -509,6 +510,53 @@ function buildProgresWhatsAppReport(studentName, records) {
   return lines.join('\n');
 }
 
+function formatJamSekarang() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+function canonicalizeMinggu(rawValue) {
+  const clean = normalizeText(rawValue).trim();
+  if (!clean) return 'Minggu Lainnya';
+  const match = clean.match(/^(?:minggu|pekan)?\s*([1-4])$/i);
+  if (match) {
+    return `Minggu ${match[1]}`;
+  }
+  return clean;
+}
+
+function getMingguSortRank(label) {
+  const idx = MINGGU_OPTIONS.indexOf(label);
+  return idx >= 0 ? idx : 99;
+}
+
+function groupKurikulumByMinggu(items) {
+  const map = {};
+  MINGGU_OPTIONS.forEach((mg) => {
+    map[mg] = [];
+  });
+  const extraOrder = [];
+
+  (items || []).forEach((item) => {
+    const key = canonicalizeMinggu(item.Minggu);
+    if (!map[key]) {
+      map[key] = [];
+      extraOrder.push(key);
+    }
+    map[key].push(item);
+  });
+
+  const orderedKeys = [...MINGGU_OPTIONS, ...extraOrder];
+  return orderedKeys
+    .filter((key) => map[key] && map[key].length > 0)
+    .map((key) => ({
+      minggu: key,
+      items: map[key],
+    }));
+}
+
 function PaperCard({
   children,
   variant = 'ivory',
@@ -524,7 +572,7 @@ function PaperCard({
       : COLORS.ivory;
 
   return (
-    <View style={styles.paperWrap}>
+    <View style={[styles.paperWrap, showTape && styles.paperWrapWithTape]}>
       <View style={[styles.paperBackLayer, { backgroundColor: layerColor }]} />
       <View style={[styles.paperFrontCard, { backgroundColor: cardBg }, style]}>
         {showTape && <View style={styles.washiTape} />}
@@ -652,6 +700,7 @@ export default function App() {
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizFinished, setQuizFinished] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState('');
 
   const starPulse = useRef(new Animated.Value(1)).current;
   const certScale = useRef(new Animated.Value(1)).current;
@@ -686,6 +735,7 @@ export default function App() {
       setKurikulumList(data.kurikulum);
       setProgresList(data.progres);
       setSaranList(data.saran);
+      setLastSyncedAt(formatJamSekarang());
 
       const activeUser = currentUserRef.current;
       if (activeUser && activeUser.Kode_Masuk) {
@@ -1216,9 +1266,20 @@ export default function App() {
     });
     return Object.keys(map).map((bulan) => ({
       bulan,
-      items: map[bulan],
+      items: [...map[bulan]].sort(
+        (a, b) =>
+          getMingguSortRank(canonicalizeMinggu(a.Minggu)) -
+          getMingguSortRank(canonicalizeMinggu(b.Minggu))
+      ),
     }));
   }, [visibleKurikulum]);
+
+  useEffect(() => {
+    if (isWaliSekolah && activeTab === 'kurikulum') {
+      setActiveTab('beranda');
+      setSelectedBulan(null);
+    }
+  }, [isWaliSekolah, activeTab]);
 
   /* Filtered Progres based on Role */
   const visibleProgres = useMemo(() => {
@@ -1495,6 +1556,29 @@ export default function App() {
                 resizeMode="contain"
               />
             </View>
+            <TouchableOpacity
+              style={styles.headerRefreshBtn}
+              activeOpacity={0.8}
+              disabled={syncingData}
+              onPress={refreshLiveData}
+              accessibilityLabel="Segarkan data Google Sheets"
+            >
+              {syncingData ? (
+                <>
+                  <ActivityIndicator size="small" color={COLORS.ivory} />
+                  <Text style={[styles.headerRefreshText, fonts.sansBold]}>
+                    Memuat
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <Ionicons name="refresh" size={16} color={COLORS.ivory} />
+                  <Text style={[styles.headerRefreshText, fonts.sansBold]}>
+                    Segarkan
+                  </Text>
+                </>
+              )}
+            </TouchableOpacity>
           </View>
         </View>
       );
@@ -1553,7 +1637,11 @@ export default function App() {
                   <Text style={[styles.heroGreetingText, fonts.sansRegular]}>
                     {isAdmin
                       ? 'Terhubung real-time ke Google Sheets untuk mencatat kurikulum, progres murid, & kotak saran.'
-                      : `Pantau kurikulum belajar serta perkembangan ananda ${
+                      : isWaliSekolah
+                      ? `Pantau progres belajar ananda ${
+                          currentUser.Nama_Anak || ''
+                        } sesuai materi dari sekolah asal.`
+                      : `Pantau kurikulum khusus Saktah Tarbiyah serta perkembangan ananda ${
                           currentUser.Nama_Anak || ''
                         } secara langsung.`}
                   </Text>
@@ -1570,7 +1658,7 @@ export default function App() {
         title: selectedBulan ? `Kurikulum • ${selectedBulan}` : 'Kurikulum Bulanan',
         subtitle: isAdmin
           ? 'Kelola materi mingguan (Admin)'
-          : 'Daftar materi belajar (Mode Baca)',
+          : 'Kurikulum Khusus Saktah Tarbiyah',
         icon: 'layers-outline',
       },
       progres: {
@@ -1592,7 +1680,11 @@ export default function App() {
         subtitle: 'Kartu Lipat Doa & Kuis Bintang Ceria',
         icon: 'sparkles-outline',
       },
-    }[activeTab];
+    }[activeTab] || {
+      title: 'Saktah Tarbiyah',
+      subtitle: 'Ruang Tumbuh & Belajar yang Tenang',
+      icon: 'leaf-outline',
+    };
 
     return (
       <View
@@ -1620,11 +1712,22 @@ export default function App() {
             activeOpacity={0.8}
             disabled={syncingData}
             onPress={refreshLiveData}
+            accessibilityLabel="Segarkan data Google Sheets"
           >
             {syncingData ? (
-              <ActivityIndicator size="small" color={COLORS.ivory} />
+              <>
+                <ActivityIndicator size="small" color={COLORS.ivory} />
+                <Text style={[styles.headerRefreshText, fonts.sansBold]}>
+                  Memuat
+                </Text>
+              </>
             ) : (
-              <Ionicons name="refresh" size={18} color={COLORS.ivory} />
+              <>
+                <Ionicons name="refresh" size={16} color={COLORS.ivory} />
+                <Text style={[styles.headerRefreshText, fonts.sansBold]}>
+                  Segarkan
+                </Text>
+              </>
             )}
           </TouchableOpacity>
         </View>
@@ -1633,32 +1736,54 @@ export default function App() {
   };
 
   const renderSyncBanner = () => {
-    if (!syncError) return null;
+    if (!syncingData && !syncError) return null;
     return (
-      <PaperCard variant="ivory" layerColor={COLORS.dangerText}>
-        <View style={styles.syncErrorRow}>
-          <Ionicons
-            name="cloud-offline-outline"
-            size={20}
-            color={COLORS.dangerText}
-          />
-          <View style={styles.flexOne}>
-            <Text style={[styles.syncErrorTitle, fonts.sansBold]}>
-              Koneksi Google Sheets Terkendala
-            </Text>
-            <Text style={[styles.syncErrorDesc, fonts.sansRegular]}>
-              {syncError}
-            </Text>
-          </View>
-          <TouchableOpacity
-            style={styles.syncRetryBtn}
-            activeOpacity={0.8}
-            onPress={refreshLiveData}
-          >
-            <Text style={[styles.syncRetryText, fonts.sansBold]}>Coba Lagi</Text>
-          </TouchableOpacity>
-        </View>
-      </PaperCard>
+      <>
+        {syncingData && (
+          <PaperCard variant="sage" layerColor={COLORS.forest}>
+            <View style={styles.syncLoadingRow}>
+              <ActivityIndicator size="small" color={COLORS.forest} />
+              <View style={styles.flexOne}>
+                <Text style={[styles.syncLoadingTitle, fonts.sansBold]}>
+                  Memuat Data Terbaru...
+                </Text>
+                <Text style={[styles.syncLoadingDesc, fonts.sansRegular]}>
+                  Menyinkronkan data dari Google Sheets secara real-time.
+                </Text>
+              </View>
+            </View>
+          </PaperCard>
+        )}
+        {Boolean(syncError) && (
+          <PaperCard variant="ivory" layerColor={COLORS.dangerText}>
+            <View style={styles.syncErrorRow}>
+              <Ionicons
+                name="cloud-offline-outline"
+                size={20}
+                color={COLORS.dangerText}
+              />
+              <View style={styles.flexOne}>
+                <Text style={[styles.syncErrorTitle, fonts.sansBold]}>
+                  Koneksi Google Sheets Terkendala
+                </Text>
+                <Text style={[styles.syncErrorDesc, fonts.sansRegular]}>
+                  {syncError}
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.syncRetryBtn}
+                activeOpacity={0.8}
+                disabled={syncingData}
+                onPress={refreshLiveData}
+              >
+                <Text style={[styles.syncRetryText, fonts.sansBold]}>
+                  Coba Lagi
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </PaperCard>
+        )}
+      </>
     );
   };
 
@@ -1685,6 +1810,13 @@ export default function App() {
                   : `${visibleKurikulum.length} Materi • ${visibleProgres.length} Progres`}
                 {isAdmin ? ` • ${unreadSaranCount} Saran Baru` : ''}
               </Text>
+              <Text style={[styles.syncStripTime, fonts.sansRegular]}>
+                {syncingData
+                  ? 'Sedang menyegarkan data...'
+                  : lastSyncedAt
+                  ? `Terakhir disegarkan pukul ${lastSyncedAt}`
+                  : 'Ketuk Segarkan untuk memuat data terbaru'}
+              </Text>
             </View>
             <TouchableOpacity
               style={styles.syncNowBtn}
@@ -1693,7 +1825,12 @@ export default function App() {
               onPress={refreshLiveData}
             >
               {syncingData ? (
-                <ActivityIndicator size="small" color={COLORS.ivory} />
+                <>
+                  <ActivityIndicator size="small" color={COLORS.ivory} />
+                  <Text style={[styles.syncNowText, fonts.sansBold]}>
+                    Memuat...
+                  </Text>
+                </>
               ) : (
                 <>
                   <Ionicons name="refresh" size={14} color={COLORS.ivory} />
@@ -1838,19 +1975,23 @@ export default function App() {
         {isWaliSekolah ? (
           <PaperCard variant="ivory" layerColor={COLORS.forest} showTape>
             <View style={styles.playIntroRow}>
-              <Ionicons name="school-outline" size={22} color={COLORS.forest} />
+              <Ionicons name="school-outline" size={24} color={COLORS.forest} />
               <View style={styles.playIntroTextCol}>
-                <Text style={[styles.microLabel, fonts.sansBold]}>
-                  JALUR KURIKULUM: SEKOLAH
-                </Text>
-                <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 2 }]}>
-                  Kurikulum Mengikuti Sekolah Asal
+                <View style={styles.kurikulumHeroBadge}>
+                  <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
+                    JALUR KURIKULUM: SEKOLAH ASAL
+                  </Text>
+                </View>
+                <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 6 }]}>
+                  Target Belajar Menyesuaikan Materi Sekolah Anak
                 </Text>
                 <Text
                   style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
                 >
                   Ananda mengikuti target capaian dan materi belajar dari sekolah
-                  asal.
+                  asal dengan pendampingan pengajar Saktah Tarbiyah. Menu
+                  Kurikulum Khusus disembunyikan agar Ayah & Bunda fokus memantau
+                  progres harian anak.
                 </Text>
               </View>
             </View>
@@ -2087,6 +2228,7 @@ export default function App() {
       const monthItems = visibleKurikulum.filter(
         (m) => (m.Bulan.trim() || 'Lainnya') === selectedBulan
       );
+      const weekGroups = groupKurikulumByMinggu(monthItems);
 
       return (
         <View style={styles.tabBody}>
@@ -2101,7 +2243,7 @@ export default function App() {
             >
               <Ionicons name="arrow-back" size={17} color={COLORS.forest} />
               <Text style={[styles.backToListText, fonts.sansBold]}>
-                ← Daftar Bulan
+                Daftar Bulan
               </Text>
             </TouchableOpacity>
 
@@ -2120,100 +2262,169 @@ export default function App() {
           </View>
 
           <PaperCard variant="sage" layerColor={COLORS.forest} showTape>
-            <Text style={[styles.microLabel, fonts.sansBold]}>
-              {isWali
-                ? `KURIKULUM ${
-                    currentUser.Jenjang_Kelas
-                      ? `(${currentUser.Jenjang_Kelas.toUpperCase()} & SEMUA)`
-                      : '(MODE BACA)'
-                  }`
-                : 'KELOLA KURIKULUM'}
-            </Text>
+            <View style={styles.kurikulumBadgeRow}>
+              <View style={styles.kurikulumHeroBadge}>
+                <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
+                  {isWali
+                    ? 'KURIKULUM KHUSUS SAKTAH TARBIYAH'
+                    : 'KELOLA KURIKULUM SAKTAH TARBIYAH'}
+                </Text>
+              </View>
+              {isWali && (
+                <View style={styles.kurikulumJenjangPill}>
+                  <Text style={[styles.kurikulumJenjangText, fonts.sansBold]}>
+                    Jenjang: {currentUser.Jenjang_Kelas || 'Umum'} & Semua
+                  </Text>
+                </View>
+              )}
+            </View>
             <Text style={[styles.monthDetailTitle, fonts.loraBold]}>
               {selectedBulan}
             </Text>
-            <Text style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}>
-              Terdapat {monthItems.length} materi terjadwal pada periode ini.
+            <Text style={[styles.cardSubtext, fonts.sansRegular]}>
+              Terdapat {monthItems.length} materi terjadwal, tersusun rapi per
+              Minggu 1 - Minggu 4.
             </Text>
+            <View style={styles.weekSummaryStrip}>
+              {MINGGU_OPTIONS.map((mg) => {
+                const count = monthItems.filter(
+                  (item) => canonicalizeMinggu(item.Minggu) === mg
+                ).length;
+                return (
+                  <View
+                    key={mg}
+                    style={[
+                      styles.weekSummaryPill,
+                      count > 0 && styles.weekSummaryPillActive,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.weekSummaryPillText,
+                        fonts.sansBold,
+                        count > 0 && styles.weekSummaryPillTextActive,
+                      ]}
+                    >
+                      {mg}: {count}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
           </PaperCard>
 
-          {monthItems.length === 0 ? (
+          {weekGroups.length === 0 ? (
             <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
               <Text style={[styles.emptyStateText, fonts.sansRegular]}>
                 Belum ada materi untuk {selectedBulan}.
               </Text>
             </PaperCard>
           ) : (
-            monthItems.map((item) => (
-              <PaperCard
-                key={item.ID || `${item.Bulan}-${item.Minggu}-${item.Judul_Materi}`}
-                variant="ivory"
-                layerColor={COLORS.moss}
-              >
-                <View style={styles.materiTopRow}>
-                  <View style={styles.materiBadgeGroup}>
-                    <View style={styles.pekanBadge}>
-                      <Text style={[styles.pekanBadgeText, fonts.sansBold]}>
-                        {item.Minggu || 'Minggu'}
-                      </Text>
-                    </View>
-                    <View style={styles.jenjangMiniBadge}>
-                      <Text style={[styles.jenjangMiniText, fonts.sansBold]}>
-                        {item.Jenjang || 'Semua'}
-                      </Text>
-                    </View>
-                  </View>
-                  {item.ID ? (
-                    <Text style={[styles.idTinyText, fonts.sansSemi]}>
-                      {item.ID}
+            weekGroups.map((weekGroup) => (
+              <View key={weekGroup.minggu} style={styles.mingguGroupBlock}>
+                <View style={styles.mingguSectionHeader}>
+                  <View style={styles.mingguSectionLeft}>
+                    <Ionicons
+                      name="bookmark-outline"
+                      size={16}
+                      color={COLORS.forest}
+                    />
+                    <Text style={[styles.mingguSectionTitle, fonts.loraBold]}>
+                      {weekGroup.minggu}
                     </Text>
-                  ) : null}
+                  </View>
+                  <View style={styles.mingguCountBadge}>
+                    <Text style={[styles.mingguCountText, fonts.sansBold]}>
+                      {weekGroup.items.length} Materi
+                    </Text>
+                  </View>
                 </View>
 
-                <Text style={[styles.materiJudul, fonts.loraBold]}>
-                  {item.Judul_Materi}
-                </Text>
-                <Text style={[styles.materiDesc, fonts.sansRegular]}>
-                  {item.Deskripsi || '-'}
-                </Text>
+                {weekGroup.items.map((item) => (
+                  <PaperCard
+                    key={
+                      item.ID ||
+                      `${item.Bulan}-${item.Minggu}-${item.Judul_Materi}`
+                    }
+                    variant="ivory"
+                    layerColor={COLORS.moss}
+                  >
+                    <View style={styles.materiTopRow}>
+                      <View style={styles.materiBadgeGroup}>
+                        <View style={styles.pekanBadge}>
+                          <Text style={[styles.pekanBadgeText, fonts.sansBold]}>
+                            {canonicalizeMinggu(item.Minggu)}
+                          </Text>
+                        </View>
+                        <View style={styles.jenjangMiniBadge}>
+                          <Text
+                            style={[styles.jenjangMiniText, fonts.sansBold]}
+                          >
+                            {item.Jenjang || 'Semua'}
+                          </Text>
+                        </View>
+                      </View>
+                      {item.ID ? (
+                        <Text style={[styles.idTinyText, fonts.sansSemi]}>
+                          {item.ID}
+                        </Text>
+                      ) : null}
+                    </View>
 
-                {isAdmin && (
-                  <View style={styles.adminActionRow}>
-                    <TouchableOpacity
-                      style={styles.adminEditBtn}
-                      activeOpacity={0.8}
-                      onPress={() => openEditKurikulum(item)}
-                    >
-                      <Feather name="edit-3" size={15} color={COLORS.forest} />
-                      <Text style={[styles.adminEditBtnText, fonts.sansBold]}>
-                        Edit
-                      </Text>
-                    </TouchableOpacity>
+                    <Text style={[styles.materiJudul, fonts.loraBold]}>
+                      {item.Judul_Materi || '-'}
+                    </Text>
+                    <Text style={[styles.materiDesc, fonts.sansRegular]}>
+                      {item.Deskripsi || '-'}
+                    </Text>
 
-                    <TouchableOpacity
-                      style={styles.adminDeleteBtn}
-                      activeOpacity={0.8}
-                      onPress={() =>
-                        setDeleteConfirmModal({
-                          visible: true,
-                          sheet: 'Kurikulum',
-                          id: item.ID,
-                          label: item.Judul_Materi,
-                        })
-                      }
-                    >
-                      <Ionicons
-                        name="trash-outline"
-                        size={15}
-                        color={COLORS.dangerText}
-                      />
-                      <Text style={[styles.adminDeleteBtnText, fonts.sansBold]}>
-                        Hapus
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                )}
-              </PaperCard>
+                    {isAdmin && (
+                      <View style={styles.adminActionRow}>
+                        <TouchableOpacity
+                          style={styles.adminEditBtn}
+                          activeOpacity={0.8}
+                          onPress={() => openEditKurikulum(item)}
+                        >
+                          <Feather
+                            name="edit-3"
+                            size={15}
+                            color={COLORS.forest}
+                          />
+                          <Text
+                            style={[styles.adminEditBtnText, fonts.sansBold]}
+                          >
+                            Edit
+                          </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={styles.adminDeleteBtn}
+                          activeOpacity={0.8}
+                          onPress={() =>
+                            setDeleteConfirmModal({
+                              visible: true,
+                              sheet: 'Kurikulum',
+                              id: item.ID,
+                              label: item.Judul_Materi,
+                            })
+                          }
+                        >
+                          <Ionicons
+                            name="trash-outline"
+                            size={15}
+                            color={COLORS.dangerText}
+                          />
+                          <Text
+                            style={[styles.adminDeleteBtnText, fonts.sansBold]}
+                          >
+                            Hapus
+                          </Text>
+                        </TouchableOpacity>
+                      </View>
+                    )}
+                  </PaperCard>
+                ))}
+              </View>
             ))
           )}
         </View>
@@ -2226,17 +2437,35 @@ export default function App() {
           <View style={styles.playIntroRow}>
             <Ionicons name="layers-outline" size={22} color={COLORS.forest} />
             <View style={styles.playIntroTextCol}>
-              <Text style={[styles.cardHeading, fonts.loraBold]}>
-                Kurikulum Belajar Saktah Tarbiyah
+              <View style={styles.kurikulumBadgeRow}>
+                <View style={styles.kurikulumHeroBadge}>
+                  <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
+                    {isWali
+                      ? 'KURIKULUM KHUSUS SAKTAH TARBIYAH'
+                      : 'KURIKULUM SAKTAH TARBIYAH'}
+                  </Text>
+                </View>
+                {isWali && (
+                  <View style={styles.kurikulumJenjangPill}>
+                    <Text style={[styles.kurikulumJenjangText, fonts.sansBold]}>
+                      Jenjang: {currentUser.Jenjang_Kelas || 'Umum'} & Semua
+                    </Text>
+                  </View>
+                )}
+              </View>
+              <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 6 }]}>
+                {isWali
+                  ? 'Kurikulum Khusus Saktah Tarbiyah'
+                  : 'Kurikulum Belajar Saktah Tarbiyah'}
               </Text>
               <Text
                 style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
               >
                 {isAdmin
-                  ? 'Ketuk kartu bulan untuk melihat, mengedit, atau menghapus materi mingguan.'
-                  : `Menampilkan materi Saktah Tarbiyah untuk jenjang ${
+                  ? 'Ketuk kartu bulan untuk melihat pengelompokan Minggu 1 - Minggu 4, mengedit, atau menghapus materi.'
+                  : `Menampilkan materi Saktah Tarbiyah khusus jenjang ${
                       currentUser.Jenjang_Kelas || 'ananda'
-                    } & materi umum (Semua).`}
+                    } & materi umum (Semua), tersusun rapi per Minggu 1 - Minggu 4.`}
               </Text>
             </View>
           </View>
@@ -3466,6 +3695,14 @@ export default function App() {
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl
+                refreshing={syncingData}
+                onRefresh={refreshLiveData}
+                colors={[COLORS.forest]}
+                tintColor={COLORS.forest}
+              />
+            }
           >
             <View style={styles.responsiveColumn}>
               {renderSyncBanner()}
@@ -4086,9 +4323,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.cream,
   },
   scrollContent: {
+    flexGrow: 1,
     paddingHorizontal: 16,
     paddingTop: 18,
-    paddingBottom: 112,
+    paddingBottom: 124,
   },
   responsiveColumn: {
     width: '100%',
@@ -4242,6 +4480,9 @@ const styles = StyleSheet.create({
     paddingRight: 4,
     paddingBottom: 5,
     marginBottom: 16,
+  },
+  paperWrapWithTape: {
+    paddingTop: 6,
   },
   paperBackLayer: {
     position: 'absolute',
@@ -4405,26 +4646,54 @@ const styles = StyleSheet.create({
   },
   subHeaderTextCol: {
     flex: 1,
+    flexShrink: 1,
   },
   subHeaderTitle: {
-    fontSize: 17.5,
+    fontSize: 17,
     color: COLORS.ivory,
+    flexShrink: 1,
   },
   subHeaderSubtitle: {
     fontSize: 12,
     color: COLORS.cream,
     marginTop: 1,
+    flexShrink: 1,
   },
   headerRefreshBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 14,
-    backgroundColor: COLORS.moss,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 5,
+    minHeight: 38,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 14,
+    backgroundColor: COLORS.moss,
+    borderWidth: 1,
+    borderColor: 'rgba(250, 247, 237, 0.25)',
+    flexShrink: 0,
+  },
+  headerRefreshText: {
+    fontSize: 11.5,
+    color: COLORS.ivory,
   },
 
   /* Sync & Error Banners */
+  syncLoadingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  syncLoadingTitle: {
+    fontSize: 13.5,
+    color: COLORS.moss,
+  },
+  syncLoadingDesc: {
+    fontSize: 12,
+    color: COLORS.textBody,
+    marginTop: 2,
+    lineHeight: 17,
+  },
   syncErrorRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -4475,6 +4744,12 @@ const styles = StyleSheet.create({
     fontSize: 14.5,
     color: COLORS.moss,
     marginTop: 3,
+    flexShrink: 1,
+  },
+  syncStripTime: {
+    fontSize: 11.5,
+    color: COLORS.textMuted,
+    marginTop: 2,
   },
   syncNowBtn: {
     flexDirection: 'row',
@@ -4514,12 +4789,14 @@ const styles = StyleSheet.create({
     fontSize: 16.5,
     color: COLORS.moss,
     marginBottom: 4,
+    flexShrink: 1,
   },
   cardSubtext: {
     fontSize: 13,
     color: COLORS.textMuted,
     lineHeight: 19,
     marginBottom: 12,
+    flexShrink: 1,
   },
   emptyStateText: {
     fontSize: 13.5,
@@ -4753,6 +5030,95 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: COLORS.forest,
   },
+  kurikulumBadgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 4,
+  },
+  kurikulumHeroBadge: {
+    backgroundColor: COLORS.forest,
+    borderRadius: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  kurikulumHeroBadgeText: {
+    fontSize: 10,
+    color: COLORS.ivory,
+    letterSpacing: 0.6,
+  },
+  kurikulumJenjangPill: {
+    backgroundColor: COLORS.cream,
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: COLORS.forest,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  kurikulumJenjangText: {
+    fontSize: 10.5,
+    color: COLORS.moss,
+  },
+  weekSummaryStrip: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 4,
+  },
+  weekSummaryPill: {
+    backgroundColor: COLORS.cream,
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: COLORS.sageDark,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  weekSummaryPillActive: {
+    backgroundColor: COLORS.ivory,
+    borderColor: COLORS.forest,
+  },
+  weekSummaryPillText: {
+    fontSize: 11,
+    color: COLORS.textMuted,
+  },
+  weekSummaryPillTextActive: {
+    color: COLORS.forest,
+  },
+  mingguGroupBlock: {
+    marginTop: 4,
+    marginBottom: 6,
+  },
+  mingguSectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginBottom: 10,
+    paddingHorizontal: 4,
+  },
+  mingguSectionLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    flex: 1,
+  },
+  mingguSectionTitle: {
+    fontSize: 16.5,
+    color: COLORS.moss,
+  },
+  mingguCountBadge: {
+    backgroundColor: COLORS.sage,
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: COLORS.forest,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  mingguCountText: {
+    fontSize: 11,
+    color: COLORS.moss,
+  },
   monthDetailTitle: {
     fontSize: 19,
     color: COLORS.moss,
@@ -4793,24 +5159,29 @@ const styles = StyleSheet.create({
   },
   previewRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 7,
-    marginBottom: 4,
+    marginBottom: 5,
   },
   previewRowText: {
     flex: 1,
+    flexShrink: 1,
     fontSize: 12.5,
     color: COLORS.textBody,
+    lineHeight: 18,
   },
 
   materiTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: 8,
     marginBottom: 8,
   },
   materiBadgeGroup: {
+    flex: 1,
+    flexShrink: 1,
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
@@ -4831,16 +5202,22 @@ const styles = StyleSheet.create({
   idTinyText: {
     fontSize: 10.5,
     color: COLORS.textMuted,
+    flexShrink: 0,
   },
   materiJudul: {
+    width: '100%',
+    flexShrink: 1,
     fontSize: 16,
     color: COLORS.moss,
-    marginBottom: 4,
+    lineHeight: 22,
+    marginBottom: 5,
   },
   materiDesc: {
+    width: '100%',
+    flexShrink: 1,
     fontSize: 13.5,
     color: COLORS.textBody,
-    lineHeight: 20,
+    lineHeight: 21,
   },
   adminActionRow: {
     flexDirection: 'row',
@@ -5225,6 +5602,7 @@ const styles = StyleSheet.create({
   },
   playIntroTextCol: {
     flex: 1,
+    flexShrink: 1,
   },
   playModePillWrap: {
     flexDirection: 'row',
