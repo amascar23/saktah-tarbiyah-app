@@ -86,8 +86,8 @@ const CAPAIAN_TAGS = [
   '#AdabTerpuji',
 ];
 const MINGGU_OPTIONS = ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'];
-const JENJANG_KURIKULUM_OPTIONS = [
-  'Semua',
+const KURIKULUM_JENJANG_TABS = [
+  'PAUD / KB (2-3 Tahun)',
   'TK A',
   'TK B',
   'Kelas 1',
@@ -97,6 +97,7 @@ const JENJANG_KURIKULUM_OPTIONS = [
   'Kelas 5',
   'Kelas 6',
 ];
+const JENJANG_KURIKULUM_OPTIONS = ['Semua', ...KURIKULUM_JENJANG_TABS];
 
 const SESI_TEMPLATES = {
   60: [
@@ -517,44 +518,82 @@ function formatJamSekarang() {
   return `${hh}:${mm}`;
 }
 
-function canonicalizeMinggu(rawValue) {
+function normalizeJenjangToken(rawValue) {
+  return normalizeText(rawValue).replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function isPaudKbToken(token) {
+  return token.includes('paud') || token === 'kb' || token.startsWith('kb ') || token.startsWith('kb/');
+}
+
+function doesKurikulumMatchJenjang(itemJenjangRaw, targetJenjangRaw) {
+  const itemToken = normalizeJenjangToken(itemJenjangRaw);
+  const targetToken = normalizeJenjangToken(targetJenjangRaw);
+  if (!itemToken || itemToken === 'semua') return true;
+  if (!targetToken) return false;
+  if (itemToken === targetToken) return true;
+  if (isPaudKbToken(itemToken) && isPaudKbToken(targetToken)) return true;
+  return false;
+}
+
+function canonicalizeBulanLabel(rawValue) {
   const clean = normalizeText(rawValue).trim();
-  if (!clean) return 'Minggu Lainnya';
-  const match = clean.match(/^(?:minggu|pekan)?\s*([1-4])$/i);
+  return clean || 'Bulan 1';
+}
+
+function getBulanSortKey(rawValue) {
+  const clean = normalizeText(rawValue).trim().toLowerCase();
+  const numMatch = clean.match(/\d+/);
+  if (numMatch) {
+    return { order: parseInt(numMatch[0], 10), text: clean };
+  }
+  const indoMonths = [
+    'januari',
+    'februari',
+    'maret',
+    'april',
+    'mei',
+    'juni',
+    'juli',
+    'agustus',
+    'september',
+    'oktober',
+    'november',
+    'desember',
+  ];
+  const monthIdx = indoMonths.findIndex((m) => clean.includes(m));
+  if (monthIdx >= 0) {
+    return { order: monthIdx + 1, text: clean };
+  }
+  return { order: 999, text: clean };
+}
+
+function canonicalizeMingguLabel(rawValue) {
+  const clean = normalizeText(rawValue).trim();
+  if (!clean) return 'Minggu 1';
+  const match = clean.match(/^(?:minggu|pekan)?\s*(\d+)$/i);
   if (match) {
-    return `Minggu ${match[1]}`;
+    return `Minggu ${parseInt(match[1], 10)}`;
   }
   return clean;
 }
 
-function getMingguSortRank(label) {
-  const idx = MINGGU_OPTIONS.indexOf(label);
-  return idx >= 0 ? idx : 99;
+function getMingguSortNumber(rawValue) {
+  const clean = normalizeText(rawValue).trim();
+  const match = clean.match(/\d+/);
+  return match ? parseInt(match[0], 10) : 999;
 }
 
-function groupKurikulumByMinggu(items) {
-  const map = {};
-  MINGGU_OPTIONS.forEach((mg) => {
-    map[mg] = [];
-  });
-  const extraOrder = [];
+function compareKurikulumChronological(a, b) {
+  const bA = getBulanSortKey(a?.Bulan);
+  const bB = getBulanSortKey(b?.Bulan);
+  if (bA.order !== bB.order) return bA.order - bB.order;
+  if (bA.text !== bB.text) return bA.text.localeCompare(bB.text);
 
-  (items || []).forEach((item) => {
-    const key = canonicalizeMinggu(item.Minggu);
-    if (!map[key]) {
-      map[key] = [];
-      extraOrder.push(key);
-    }
-    map[key].push(item);
-  });
-
-  const orderedKeys = [...MINGGU_OPTIONS, ...extraOrder];
-  return orderedKeys
-    .filter((key) => map[key] && map[key].length > 0)
-    .map((key) => ({
-      minggu: key,
-      items: map[key],
-    }));
+  const mA = getMingguSortNumber(a?.Minggu);
+  const mB = getMingguSortNumber(b?.Minggu);
+  if (mA !== mB) return mA - mB;
+  return normalizeText(a?.Minggu).localeCompare(normalizeText(b?.Minggu));
 }
 
 function PaperCard({
@@ -643,8 +682,10 @@ export default function App() {
     eval: false,
   });
 
-  // Kurikulum Drill-down & Modal
-  const [selectedBulan, setSelectedBulan] = useState(null);
+  // Kurikulum Filter per Jenjang & Modal
+  const [selectedKurikulumJenjang, setSelectedKurikulumJenjang] = useState(
+    KURIKULUM_JENJANG_TABS[0]
+  );
   const [kurikulumModal, setKurikulumModal] = useState({
     visible: false,
     mode: 'add', // 'add' | 'edit'
@@ -828,7 +869,7 @@ export default function App() {
       setLoginCode('');
       setActiveTab('beranda');
       setShowTentang(false);
-      setSelectedBulan(null);
+      setSelectedKurikulumJenjang(KURIKULUM_JENJANG_TABS[0]);
     } catch (err) {
       setLoginError(
         err.message || 'Tidak dapat memverifikasi Kode Masuk saat ini.'
@@ -848,7 +889,7 @@ export default function App() {
     setCurrentUser(null);
     setActiveTab('beranda');
     setShowTentang(false);
-    setSelectedBulan(null);
+    setSelectedKurikulumJenjang(KURIKULUM_JENJANG_TABS[0]);
     setSyncError('');
   };
 
@@ -893,14 +934,14 @@ export default function App() {
   };
 
   /* CRUD: Kurikulum (Admin Only) */
-  const openAddKurikulum = (prefillBulan = '') => {
+  const openAddKurikulum = (prefillJenjang = '') => {
     setKurikulumModal({
       visible: true,
       mode: 'add',
       id: '',
-      bulan: prefillBulan || selectedBulan || 'Bulan 1',
+      bulan: 'Bulan 1',
       minggu: 'Minggu 1',
-      jenjang: 'Semua',
+      jenjang: prefillJenjang || selectedKurikulumJenjang || 'Semua',
       judul: '',
       deskripsi: '',
       error: '',
@@ -1243,41 +1284,34 @@ export default function App() {
     }
   };
 
-  /* Filtered Kurikulum & Grouped by Bulan */
+  /* Filtered & Chronologically Ordered Kurikulum by Jenjang */
+  const activeKurikulumJenjang = useMemo(() => {
+    if (isAdmin) return selectedKurikulumJenjang;
+    return normalizeText(currentUser?.Jenjang_Kelas).trim() || 'Umum';
+  }, [isAdmin, selectedKurikulumJenjang, currentUser]);
+
   const visibleKurikulum = useMemo(() => {
-    if (isAdmin) return kurikulumList;
+    if (isAdmin) {
+      return [...kurikulumList].sort(compareKurikulumChronological);
+    }
     if (isWaliSekolah) return [];
-    const studentJenjang = normalizeText(currentUser?.Jenjang_Kelas)
-      .trim()
-      .toLowerCase();
-    return kurikulumList.filter((item) => {
-      const itemJenjang = normalizeText(item.Jenjang).trim().toLowerCase();
-      if (itemJenjang === 'semua' || itemJenjang === '') return true;
-      return Boolean(studentJenjang) && itemJenjang === studentJenjang;
-    });
+    const studentJenjang = normalizeText(currentUser?.Jenjang_Kelas).trim();
+    return kurikulumList
+      .filter((item) => doesKurikulumMatchJenjang(item.Jenjang, studentJenjang))
+      .sort(compareKurikulumChronological);
   }, [isAdmin, isWaliSekolah, currentUser, kurikulumList]);
 
-  const kurikulumByMonth = useMemo(() => {
-    const map = {};
-    visibleKurikulum.forEach((item) => {
-      const bulanKey = item.Bulan.trim() || 'Lainnya';
-      if (!map[bulanKey]) map[bulanKey] = [];
-      map[bulanKey].push(item);
-    });
-    return Object.keys(map).map((bulan) => ({
-      bulan,
-      items: [...map[bulan]].sort(
-        (a, b) =>
-          getMingguSortRank(canonicalizeMinggu(a.Minggu)) -
-          getMingguSortRank(canonicalizeMinggu(b.Minggu))
-      ),
-    }));
-  }, [visibleKurikulum]);
+  const activeJenjangKurikulum = useMemo(() => {
+    if (isWaliSekolah) return [];
+    if (isWali) return visibleKurikulum;
+    return visibleKurikulum.filter((item) =>
+      doesKurikulumMatchJenjang(item.Jenjang, selectedKurikulumJenjang)
+    );
+  }, [isWaliSekolah, isWali, visibleKurikulum, selectedKurikulumJenjang]);
 
   useEffect(() => {
     if (isWaliSekolah && activeTab === 'kurikulum') {
       setActiveTab('beranda');
-      setSelectedBulan(null);
     }
   }, [isWaliSekolah, activeTab]);
 
@@ -1655,10 +1689,12 @@ export default function App() {
 
     const headerMeta = {
       kurikulum: {
-        title: selectedBulan ? `Kurikulum • ${selectedBulan}` : 'Kurikulum Bulanan',
-        subtitle: isAdmin
-          ? 'Kelola materi mingguan (Admin)'
+        title: isAdmin
+          ? `Kurikulum • ${selectedKurikulumJenjang}`
           : 'Kurikulum Khusus Saktah Tarbiyah',
+        subtitle: isAdmin
+          ? 'Urut Bulan 1 Minggu 1 s/d akhir per jenjang'
+          : `Jenjang ${activeKurikulumJenjang} • Terurut dari Minggu 1`,
         icon: 'layers-outline',
       },
       progres: {
@@ -2017,7 +2053,9 @@ export default function App() {
                   Kurikulum
                 </Text>
                 <Text style={[styles.quickSmallDesc, fonts.sansRegular]}>
-                  {kurikulumByMonth.length} bulan • {visibleKurikulum.length} materi
+                  {isAdmin
+                    ? `${KURIKULUM_JENJANG_TABS.length} jenjang • ${visibleKurikulum.length} materi`
+                    : `Jenjang ${activeKurikulumJenjang} • ${visibleKurikulum.length} materi`}
                 </Text>
               </PaperCard>
             </TouchableOpacity>
@@ -2224,213 +2262,6 @@ export default function App() {
       );
     }
 
-    if (selectedBulan) {
-      const monthItems = visibleKurikulum.filter(
-        (m) => (m.Bulan.trim() || 'Lainnya') === selectedBulan
-      );
-      const weekGroups = groupKurikulumByMinggu(monthItems);
-
-      return (
-        <View style={styles.tabBody}>
-          <View style={styles.sectionHeadingRow}>
-            <TouchableOpacity
-              style={styles.backToListBtn}
-              activeOpacity={0.82}
-              onPress={() => {
-                setSelectedBulan(null);
-                scrollToTop();
-              }}
-            >
-              <Ionicons name="arrow-back" size={17} color={COLORS.forest} />
-              <Text style={[styles.backToListText, fonts.sansBold]}>
-                Daftar Bulan
-              </Text>
-            </TouchableOpacity>
-
-            {isAdmin && (
-              <TouchableOpacity
-                style={styles.addSmallBtn}
-                activeOpacity={0.82}
-                onPress={() => openAddKurikulum(selectedBulan)}
-              >
-                <Feather name="plus" size={15} color={COLORS.ivory} />
-                <Text style={[styles.addSmallBtnText, fonts.sansBold]}>
-                  Tambah Materi
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
-
-          <PaperCard variant="sage" layerColor={COLORS.forest} showTape>
-            <View style={styles.kurikulumBadgeRow}>
-              <View style={styles.kurikulumHeroBadge}>
-                <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
-                  {isWali
-                    ? 'KURIKULUM KHUSUS SAKTAH TARBIYAH'
-                    : 'KELOLA KURIKULUM SAKTAH TARBIYAH'}
-                </Text>
-              </View>
-              {isWali && (
-                <View style={styles.kurikulumJenjangPill}>
-                  <Text style={[styles.kurikulumJenjangText, fonts.sansBold]}>
-                    Jenjang: {currentUser.Jenjang_Kelas || 'Umum'} & Semua
-                  </Text>
-                </View>
-              )}
-            </View>
-            <Text style={[styles.monthDetailTitle, fonts.loraBold]}>
-              {selectedBulan}
-            </Text>
-            <Text style={[styles.cardSubtext, fonts.sansRegular]}>
-              Terdapat {monthItems.length} materi terjadwal, tersusun rapi per
-              Minggu 1 - Minggu 4.
-            </Text>
-            <View style={styles.weekSummaryStrip}>
-              {MINGGU_OPTIONS.map((mg) => {
-                const count = monthItems.filter(
-                  (item) => canonicalizeMinggu(item.Minggu) === mg
-                ).length;
-                return (
-                  <View
-                    key={mg}
-                    style={[
-                      styles.weekSummaryPill,
-                      count > 0 && styles.weekSummaryPillActive,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.weekSummaryPillText,
-                        fonts.sansBold,
-                        count > 0 && styles.weekSummaryPillTextActive,
-                      ]}
-                    >
-                      {mg}: {count}
-                    </Text>
-                  </View>
-                );
-              })}
-            </View>
-          </PaperCard>
-
-          {weekGroups.length === 0 ? (
-            <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
-              <Text style={[styles.emptyStateText, fonts.sansRegular]}>
-                Belum ada materi untuk {selectedBulan}.
-              </Text>
-            </PaperCard>
-          ) : (
-            weekGroups.map((weekGroup) => (
-              <View key={weekGroup.minggu} style={styles.mingguGroupBlock}>
-                <View style={styles.mingguSectionHeader}>
-                  <View style={styles.mingguSectionLeft}>
-                    <Ionicons
-                      name="bookmark-outline"
-                      size={16}
-                      color={COLORS.forest}
-                    />
-                    <Text style={[styles.mingguSectionTitle, fonts.loraBold]}>
-                      {weekGroup.minggu}
-                    </Text>
-                  </View>
-                  <View style={styles.mingguCountBadge}>
-                    <Text style={[styles.mingguCountText, fonts.sansBold]}>
-                      {weekGroup.items.length} Materi
-                    </Text>
-                  </View>
-                </View>
-
-                {weekGroup.items.map((item) => (
-                  <PaperCard
-                    key={
-                      item.ID ||
-                      `${item.Bulan}-${item.Minggu}-${item.Judul_Materi}`
-                    }
-                    variant="ivory"
-                    layerColor={COLORS.moss}
-                  >
-                    <View style={styles.materiTopRow}>
-                      <View style={styles.materiBadgeGroup}>
-                        <View style={styles.pekanBadge}>
-                          <Text style={[styles.pekanBadgeText, fonts.sansBold]}>
-                            {canonicalizeMinggu(item.Minggu)}
-                          </Text>
-                        </View>
-                        <View style={styles.jenjangMiniBadge}>
-                          <Text
-                            style={[styles.jenjangMiniText, fonts.sansBold]}
-                          >
-                            {item.Jenjang || 'Semua'}
-                          </Text>
-                        </View>
-                      </View>
-                      {item.ID ? (
-                        <Text style={[styles.idTinyText, fonts.sansSemi]}>
-                          {item.ID}
-                        </Text>
-                      ) : null}
-                    </View>
-
-                    <Text style={[styles.materiJudul, fonts.loraBold]}>
-                      {item.Judul_Materi || '-'}
-                    </Text>
-                    <Text style={[styles.materiDesc, fonts.sansRegular]}>
-                      {item.Deskripsi || '-'}
-                    </Text>
-
-                    {isAdmin && (
-                      <View style={styles.adminActionRow}>
-                        <TouchableOpacity
-                          style={styles.adminEditBtn}
-                          activeOpacity={0.8}
-                          onPress={() => openEditKurikulum(item)}
-                        >
-                          <Feather
-                            name="edit-3"
-                            size={15}
-                            color={COLORS.forest}
-                          />
-                          <Text
-                            style={[styles.adminEditBtnText, fonts.sansBold]}
-                          >
-                            Edit
-                          </Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                          style={styles.adminDeleteBtn}
-                          activeOpacity={0.8}
-                          onPress={() =>
-                            setDeleteConfirmModal({
-                              visible: true,
-                              sheet: 'Kurikulum',
-                              id: item.ID,
-                              label: item.Judul_Materi,
-                            })
-                          }
-                        >
-                          <Ionicons
-                            name="trash-outline"
-                            size={15}
-                            color={COLORS.dangerText}
-                          />
-                          <Text
-                            style={[styles.adminDeleteBtnText, fonts.sansBold]}
-                          >
-                            Hapus
-                          </Text>
-                        </TouchableOpacity>
-                      </View>
-                    )}
-                  </PaperCard>
-                ))}
-              </View>
-            ))
-          )}
-        </View>
-      );
-    }
-
     return (
       <View style={styles.tabBody}>
         <PaperCard variant="sage" layerColor={COLORS.forest} showTape>
@@ -2445,41 +2276,76 @@ export default function App() {
                       : 'KURIKULUM SAKTAH TARBIYAH'}
                   </Text>
                 </View>
-                {isWali && (
-                  <View style={styles.kurikulumJenjangPill}>
-                    <Text style={[styles.kurikulumJenjangText, fonts.sansBold]}>
-                      Jenjang: {currentUser.Jenjang_Kelas || 'Umum'} & Semua
-                    </Text>
-                  </View>
-                )}
+                <View style={styles.kurikulumJenjangPill}>
+                  <Text style={[styles.kurikulumJenjangText, fonts.sansBold]}>
+                    {isWali
+                      ? `Jenjang Anak: ${activeKurikulumJenjang}`
+                      : `Jenjang Aktif: ${selectedKurikulumJenjang}`}
+                  </Text>
+                </View>
               </View>
               <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 6 }]}>
                 {isWali
-                  ? 'Kurikulum Khusus Saktah Tarbiyah'
-                  : 'Kurikulum Belajar Saktah Tarbiyah'}
+                  ? `Kurikulum Khusus Saktah Tarbiyah (${activeKurikulumJenjang})`
+                  : 'Kurikulum Belajar per Jenjang'}
               </Text>
               <Text
                 style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
               >
                 {isAdmin
-                  ? 'Ketuk kartu bulan untuk melihat pengelompokan Minggu 1 - Minggu 4, mengedit, atau menghapus materi.'
-                  : `Menampilkan materi Saktah Tarbiyah khusus jenjang ${
-                      currentUser.Jenjang_Kelas || 'ananda'
-                    } & materi umum (Semua), tersusun rapi per Minggu 1 - Minggu 4.`}
+                  ? 'Pilih jenjang di bawah untuk melihat materi dari Bulan 1 Minggu 1 sampai minggu terakhir.'
+                  : `Menampilkan kurikulum khusus jenjang ${activeKurikulumJenjang} milik ${
+                      currentUser.Nama_Anak || 'ananda'
+                    }, tersusun berurutan dari Bulan 1 Minggu 1 hingga akhir.`}
               </Text>
             </View>
           </View>
         </PaperCard>
 
+        {isAdmin && (
+          <View style={styles.jenjangTabsWrap}>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.jenjangTabsContent}
+            >
+              {KURIKULUM_JENJANG_TABS.map((jjg) => {
+                const selected = selectedKurikulumJenjang === jjg;
+                return (
+                  <TouchableOpacity
+                    key={jjg}
+                    style={[
+                      styles.jenjangTabChip,
+                      selected && styles.jenjangTabChipActive,
+                    ]}
+                    activeOpacity={0.82}
+                    onPress={() => setSelectedKurikulumJenjang(jjg)}
+                  >
+                    <Text
+                      style={[
+                        styles.jenjangTabChipText,
+                        fonts.sansBold,
+                        selected && styles.jenjangTabChipTextActive,
+                      ]}
+                    >
+                      {jjg}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+          </View>
+        )}
+
         <View style={styles.sectionHeadingRow}>
           <Text style={[styles.sectionTitle, fonts.loraBold]}>
-            Daftar Bulan ({kurikulumByMonth.length})
+            Materi {activeKurikulumJenjang} ({activeJenjangKurikulum.length})
           </Text>
           {isAdmin && (
             <TouchableOpacity
               style={styles.addSmallBtn}
               activeOpacity={0.82}
-              onPress={() => openAddKurikulum('')}
+              onPress={() => openAddKurikulum(selectedKurikulumJenjang)}
             >
               <Feather name="plus" size={15} color={COLORS.ivory} />
               <Text style={[styles.addSmallBtnText, fonts.sansBold]}>
@@ -2489,63 +2355,88 @@ export default function App() {
           )}
         </View>
 
-        {kurikulumByMonth.length === 0 ? (
+        {activeJenjangKurikulum.length === 0 ? (
           <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
             <Text style={[styles.emptyStateText, fonts.sansRegular]}>
-              Belum ada data kurikulum dari Google Sheets.
-              {isAdmin ? ' Tekan "Tambah Materi" untuk memulai.' : ''}
+              Belum ada materi untuk jenjang {activeKurikulumJenjang}.
+              {isAdmin ? ' Tekan "Tambah Materi" untuk menambahkan.' : ''}
             </Text>
           </PaperCard>
         ) : (
-          kurikulumByMonth.map((group, idx) => (
-            <TouchableOpacity
-              key={group.bulan}
-              activeOpacity={0.84}
-              onPress={() => {
-                setSelectedBulan(group.bulan);
-                scrollToTop();
-              }}
+          activeJenjangKurikulum.map((item, idx) => (
+            <PaperCard
+              key={
+                item.ID ||
+                `${item.Jenjang}-${item.Bulan}-${item.Minggu}-${item.Judul_Materi}-${idx}`
+              }
+              variant="ivory"
+              layerColor={COLORS.moss}
             >
-              <PaperCard
-                variant={idx % 2 === 0 ? 'ivory' : 'sage'}
-                layerColor={idx % 2 === 0 ? COLORS.moss : COLORS.forest}
-              >
-                <View style={styles.monthCardTopRow}>
-                  <View style={styles.monthCodePill}>
-                    <Text style={[styles.monthCodeText, fonts.sansBold]}>
-                      {group.items.length} MATERI
+              <View style={styles.materiTopRow}>
+                <View style={styles.materiBadgeGroup}>
+                  <View style={styles.pekanBadge}>
+                    <Text style={[styles.pekanBadgeText, fonts.sansBold]}>
+                      {canonicalizeBulanLabel(item.Bulan)} •{' '}
+                      {canonicalizeMingguLabel(item.Minggu)}
                     </Text>
                   </View>
-                  <View style={styles.monthOpenCue}>
-                    <Text style={[styles.monthOpenCueText, fonts.sansBold]}>
-                      Buka Detail
+                  <View style={styles.jenjangMiniBadge}>
+                    <Text style={[styles.jenjangMiniText, fonts.sansBold]}>
+                      {item.Jenjang || 'Semua'}
                     </Text>
-                    <Ionicons
-                      name="arrow-forward"
-                      size={15}
-                      color={COLORS.forest}
-                    />
                   </View>
                 </View>
+                {item.ID ? (
+                  <Text style={[styles.idTinyText, fonts.sansSemi]}>
+                    {item.ID}
+                  </Text>
+                ) : null}
+              </View>
 
-                <Text style={[styles.monthCardTitle, fonts.loraBold]}>
-                  {group.bulan}
-                </Text>
+              <Text style={[styles.materiJudul, fonts.loraBold]}>
+                {item.Judul_Materi || '-'}
+              </Text>
+              <Text style={[styles.materiDesc, fonts.sansRegular]}>
+                {item.Deskripsi || '-'}
+              </Text>
 
-                {group.items.slice(0, 2).map((sub) => (
-                  <View key={sub.ID || sub.Judul_Materi} style={styles.previewRow}>
-                    <Ionicons
-                      name="checkmark-circle-outline"
-                      size={14}
-                      color={COLORS.forest}
-                    />
-                    <Text style={[styles.previewRowText, fonts.sansRegular]}>
-                      {sub.Minggu}: {sub.Judul_Materi}
+              {isAdmin && (
+                <View style={styles.adminActionRow}>
+                  <TouchableOpacity
+                    style={styles.adminEditBtn}
+                    activeOpacity={0.8}
+                    onPress={() => openEditKurikulum(item)}
+                  >
+                    <Feather name="edit-3" size={15} color={COLORS.forest} />
+                    <Text style={[styles.adminEditBtnText, fonts.sansBold]}>
+                      Edit
                     </Text>
-                  </View>
-                ))}
-              </PaperCard>
-            </TouchableOpacity>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.adminDeleteBtn}
+                    activeOpacity={0.8}
+                    onPress={() =>
+                      setDeleteConfirmModal({
+                        visible: true,
+                        sheet: 'Kurikulum',
+                        id: item.ID,
+                        label: item.Judul_Materi,
+                      })
+                    }
+                  >
+                    <Ionicons
+                      name="trash-outline"
+                      size={15}
+                      color={COLORS.dangerText}
+                    />
+                    <Text style={[styles.adminDeleteBtnText, fonts.sansBold]}>
+                      Hapus
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </PaperCard>
           ))
         )}
       </View>
@@ -5059,6 +4950,37 @@ const styles = StyleSheet.create({
   kurikulumJenjangText: {
     fontSize: 10.5,
     color: COLORS.moss,
+  },
+  jenjangTabsWrap: {
+    marginBottom: 14,
+  },
+  jenjangTabsContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 2,
+    paddingHorizontal: 2,
+  },
+  jenjangTabChip: {
+    backgroundColor: COLORS.ivory,
+    borderRadius: 14,
+    borderWidth: 1.2,
+    borderColor: COLORS.forest,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    minHeight: 42,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  jenjangTabChipActive: {
+    backgroundColor: COLORS.forest,
+  },
+  jenjangTabChipText: {
+    fontSize: 12.5,
+    color: COLORS.moss,
+  },
+  jenjangTabChipTextActive: {
+    color: COLORS.ivory,
   },
   weekSummaryStrip: {
     flexDirection: 'row',
