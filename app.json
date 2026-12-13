@@ -45,6 +45,11 @@
     },
     "updates": {
       "url": "https://u.expo.dev/b2012c40-1178-4267-958c-b2958ff7f017"
+    },
+    "web": {
+      "favicon": "./assets/logo-saktah.png",
+      "themeColor": "#2C4030",
+      "backgroundColor": "#F5F2EB"
     }
   }
 }
