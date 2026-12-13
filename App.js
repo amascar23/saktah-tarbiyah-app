@@ -21,6 +21,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
+import * as ImagePicker from 'expo-image-picker';
 import { useFonts } from 'expo-font';
 import { Lora_600SemiBold, Lora_700Bold } from '@expo-google-fonts/lora';
 import {
@@ -232,128 +233,453 @@ const DOA_ADAB_CARDS = [
   },
 ];
 
-const KUIS_SOAL_10 = [
-  {
-    id: 1,
-    level: 'Calistung • Berhitung',
-    pertanyaan:
-      'Di keranjang ada 3 apel merah dan 2 apel hijau. Berapa jumlah seluruh apel di keranjang?',
-    pilihan: ['4 apel', '5 apel', '6 apel', '7 apel'],
-    jawabanBenar: 1,
-    penjelasan: '3 apel merah + 2 apel hijau = 5 apel.',
-  },
-  {
-    id: 2,
-    level: 'Calistung • Suku Kata',
-    pertanyaan:
-      'Susunan suku kata “bu - ku” jika dibaca bersambung menjadi kata...',
-    pilihan: ['baku', 'kuku', 'buku', 'batu'],
-    jawabanBenar: 2,
-    penjelasan: 'Suku kata “bu” ditambah “ku” dibaca “buku”.',
-  },
-  {
-    id: 3,
-    level: 'Doa Harian',
-    pertanyaan:
-      'Sebelum memulai belajar bersama Kakak Pengajar, kita membaca doa...',
-    pilihan: [
-      'Rabbi zidnii ‘ilmaa, warzuqnii fahmaa',
-      'Bismika Allahumma ahyaa wa bismika amuut',
-      'Alhamdulillaahilladzii ath-amanaa',
-      'Subhaanakallaahumma rabbanaa',
-    ],
-    jawabanBenar: 0,
-    penjelasan:
-      '“Rabbi zidnii ‘ilmaa, warzuqnii fahmaa” adalah doa memohon tambahan ilmu dan pemahaman.',
-  },
-  {
-    id: 4,
-    level: 'Adab Anak',
-    pertanyaan:
-      'Ketika ingin meminjam penghapus milik teman atau Kakak Pengajar, ucapan yang paling santun adalah...',
-    pilihan: [
-      'Ambil saja langsung tanpa bilang',
-      'Tolong, bolehkah aku pinjam penghapus sebentar?',
-      'Cepat berikan penghapusmu ke aku!',
-      'Diam sambil menarik penghapusnya',
-    ],
-    jawabanBenar: 1,
-    penjelasan:
-      'Mengucapkan “Tolong” dengan nada ramah menunjukkan adab menghargai orang lain.',
-  },
-  {
-    id: 5,
-    level: 'Calistung • Pengurangan',
-    pertanyaan:
-      'Zaid memiliki 8 kelereng. Sebanyak 3 kelereng diberikan kepada adiknya. Sisa kelereng Zaid adalah...',
-    pilihan: ['4 kelereng', '5 kelereng', '6 kelereng', '7 kelereng'],
-    jawabanBenar: 1,
-    penjelasan: '8 kelereng dikurangi 3 kelereng = 5 kelereng.',
-  },
-  {
-    id: 6,
-    level: 'Mengenal Huruf',
-    pertanyaan:
-      'Kata berikut yang diawali huruf “S” dan berarti jeda belajar yang tenang adalah...',
-    pilihan: ['Rumah', 'Saktah', 'Taman', 'Pasar'],
-    jawabanBenar: 1,
-    penjelasan: '“Saktah” diawali huruf S dan berarti jeda tenang.',
-  },
-  {
-    id: 7,
-    level: 'Adab Makan',
-    pertanyaan:
-      'Manakah urutan adab makan yang paling tepat untuk dipraktikkan setiap hari?',
-    pilihan: [
-      'Langsung makan sambil berdiri dengan tangan kiri',
-      'Cuci tangan, duduk rapi, berdoa, lalu makan dengan tangan kanan',
-      'Berlari sambil memegang roti tanpa mencuci tangan',
-      'Makan tergesa-gesa sambil berbicara keras',
-    ],
-    jawabanBenar: 1,
-    penjelasan:
-      'Mencuci tangan, duduk tenang, berdoa, dan menggunakan tangan kanan adalah adab makan terbaik.',
-  },
-  {
-    id: 8,
-    level: 'Calistung • Cerita',
-    pertanyaan:
-      'Setiap hari Senin dan Rabu, Aisyah membaca 6 halaman Iqra. Berapa total halaman yang dibaca dalam 2 hari itu?',
-    pilihan: ['10 halaman', '11 halaman', '12 halaman', '14 halaman'],
-    jawabanBenar: 2,
-    penjelasan: '6 halaman + 6 halaman = 12 halaman.',
-  },
-  {
-    id: 9,
-    level: 'Doa & Makna',
-    pertanyaan:
-      'Potongan doa “Rabbighfir lii wa liwaalidayya” mengajarkan kita untuk senantiasa...',
-    pilihan: [
-      'Meminta mainan baru setiap hari',
-      'Mendoakan ampunan dan kebaikan untuk kedua orang tua',
-      'Berangkat tidur lebih larut',
-      'Menunda merapikan buku belajar',
-    ],
-    jawabanBenar: 1,
-    penjelasan:
-      'Doa untuk kedua orang tua adalah bukti cinta dan bakti anak kepada Ayah dan Bunda.',
-  },
-  {
-    id: 10,
-    level: 'Adab & Kemandirian',
-    pertanyaan:
-      'Setelah selesai sesi les, meja belajar berantakan oleh pensil warna dan kertas. Sikap anak shalih adalah...',
-    pilihan: [
-      'Meninggalkannya agar dirapikan orang lain',
-      'Menyembunyikan pensil di bawah meja',
-      'Merapikan kembali pensil dan buku ke tempatnya dengan gembira',
-      'Menyalahkan adik atas meja yang berantakan',
-    ],
-    jawabanBenar: 2,
-    penjelasan:
-      'Merapikan alat belajar sendiri melatih kemandirian, kerapian, dan tanggung jawab.',
-  },
+const KUIS_TIERS = [
+  { key: 'paud_tk', label: 'PAUD & TK', desc: 'PAUD / KB, TK A, TK B' },
+  { key: 'sd_1_3', label: 'SD Kelas 1-3', desc: 'Kelas 1, Kelas 2, Kelas 3' },
+  { key: 'sd_4_6', label: 'SD Kelas 4-6', desc: 'Kelas 4, Kelas 5, Kelas 6' },
 ];
+
+const KUIS_SOAL_BY_TIER = {
+  paud_tk: [
+    {
+      id: 'pt-1',
+      level: 'Doa Makan 🍚',
+      pertanyaan:
+        '🍎 Sebelum mulai makan camilan enak bersama Ibu, kita membaca doa... 🤲',
+      pilihan: [
+        'Allahumma baarik lanaa fiimaa razaqtanaa ✨',
+        'Bismika Allahumma ahyaa 😴',
+        'Alhamdulillaahi rabbil ‘aalamiin 👍',
+        'Assalamu’alaikum warahmatullah 👋',
+      ],
+      jawabanBenar: 0,
+      penjelasan:
+        'MasyaAllah, betul! Membaca “Allahumma baarik lanaa...” memohon agar makanan kita jadi berkah dan menyehatkan badan.',
+    },
+    {
+      id: 'pt-2',
+      level: 'Doa Belajar 📖',
+      pertanyaan:
+        '📚 Saat duduk manis akan mulai belajar mengaji & mewarnai, kita berdoa agar diberi ilmu... ✨',
+      pilihan: [
+        'Rabbi zidnii ‘ilmaa, warzuqnii fahmaa 🌟',
+        'Subhaanakallaahumma 🌙',
+        'Bismillahi majreha ⛵',
+        'Allahummaghfir lii 💐',
+      ],
+      jawabanBenar: 0,
+      penjelasan:
+        'Pintar sekali! “Rabbi zidnii ‘ilmaa, warzuqnii fahmaa” artinya Ya Allah tambahkanlah aku ilmu dan beri aku pemahaman.',
+    },
+    {
+      id: 'pt-3',
+      level: 'Hijaiyah Dasar 🕌',
+      pertanyaan:
+        '✏️ Huruf hijaiyah yang paling pertama berbentuk tegak lurus seperti tiang (ا) adalah huruf... 🌟',
+      pilihan: ['Ba (ب)', 'Alif (ا)', 'Ta (ت)', 'Jim (ج)'],
+      jawabanBenar: 1,
+      penjelasan:
+        'Hebat! Huruf Alif (ا) berdiri tegak lurus dan menjadi huruf pertama dalam mengaji Iqra.',
+    },
+    {
+      id: 'pt-4',
+      level: 'Adab Salam 👋',
+      pertanyaan:
+        '🏡 Ketika baru sampai di rumah atau bertemu Kakak Pengajar, kita menyapa dengan mengucapkan... 😊',
+      pilihan: [
+        'Diam saja langsung masuk 🙊',
+        'Assalamu’alaikum 🤍',
+        'Halo cepat buka pintu! 🚪',
+        'Lari sambil berteriak 🏃',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Anak shalih selalu menyapa dengan ramah mengucapkan “Assalamu’alaikum” dan tersenyum manis.',
+    },
+    {
+      id: 'pt-5',
+      level: 'Hijaiyah Dasar 🔤',
+      pertanyaan:
+        '🥣 Huruf hijaiyah yang bentuknya seperti mangkuk dengan SATU titik di bawah (ب) disebut huruf... ✨',
+      pilihan: ['Alif (ا)', 'Ta (ت)', 'Ba (ب)', 'Tsa (ث)'],
+      jawabanBenar: 2,
+      penjelasan:
+        'Betul! Ba (ب) punya satu titik di bagian bawah seperti bakso di bawah mangkuk.',
+    },
+    {
+      id: 'pt-6',
+      level: 'Adab Berbagi 🤝',
+      pertanyaan:
+        '🖍️ Adik ingin meminjam krayon warna biru milikmu saat menggambar. Sikap yang paling baik adalah... 💛',
+      pilihan: [
+        'Menyembunyikan semua krayon di tas 🎒',
+        'Berbagi meminjamkan krayon dengan senang hati 🌈',
+        'Berteriak tidak boleh meminjam 😠',
+        'Melempar krayon ke lantai ❌',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Allah sayang pada anak yang suka berbagi dengan adik dan teman-temannya.',
+    },
+    {
+      id: 'pt-7',
+      level: 'Hijaiyah Dasar 🌟',
+      pertanyaan:
+        '👀 Huruf hijaiyah yang punya DUA titik di atas seperti dua mata yang tersenyum (ت) adalah... 😊',
+      pilihan: ['Ba (ب)', 'Ta (ت)', 'Ha (ح)', 'Dal (د)'],
+      jawabanBenar: 1,
+      penjelasan:
+        'Benar! Huruf Ta (ت) memiliki dua titik di atas mangkuknya.',
+    },
+    {
+      id: 'pt-8',
+      level: 'Adab Makan 🍓',
+      pertanyaan:
+        '🍌 Saat makan buah atau roti yang lezat, sebaiknya kita menggunakan tangan sebelah... 🤚',
+      pilihan: [
+        'Tangan kiri 🙅',
+        'Tangan kanan sambil duduk rapi 😊',
+        'Sambil berlari keliling ruangan 🏃',
+        'Tidak perlu cuci tangan 🖐️',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Mencuci tangan, duduk dengan tenang, dan makan memakai tangan kanan adalah sunnah Rasulullah SAW.',
+    },
+    {
+      id: 'pt-9',
+      level: 'Hijaiyah Dasar 🍒',
+      pertanyaan:
+        '✨ Huruf hijaiyah yang titiknya ada TIGA di atas seperti tiga buah ceri (ث) adalah huruf... 🍒',
+      pilihan: ['Alif (ا)', 'Ba (ب)', 'Ta (ت)', 'Tsa (ث)'],
+      jawabanBenar: 3,
+      penjelasan:
+        'Hebat! Tsa (ث) memiliki tiga titik di atas, cara membacanya lembut di ujung lidah.',
+    },
+    {
+      id: 'pt-10',
+      level: 'Doa Selesai Makan 🍽️',
+      pertanyaan:
+        '🧁 Setelah makan sampai kenyang dan piring sudah bersih, ucapan syukur kita kepada Allah adalah... 💖',
+      pilihan: [
+        'Alhamdulillah 💕',
+        'Permisi dulu 👋',
+        'Aduh capek 😅',
+        'Lupa berdoa 🙈',
+      ],
+      jawabanBenar: 0,
+      penjelasan:
+        'Mengucapkan “Alhamdulillah” tanda kita bersyukur atas rezeki makanan lezat dari Allah.',
+    },
+  ],
+
+  sd_1_3: [
+    {
+      id: 'sd13-1',
+      level: 'Harakat Hijaiyah',
+      pertanyaan:
+        'Garis miring kecil yang berada di ATAS huruf hijaiyah (contoh: بَ) sehingga dibaca berbunyi "a" disebut harakat...',
+      pilihan: ['Kasrah', 'Fathah', 'Dhammah', 'Sukun'],
+      jawabanBenar: 1,
+      penjelasan:
+        'Fathah adalah garis di atas huruf hijaiyah yang membuat bunyinya terbuka menjadi vokal “a” (contoh: ba).',
+    },
+    {
+      id: 'sd13-2',
+      level: 'Harakat Hijaiyah',
+      pertanyaan:
+        'Jika huruf Ta (ت) diberi harakat Kasrah di bawahnya (تِ), maka huruf tersebut dibaca menjadi...',
+      pilihan: ['ta', 'tu', 'ti', 'tan'],
+      jawabanBenar: 2,
+      penjelasan:
+        'Harakat Kasrah terletak di bawah huruf dan berbunyi “i”, sehingga تِ dibaca “ti”.',
+    },
+    {
+      id: 'sd13-3',
+      level: 'Surat Al-Ikhlas',
+      pertanyaan:
+        'Lanjutan ayat pertama Surat Al-Ikhlas “Qul huwallaahu ahad” pada ayat kedua berbunyi...',
+      pilihan: [
+        'Allaahush shamad',
+        'Lam yalid wa lam yuulad',
+        'Malikinnas',
+        'Qul a’uudzu birabbil falaq',
+      ],
+      jawabanBenar: 0,
+      penjelasan:
+        'Ayat kedua Surat Al-Ikhlas adalah “Allaahush shamad”, yang berarti Allah tempat bergantung segala sesuatu.',
+    },
+    {
+      id: 'sd13-4',
+      level: 'Doa Keluar Rumah',
+      pertanyaan:
+        'Ketika melangkah keluar rumah menuju sekolah atau tempat mengaji, doa yang kita baca adalah...',
+      pilihan: [
+        'Bismillaahi tawakkaltu ‘alallaah, laa haula wa laa quwwata illaa billaah',
+        'Allahumma baarik lanaa fiimaa razaqtanaa',
+        'Bismika Allahumma ahyaa wa bismika amuut',
+        'Alhamdulillaahilladzii ahyaanaa ba’da maa amaatanaa',
+      ],
+      jawabanBenar: 0,
+      penjelasan:
+        'Dengan membaca “Bismillaahi tawakkaltu ‘alallaah...”, kita memohon perlindungan Allah sepanjang perjalanan.',
+    },
+    {
+      id: 'sd13-5',
+      level: 'Doa Orang Tua',
+      pertanyaan:
+        'Potongan doa untuk kedua orang tua “Rabbighfir lii wa liwaalidayya warhamhumaa...” memohon kepada Allah agar...',
+      pilihan: [
+        'Diberi mainan baru setiap pekan',
+        'Mengampuni dan menyayangi Ayah serta Bunda sebagaimana mereka merawat kita sejak kecil',
+        'Tidak perlu mengerjakan tugas sekolah',
+        'Selalu menang dalam permainan',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Mendoakan ampunan dan kasih sayang Allah untuk Ayah dan Bunda adalah wujud bakti anak yang mulia.',
+    },
+    {
+      id: 'sd13-6',
+      level: 'Surat An-Nas & Al-Falaq',
+      pertanyaan:
+        'Surat Al-Falaq dan Surat An-Nas sering dibaca bersama sebelum tidur maupun zikir pagi-petang sebagai doa...',
+      pilihan: [
+        'Meminta perlindungan hanya kepada Allah dari segala keburukan',
+        'Ucapan selamat pagi kepada teman',
+        'Penghitung waktu istirahat',
+        'Daftar nama buah-buahan',
+      ],
+      jawabanBenar: 0,
+      penjelasan:
+        'Al-Falaq dan An-Nas (Al-Mu’awwidzatain) adalah surat perlindungan agar hati tenang dalam penjagaan Allah.',
+    },
+    {
+      id: 'sd13-7',
+      level: 'Harakat Tanwin & Dhammah',
+      pertanyaan:
+        'Harakat yang bentuknya menyerupai koma kecil di atas huruf (contoh: بُ) dan berbunyi "u" adalah...',
+      pilihan: ['Fathah', 'Kasrah', 'Dhammah', 'Tasydid'],
+      jawabanBenar: 2,
+      penjelasan:
+        'Dhammah berada di atas huruf hijaiyah dan menghasilkan bunyi vokal “u” (contoh: bu).',
+    },
+    {
+      id: 'sd13-8',
+      level: 'Adab Sehari-hari',
+      pertanyaan:
+        'Saat Guru atau Ibu sedang menjelaskan materi di depan kita, sikap adab yang paling terpuji adalah...',
+      pilihan: [
+        'Berbicara dengan teman di sebelah',
+        'Menyimak dengan tenang, menatap wajah yang berbicara, dan tidak memotong pembicaraan',
+        'Bermain penghapus di atas meja',
+        'Langsung berlari keluar ruangan',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Menyimak dengan penuh perhatian adalah bentuk penghormatan kepada guru serta membantu ilmu mudah dipahami.',
+    },
+    {
+      id: 'sd13-9',
+      level: 'Adab Meminjam',
+      pertanyaan:
+        'Jika kita meminjam rautan atau buku cerita milik teman, hal yang wajib kita lakukan setelah selesai memakainya adalah...',
+      pilihan: [
+        'Membawanya pulang tanpa bilang',
+        'Menjaganya dengan hati-hati dan mengembalikannya sambil mengucapkan terima kasih',
+        'Menaruhnya di kolong meja teman lain',
+        'Menyembunyikannya agar bisa dipakai besok',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Menjaga barang pinjaman lalu mengembalikannya dengan ucapan terima kasih menumbuhkan rasa saling percaya.',
+    },
+    {
+      id: 'sd13-10',
+      level: 'Surat Al-Falaq',
+      pertanyaan:
+        'Bunyi ayat pertama dari Surat Al-Falaq yang tepat adalah...',
+      pilihan: [
+        'Qul a’uudzu birabbinnaas',
+        'Qul a’uudzu birabbil falaq',
+        'Tabbat yadaa abii lahabiw wa tabb',
+        'Idzaa jaa-a nashrullaahi wal fath',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Surat Al-Falaq diawali dengan “Qul a’uudzu birabbil falaq” (Katakanlah: Aku berlindung kepada Tuhan yang menguasai subuh).',
+    },
+  ],
+
+  sd_4_6: [
+    {
+      id: 'sd46-1',
+      level: 'Tajwid • Qalqalah',
+      pertanyaan:
+        'Manakah kelompok 5 huruf Qalqalah yang dibaca memantul apabila berharakat sukun atau diwaqafkan?',
+      pilihan: [
+        'ق ط ب ج د (Qaf, Tha, Ba, Jim, Dal)',
+        'ي ن م و (Ya, Nun, Mim, Wau)',
+        'ل ر (Lam, Ra)',
+        'ا و ي (Alif, Wau, Ya)',
+      ],
+      jawabanBenar: 0,
+      penjelasan:
+        'Huruf Qalqalah ada 5 (sering disingkat “Baju Di Thaqo”): ق، ط، ب، ج، د. Pantulan ringan di tengah kata disebut Qalqalah Sughra, sedangkan di akhir bacaan disebut Qalqalah Kubra.',
+    },
+    {
+      id: 'sd46-2',
+      level: 'Tajwid • Idgham',
+      pertanyaan:
+        'Apabila Nun Sukun (نْ) atau Tanwin bertemu salah satu huruf ي ن م و, maka hukum bacaannya adalah...',
+      pilihan: [
+        'Izhar Halqi (dibaca jelas)',
+        'Idgham Bighunnah (dimasukkan dengan dengung)',
+        'Qalqalah Kubra',
+        'Mad Thabi’i',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Idgham Bighunnah berarti meleburkan nun sukun/tanwin ke huruf berikutnya disertai suara dengung selama kurang lebih 2 harakat.',
+    },
+    {
+      id: 'sd46-3',
+      level: 'Tajwid • Mad Thabi’i',
+      pertanyaan:
+        'Berapakah panjang bacaan Mad Thabi’i (Mad Asli), misalnya pada lafaz “Qaala” (قَالَ)?',
+      pilihan: [
+        '1 harakat saja',
+        '2 harakat (1 alif)',
+        '5 harakat',
+        '6 harakat',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Mad Thabi’i dibaca panjang tepat 2 harakat secara wajar tanpa tergesa maupun berlebihan.',
+    },
+    {
+      id: 'sd46-4',
+      level: 'Tajwid • Idgham Bilaghunnah',
+      pertanyaan:
+        'Ketika Nun Sukun (نْ) atau Tanwin bertemu huruf Lam (ل) atau Ra (ر), bacaannya masuk tanpa dengung dan disebut...',
+      pilihan: [
+        'Ikhfa Haqiqi',
+        'Iqlab',
+        'Idgham Bilaghunnah',
+        'Izhar Syafawi',
+      ],
+      jawabanBenar: 2,
+      penjelasan:
+        'Idgham Bilaghunnah berlaku saat nun sukun/tanwin bertemu ل atau ر; huruf dilebur langsung tanpa suara dengung.',
+    },
+    {
+      id: 'sd46-5',
+      level: 'Pemahaman Makna Doa',
+      pertanyaan:
+        'Makna kalimat “Tawakkaltu ‘alallaah, laa haula wa laa quwwata illaa billaah” dalam doa keluar rumah mengajarkan kita...',
+      pilihan: [
+        'Berhenti berusaha sebelum mencoba',
+        'Berusaha sungguh-sungguh lalu berserah diri dan memohon kekuatan hanya kepada Allah',
+        'Berjalan cepat tanpa memperhatikan sekitar',
+        'Mengandalkan kemampuan diri sendiri semata',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Tawakal berarti mengiringi ikhtiar yang baik dengan keyakinan penuh bahwa segala kekuatan datang dari Allah SWT.',
+    },
+    {
+      id: 'sd46-6',
+      level: 'Adab & Kejujuran',
+      pertanyaan:
+        'Saat mengerjakan latihan soal mandiri dan tidak ada pengawas yang melihat di dekatmu, penerapan sikap jujur yang tepat adalah...',
+      pilihan: [
+        'Mengintip catatan buku sebentar agar nilai sempurna',
+        'Mengerjakan dengan kemampuan sendiri dan mengakui bagian yang belum dipahami untuk ditanyakan',
+        'Menyalin jawaban teman sebelah',
+        'Mengisi jawaban secara asal lalu segera menutup buku',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Kejujuran melatih hati yang bersih dan membuat pengajar tahu materi mana yang perlu didampingi kembali.',
+    },
+    {
+      id: 'sd46-7',
+      level: 'Pemahaman Makna Doa',
+      pertanyaan:
+        'Dalam doa memohon ilmu “Allahumma innii as-aluka ‘ilman naafi’an”, arti dari “‘ilman naafi’an” adalah...',
+      pilihan: [
+        'Ilmu yang sangat banyak untuk pamer',
+        'Ilmu yang bermanfaat bagi diri sendiri dan membawa kebaikan bagi sesama',
+        'Nilai ulangan tanpa perlu belajar',
+        'Hafalan yang cepat dilupakan',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Ilmu yang bermanfaat adalah ilmu yang diamalkan untuk kebaikan, melembutkan akhlak, dan menolong orang lain.',
+    },
+    {
+      id: 'sd46-8',
+      level: 'Adab Amanah',
+      pertanyaan:
+        'Secara tidak sengaja kamu menjatuhkan gelas air milik teman hingga tumpah. Sikap beradab dan bertanggung jawab adalah...',
+      pilihan: [
+        'Pergi diam-diam sebelum teman mengetahuinya',
+        'Menyalahkan anak lain yang lewat',
+        'Segera meminta maaf dengan tulus dan ikut membantu membersihkannya',
+        'Menunggu orang tua yang membereskan',
+      ],
+      jawabanBenar: 2,
+      penjelasan:
+        'Berani mengakui kekeliruan, meminta maaf dengan tulus, dan bertanggung jawab mencerminkan akhlak terpuji.',
+    },
+    {
+      id: 'sd46-9',
+      level: 'Tajwid • Iqlab',
+      pertanyaan:
+        'Apabila Nun Sukun (نْ) atau Tanwin bertemu dengan huruf Ba (ب), maka bunyinya berubah menjadi seperti Mim disertai dengung. Hukum ini disebut...',
+      pilihan: ['Izhar', 'Iqlab', 'Qalqalah', 'Mad Wajib'],
+      jawabanBenar: 1,
+      penjelasan:
+        'Iqlab artinya membalikkan bunyi nun sukun/tanwin menjadi mim samar (dengan bibir tertutup ringan) ketika bertemu huruf Ba (ب).',
+    },
+    {
+      id: 'sd46-10',
+      level: 'Adab Kepada Guru & Orang Tua',
+      pertanyaan:
+        'Ketika berbeda pendapat dengan teman saat berdiskusi kelompok belajar, cara menjaga adab Islami adalah...',
+      pilihan: [
+        'Membantah dengan suara keras sampai teman terdiam',
+        'Mendengarkan pendapat teman hingga selesai, lalu menyampaikan usulan dengan tutur kata santun',
+        'Menolak berbicara dengan kelompok',
+        'Menertawakan pendapat yang berbeda',
+      ],
+      jawabanBenar: 1,
+      penjelasan:
+        'Menghargai pendapat orang lain dan bertutur kata lembut membuat suasana belajar tetap tenang dan penuh ukhuwah.',
+    },
+  ],
+};
+
+function detectQuizTierFromJenjang(rawJenjang) {
+  const clean = normalizeJenjangToken(rawJenjang);
+  if (!clean) return 'paud_tk';
+  if (
+    clean.includes('paud') ||
+    clean === 'kb' ||
+    clean.startsWith('kb ') ||
+    clean.startsWith('kb/') ||
+    clean.includes('tk')
+  ) {
+    return 'paud_tk';
+  }
+  if (/(?:kelas|sd)?\s*[123]\b/.test(clean)) {
+    return 'sd_1_3';
+  }
+  if (/(?:kelas|sd)?\s*[456]\b/.test(clean)) {
+    return 'sd_4_6';
+  }
+  return 'paud_tk';
+}
 
 function formatTanggalHariIni() {
   const now = new Date();
@@ -361,6 +687,14 @@ function formatTanggalHariIni() {
   const month = BULAN_PENDEK[now.getMonth()];
   const year = now.getFullYear();
   return `${day} ${month} ${year}`;
+}
+
+function formatTanggalDDMMYYYY() {
+  const now = new Date();
+  const day = String(now.getDate()).padStart(2, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const year = now.getFullYear();
+  return `${day}/${month}/${year}`;
 }
 
 function generateId(prefix) {
@@ -412,6 +746,9 @@ function normalizeProgresRow(row) {
       row.Catatan_Perkembangan ?? row.catatan_perkembangan
     ),
     Pengajar: normalizeText(row.Pengajar ?? row.pengajar),
+    Foto_Bulanan: normalizeText(
+      row.Foto_Bulanan ?? row.foto_bulanan ?? row.Foto ?? row.foto
+    ).trim(),
   };
 }
 
@@ -711,6 +1048,12 @@ export default function App() {
     statusHadir: 'Hadir',
     catatan: '',
     pengajar: 'Kak Annisa',
+    isLaporanBulanan: false,
+    fotoUri: '',
+    fotoBase64: '',
+    fotoName: '',
+    fotoMimeType: '',
+    pickerError: '',
     error: '',
   });
 
@@ -742,6 +1085,9 @@ export default function App() {
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizFinished, setQuizFinished] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState('');
+  const [selectedQuizTier, setSelectedQuizTier] = useState('paud_tk');
+  const [selectedPertemuanIndex, setSelectedPertemuanIndex] = useState(null);
+  const [showPhotoSourceChoices, setShowPhotoSourceChoices] = useState(false);
 
   const starPulse = useRef(new Animated.Value(1)).current;
   const certScale = useRef(new Animated.Value(1)).current;
@@ -890,6 +1236,12 @@ export default function App() {
     setActiveTab('beranda');
     setShowTentang(false);
     setSelectedKurikulumJenjang(KURIKULUM_JENJANG_TABS[0]);
+    setSelectedQuizTier('paud_tk');
+    setSelectedPertemuanIndex(null);
+    setShowPhotoSourceChoices(false);
+    setQuizIndex(0);
+    setQuizAnswers({});
+    setQuizFinished(false);
     setSyncError('');
   };
 
@@ -1107,31 +1459,122 @@ export default function App() {
         ? currentUser.Nama_User
         : currentUser?.Nama_User || PENGAJAR_OPTIONS[0];
 
+    setShowPhotoSourceChoices(false);
     setProgresModal({
       visible: true,
       mode: 'add',
       id: '',
-      tanggal: formatTanggalHariIni(),
+      tanggal: formatTanggalDDMMYYYY(),
       namaAnak: defaultStudent,
       statusHadir: 'Hadir',
       catatan: '',
       pengajar: defaultPengajar,
+      isLaporanBulanan: false,
+      fotoUri: '',
+      fotoBase64: '',
+      fotoName: '',
+      fotoMimeType: '',
+      pickerError: '',
       error: '',
     });
   };
 
   const openEditProgres = (item) => {
+    setShowPhotoSourceChoices(false);
+    const hasFoto = Boolean(item.Foto_Bulanan);
     setProgresModal({
       visible: true,
       mode: 'edit',
       id: item.ID,
-      tanggal: item.Tanggal || formatTanggalHariIni(),
+      tanggal: item.Tanggal || formatTanggalDDMMYYYY(),
       namaAnak: item.Nama_Anak,
       statusHadir: item.Status_Hadir || 'Hadir',
       catatan: item.Catatan_Perkembangan,
       pengajar: item.Pengajar || currentUser?.Nama_User || PENGAJAR_OPTIONS[0],
+      isLaporanBulanan: hasFoto,
+      fotoUri: item.Foto_Bulanan || '',
+      fotoBase64: '',
+      fotoName: '',
+      fotoMimeType: '',
+      pickerError: '',
       error: '',
     });
+  };
+
+  const handlePickLaporanPhoto = async (source) => {
+    setProgresModal((prev) => ({ ...prev, error: '', pickerError: '' }));
+    try {
+      if (source === 'camera') {
+        const camPerm = await ImagePicker.requestCameraPermissionsAsync();
+        if (camPerm && camPerm.granted === false) {
+          setProgresModal((prev) => ({
+            ...prev,
+            pickerError:
+              'Izin kamera diperlukan untuk mengambil foto langsung.',
+          }));
+          return;
+        }
+      } else {
+        const libPerm =
+          await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (libPerm && libPerm.granted === false) {
+          setProgresModal((prev) => ({
+            ...prev,
+            pickerError: 'Izin galeri diperlukan untuk memilih foto.',
+          }));
+          return;
+        }
+      }
+
+      const pickerOptions = {
+        mediaTypes: ['images'],
+        quality: 0.4,
+        base64: true,
+      };
+
+      const result =
+        source === 'camera'
+          ? await ImagePicker.launchCameraAsync(pickerOptions)
+          : await ImagePicker.launchImageLibraryAsync(pickerOptions);
+
+      if (result.canceled || !result.assets || result.assets.length === 0) {
+        return;
+      }
+
+      const asset = result.assets[0];
+      const mimeType = asset.mimeType || 'image/jpeg';
+      const rawExt = mimeType.split('/')[1] || 'jpg';
+      const cleanExt = rawExt === 'jpeg' ? 'jpg' : rawExt;
+      const fileName =
+        asset.fileName || `laporan-bulanan-${Date.now()}.${cleanExt}`;
+
+      let cleanBase64 = asset.base64 || '';
+      if (!cleanBase64 && asset.uri && asset.uri.startsWith('data:')) {
+        const commaIdx = asset.uri.indexOf(',');
+        cleanBase64 = commaIdx >= 0 ? asset.uri.slice(commaIdx + 1) : '';
+      }
+
+      const previewUri =
+        asset.uri ||
+        (cleanBase64 ? `data:${mimeType};base64,${cleanBase64}` : '');
+
+      setProgresModal((prev) => ({
+        ...prev,
+        fotoUri: previewUri,
+        fotoBase64: cleanBase64,
+        fotoName: fileName,
+        fotoMimeType: mimeType,
+        pickerError: '',
+      }));
+      setShowPhotoSourceChoices(false);
+    } catch (err) {
+      setProgresModal((prev) => ({
+        ...prev,
+        pickerError:
+          err.message ||
+          'Tidak dapat membuka galeri atau kamera pada perangkat ini.',
+      }));
+    }
   };
 
   const toggleProgresTag = (tag) => {
@@ -1173,11 +1616,19 @@ export default function App() {
         progresModal.pengajar.trim() || PENGAJAR_OPTIONS[0],
       ];
 
-      await postSpreadsheetAction(
+      const payload =
         progresModal.mode === 'edit'
           ? { sheet: 'Progres', action: 'update', id, row }
-          : { sheet: 'Progres', action: 'add', row }
-      );
+          : { sheet: 'Progres', action: 'add', row };
+
+      if (progresModal.isLaporanBulanan && progresModal.fotoBase64) {
+        payload.fotoBase64 = progresModal.fotoBase64;
+        payload.fotoName =
+          progresModal.fotoName || `laporan-bulanan-${Date.now()}.jpg`;
+        payload.fotoMimeType = progresModal.fotoMimeType || 'image/jpeg';
+      }
+
+      await postSpreadsheetAction(payload);
 
       setProgresModal((prev) => ({ ...prev, visible: false }));
       await refreshLiveData();
@@ -1363,12 +1814,27 @@ export default function App() {
   );
 
   /* Saktah Play */
-  const quizStarCount = KUIS_SOAL_10.reduce(
+  const activeQuizTier = isWali
+    ? detectQuizTierFromJenjang(currentUser?.Jenjang_Kelas)
+    : selectedQuizTier;
+  const activeQuizTierMeta =
+    KUIS_TIERS.find((t) => t.key === activeQuizTier) || KUIS_TIERS[0];
+  const activeQuizQuestions =
+    KUIS_SOAL_BY_TIER[activeQuizTier] || KUIS_SOAL_BY_TIER.paud_tk;
+
+  const quizStarCount = activeQuizQuestions.reduce(
     (sum, soal) => sum + (quizAnswers[soal.id] === soal.jawabanBenar ? 1 : 0),
     0
   );
-  const currentQuestion = KUIS_SOAL_10[quizIndex];
+  const safeQuizIndex = Math.min(quizIndex, activeQuizQuestions.length - 1);
+  const currentQuestion = activeQuizQuestions[safeQuizIndex];
   const selectedQuizChoice = quizAnswers[currentQuestion.id];
+
+  const handleSelectAdminQuizTier = (tierKey) => {
+    setSelectedQuizTier(tierKey);
+    setQuizIndex(0);
+    setQuizFinished(false);
+  };
 
   const handleSelectQuizAnswer = (idx) => {
     if (selectedQuizChoice !== undefined) return;
@@ -1382,7 +1848,7 @@ export default function App() {
   };
 
   const handleNextQuizStep = () => {
-    if (quizIndex < KUIS_SOAL_10.length - 1) {
+    if (safeQuizIndex < activeQuizQuestions.length - 1) {
       setQuizIndex((prev) => prev + 1);
     } else {
       setQuizFinished(true);
@@ -1391,8 +1857,12 @@ export default function App() {
   };
 
   const handleRestartQuiz = () => {
+    const clearPatch = {};
+    activeQuizQuestions.forEach((q) => {
+      clearPatch[q.id] = undefined;
+    });
     setQuizIndex(0);
-    setQuizAnswers({});
+    setQuizAnswers((prev) => ({ ...prev, ...clearPatch }));
     setQuizFinished(false);
   };
 
@@ -2445,14 +2915,17 @@ export default function App() {
 
   /* Tab 3: Progres (Admin: CRUD semua murid, Wali: Read-Only Nama_Anak) */
   const renderProgresTab = () => {
-    const hadirTotal = visibleProgres.filter(
+    const hadirRecords = visibleProgres.filter(
       (p) => p.Status_Hadir.toLowerCase() === 'hadir'
-    ).length;
+    );
+    const hadirTotal = hadirRecords.length;
     const progressTarget = 12;
     const progressPct = Math.min(
       100,
       Math.round((hadirTotal / progressTarget) * 100)
     );
+    const activePertemuan =
+      selectedPertemuanIndex !== null ? hadirRecords[selectedPertemuanIndex] : null;
 
     return (
       <View style={styles.tabBody}>
@@ -2508,18 +2981,33 @@ export default function App() {
           {/* Stempel Pertemuan dari Progres */}
           <View style={styles.stampMiniWrap}>
             {Array.from({ length: 12 }, (_, idx) => {
-              const rec = visibleProgres[idx];
-              const isHadir =
-                rec && rec.Status_Hadir.toLowerCase() === 'hadir';
+              const rec = hadirRecords[idx];
+              const isHadir = Boolean(rec);
+              const isSelected = selectedPertemuanIndex === idx && isHadir;
               return (
-                <View
+                <TouchableOpacity
                   key={idx}
+                  activeOpacity={isHadir ? 0.78 : 1}
+                  disabled={!isHadir}
+                  onPress={() =>
+                    setSelectedPertemuanIndex((prev) =>
+                      prev === idx ? null : idx
+                    )
+                  }
                   style={[
                     styles.stampMiniCircle,
                     isHadir
                       ? styles.stampMiniCircleActive
                       : styles.stampMiniCircleIdle,
+                    isSelected && styles.stampMiniCircleSelected,
                   ]}
+                  accessibilityLabel={
+                    isHadir
+                      ? `Pertemuan ke-${idx + 1} hadir pada ${
+                          rec.Tanggal || '-'
+                        }`
+                      : `Pertemuan ke-${idx + 1} belum hadir`
+                  }
                 >
                   {isHadir ? (
                     <Ionicons
@@ -2532,10 +3020,49 @@ export default function App() {
                       {idx + 1}
                     </Text>
                   )}
-                </View>
+                </TouchableOpacity>
               );
             })}
           </View>
+
+          {activePertemuan ? (
+            <View style={styles.pertemuanSummaryBox}>
+              <View style={styles.pertemuanSummaryHeader}>
+                <View style={styles.pertemuanSummaryTitleRow}>
+                  <Ionicons
+                    name="calendar-outline"
+                    size={15}
+                    color={COLORS.forest}
+                  />
+                  <Text style={[styles.pertemuanSummaryTitle, fonts.sansBold]}>
+                    Pertemuan ke-{selectedPertemuanIndex + 1} •{' '}
+                    {activePertemuan.Tanggal || 'Tanggal belum tercatat'}
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.pertemuanCloseBtn}
+                  activeOpacity={0.75}
+                  onPress={() => setSelectedPertemuanIndex(null)}
+                >
+                  <Ionicons name="close" size={14} color={COLORS.forest} />
+                </TouchableOpacity>
+              </View>
+              <Text style={[styles.pertemuanSummaryMeta, fonts.sansRegular]}>
+                Dilaksanakan bersama {activePertemuan.Pengajar || 'Pengajar'}
+                {activePertemuan.Nama_Anak
+                  ? ` untuk ${activePertemuan.Nama_Anak}`
+                  : ''}
+                {activePertemuan.Catatan_Perkembangan
+                  ? ` — “${activePertemuan.Catatan_Perkembangan}”`
+                  : '.'}
+              </Text>
+            </View>
+          ) : hadirTotal > 0 ? (
+            <Text style={[styles.pertemuanHintText, fonts.sansRegular]}>
+              Ketuk lingkaran hijau untuk melihat tanggal pelaksanaan pertemuan
+              ke-1 s/d ke-{Math.min(12, hadirTotal)}.
+            </Text>
+          ) : null}
         </PaperCard>
 
         {/* Daftar Murid & Kode Akses Wali + Filter (Admin) */}
@@ -2700,7 +3227,10 @@ export default function App() {
                       active && styles.filterPillActive,
                     ]}
                     activeOpacity={0.8}
-                    onPress={() => setSelectedAnakFilter(name)}
+                    onPress={() => {
+                      setSelectedAnakFilter(name);
+                      setSelectedPertemuanIndex(null);
+                    }}
                   >
                     <Text
                       style={[
@@ -2743,7 +3273,7 @@ export default function App() {
                 layerColor={isHadir ? COLORS.forest : COLORS.sageDark}
               >
                 <View style={styles.progresCardTop}>
-                  <View style={styles.progresDateBadge}>
+                  <View style={styles.progresDateBadgePill}>
                     <Ionicons
                       name="calendar-outline"
                       size={13}
@@ -2753,23 +3283,40 @@ export default function App() {
                       {item.Tanggal || '-'}
                     </Text>
                   </View>
-                  <View
-                    style={[
-                      styles.statusHadirPill,
-                      isHadir
-                        ? styles.statusHadirYes
-                        : styles.statusHadirOther,
-                    ]}
-                  >
-                    <Text
+
+                  <View style={styles.progresBadgesRight}>
+                    {Boolean(item.Foto_Bulanan) && (
+                      <View style={styles.laporanBulananBadge}>
+                        <Ionicons
+                          name="camera-outline"
+                          size={12}
+                          color={COLORS.moss}
+                        />
+                        <Text
+                          style={[styles.laporanBulananBadgeText, fonts.sansBold]}
+                        >
+                          Laporan Bulanan
+                        </Text>
+                      </View>
+                    )}
+                    <View
                       style={[
-                        styles.statusHadirText,
-                        fonts.sansBold,
-                        isHadir && { color: COLORS.ivory },
+                        styles.statusHadirPill,
+                        isHadir
+                          ? styles.statusHadirYes
+                          : styles.statusHadirOther,
                       ]}
                     >
-                      {item.Status_Hadir}
-                    </Text>
+                      <Text
+                        style={[
+                          styles.statusHadirText,
+                          fonts.sansBold,
+                          isHadir && { color: COLORS.ivory },
+                        ]}
+                      >
+                        {item.Status_Hadir}
+                      </Text>
+                    </View>
                   </View>
                 </View>
 
@@ -2788,6 +3335,16 @@ export default function App() {
                 <Text style={[styles.progresCatatan, fonts.sansRegular]}>
                   {item.Catatan_Perkembangan || 'Tidak ada catatan tambahan.'}
                 </Text>
+
+                {Boolean(item.Foto_Bulanan) && (
+                  <View style={styles.progresFotoWrap}>
+                    <Image
+                      source={{ uri: item.Foto_Bulanan }}
+                      style={styles.progresFotoImage}
+                      resizeMode="cover"
+                    />
+                  </View>
+                )}
 
                 <View style={styles.progresMetaFooter}>
                   <View style={styles.pengajarBadge}>
@@ -3321,176 +3878,235 @@ export default function App() {
               );
             })}
           </View>
-        ) : quizFinished ? (
-          <Animated.View style={{ transform: [{ scale: certScale }] }}>
-            <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
-              <View style={styles.certContainer}>
-                <View style={styles.certTopRibbon}>
-                  <Feather name="award" size={32} color={COLORS.gold} />
-                </View>
-                <Text style={[styles.certOrgTag, fonts.sansBold]}>
-                  SERTIFIKAT APRESIASI SAKTAH PLAY
+        ) : (
+          <View>
+            {isAdmin ? (
+              <View style={styles.quizTierSelectorWrap}>
+                <Text style={[styles.microLabel, fonts.sansBold, { marginBottom: 6 }]}>
+                  PILIH TINGKAT SOAL MURID
                 </Text>
-                <Text style={[styles.certHeadline, fonts.loraBold]}>
-                  Hebat! Kamu meraih {quizStarCount} Bintang Hari Ini
-                </Text>
-                <Text style={[styles.certRecipient, fonts.sansSemi]}>
-                  Untuk{' '}
-                  {currentUser.Nama_Anak ||
-                    currentUser.Nama_User ||
-                    'Sahabat Saktah'}
-                </Text>
-                <View style={styles.certStarsGrid}>
-                  {KUIS_SOAL_10.map((soal) => {
-                    const earned = quizAnswers[soal.id] === soal.jawabanBenar;
+                <View style={styles.quizTierBtnRow}>
+                  {KUIS_TIERS.map((tier) => {
+                    const selected = activeQuizTier === tier.key;
                     return (
-                      <View
-                        key={soal.id}
+                      <TouchableOpacity
+                        key={tier.key}
                         style={[
-                          styles.certStarChip,
-                          earned
-                            ? styles.certStarChipEarned
-                            : styles.certStarChipEmpty,
+                          styles.quizTierBtn,
+                          selected && styles.quizTierBtnActive,
                         ]}
+                        activeOpacity={0.82}
+                        onPress={() => handleSelectAdminQuizTier(tier.key)}
                       >
-                        <Ionicons
-                          name={earned ? 'star' : 'star-outline'}
-                          size={18}
-                          color={earned ? COLORS.gold : COLORS.textMuted}
-                        />
-                      </View>
+                        <Text
+                          style={[
+                            styles.quizTierBtnText,
+                            fonts.sansBold,
+                            selected && styles.quizTierBtnTextActive,
+                          ]}
+                        >
+                          {tier.label}
+                        </Text>
+                      </TouchableOpacity>
                     );
                   })}
                 </View>
-                <TouchableOpacity
-                  style={styles.quizPrimaryBtn}
-                  activeOpacity={0.82}
-                  onPress={handleRestartQuiz}
-                >
-                  <Ionicons name="refresh" size={18} color={COLORS.ivory} />
-                  <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
-                    Main Kuis Bintang Lagi
+              </View>
+            ) : (
+              <PaperCard variant="sage" layerColor={COLORS.forest}>
+                <View style={styles.quizWaliPackageRow}>
+                  <View style={styles.kurikulumHeroBadge}>
+                    <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
+                      Paket Kuis: {activeQuizTierMeta.label}
+                    </Text>
+                  </View>
+                  <Text style={[styles.quizWaliPackageDesc, fonts.sansRegular]}>
+                    Menyesuaikan jenjang{' '}
+                    {currentUser?.Jenjang_Kelas || activeQuizTierMeta.label}
                   </Text>
-                </TouchableOpacity>
-              </View>
-            </PaperCard>
-          </Animated.View>
-        ) : (
-          <View>
-            <PaperCard variant="sage" layerColor={COLORS.forest}>
-              <View style={styles.quizTopBar}>
-                <Text style={[styles.quizProgressLabel, fonts.sansBold]}>
-                  Soal {quizIndex + 1} dari {KUIS_SOAL_10.length}
-                </Text>
-                <Animated.View
-                  style={[
-                    styles.quizStarCounter,
-                    { transform: [{ scale: starPulse }] },
-                  ]}
-                >
-                  <Ionicons name="star" size={15} color={COLORS.gold} />
-                  <Text style={[styles.quizStarCounterText, fonts.sansBold]}>
-                    {quizStarCount} Bintang
-                  </Text>
-                </Animated.View>
-              </View>
-            </PaperCard>
+                </View>
+              </PaperCard>
+            )}
 
-            <PaperCard variant="ivory" layerColor={COLORS.moss}>
-              <View style={styles.levelBadge}>
-                <Text style={[styles.levelBadgeText, fonts.sansBold]}>
-                  {currentQuestion.level}
-                </Text>
-              </View>
-              <Text style={[styles.questionText, fonts.loraBold]}>
-                {currentQuestion.pertanyaan}
-              </Text>
-
-              {currentQuestion.pilihan.map((opt, idx) => {
-                const isAnswered = selectedQuizChoice !== undefined;
-                const isChosen = selectedQuizChoice === idx;
-                const isRight = idx === currentQuestion.jawabanBenar;
-
-                let optBg = COLORS.cream;
-                let optBorder = COLORS.forest;
-                let letterBg = COLORS.forest;
-                let textColor = COLORS.textPrimary;
-
-                if (isAnswered) {
-                  if (isRight) {
-                    optBg = COLORS.sage;
-                    optBorder = COLORS.forest;
-                  } else if (isChosen) {
-                    optBg = COLORS.dangerBg;
-                    optBorder = COLORS.dangerText;
-                    letterBg = COLORS.dangerText;
-                    textColor = COLORS.dangerText;
-                  }
-                }
-
-                return (
-                  <TouchableOpacity
-                    key={`${currentQuestion.id}-${idx}`}
-                    style={[
-                      styles.quizOptionBtn,
-                      { backgroundColor: optBg, borderColor: optBorder },
-                    ]}
-                    activeOpacity={isAnswered ? 1 : 0.8}
-                    disabled={isAnswered}
-                    onPress={() => handleSelectQuizAnswer(idx)}
-                  >
-                    <View
-                      style={[
-                        styles.quizOptionLetter,
-                        { backgroundColor: letterBg },
-                      ]}
+            {quizFinished ? (
+              <Animated.View style={{ transform: [{ scale: certScale }] }}>
+                <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
+                  <View style={styles.certContainer}>
+                    <View style={styles.certTopRibbon}>
+                      <Feather name="award" size={32} color={COLORS.gold} />
+                    </View>
+                    <Text style={[styles.certOrgTag, fonts.sansBold]}>
+                      SERTIFIKAT APRESIASI SAKTAH PLAY •{' '}
+                      {activeQuizTierMeta.label.toUpperCase()}
+                    </Text>
+                    <Text style={[styles.certHeadline, fonts.loraBold]}>
+                      Hebat! Kamu meraih {quizStarCount} Bintang Hari Ini
+                    </Text>
+                    <Text style={[styles.certRecipient, fonts.sansSemi]}>
+                      Untuk{' '}
+                      {currentUser.Nama_Anak ||
+                        currentUser.Nama_User ||
+                        'Sahabat Saktah'}
+                    </Text>
+                    <View style={styles.certStarsGrid}>
+                      {activeQuizQuestions.map((soal) => {
+                        const earned = quizAnswers[soal.id] === soal.jawabanBenar;
+                        return (
+                          <View
+                            key={soal.id}
+                            style={[
+                              styles.certStarChip,
+                              earned
+                                ? styles.certStarChipEarned
+                                : styles.certStarChipEmpty,
+                            ]}
+                          >
+                            <Ionicons
+                              name={earned ? 'star' : 'star-outline'}
+                              size={18}
+                              color={earned ? COLORS.gold : COLORS.textMuted}
+                            />
+                          </View>
+                        );
+                      })}
+                    </View>
+                    <TouchableOpacity
+                      style={styles.quizPrimaryBtn}
+                      activeOpacity={0.82}
+                      onPress={handleRestartQuiz}
                     >
-                      <Text style={[styles.quizOptionLetterText, fonts.sansBold]}>
-                        {['A', 'B', 'C', 'D'][idx]}
+                      <Ionicons name="refresh" size={18} color={COLORS.ivory} />
+                      <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
+                        Main Kuis Bintang Lagi
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </PaperCard>
+              </Animated.View>
+            ) : (
+              <View>
+                <PaperCard variant="sage" layerColor={COLORS.forest}>
+                  <View style={styles.quizTopBar}>
+                    <View style={styles.quizTopLeftCol}>
+                      <Text style={[styles.quizProgressLabel, fonts.sansBold]}>
+                        Soal {safeQuizIndex + 1} dari{' '}
+                        {activeQuizQuestions.length}
+                      </Text>
+                      <Text style={[styles.quizTierSubNote, fonts.sansSemi]}>
+                        Paket Kuis: {activeQuizTierMeta.label}
                       </Text>
                     </View>
-                    <Text
+                    <Animated.View
                       style={[
-                        styles.quizOptionLabel,
-                        fonts.sansSemi,
-                        { color: textColor },
+                        styles.quizStarCounter,
+                        { transform: [{ scale: starPulse }] },
                       ]}
                     >
-                      {opt}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
+                      <Ionicons name="star" size={15} color={COLORS.gold} />
+                      <Text style={[styles.quizStarCounterText, fonts.sansBold]}>
+                        {quizStarCount} Bintang
+                      </Text>
+                    </Animated.View>
+                  </View>
+                </PaperCard>
 
-              {selectedQuizChoice !== undefined && (
-                <View style={styles.quizFeedbackCard}>
-                  <Text style={[styles.quizFeedbackHeading, fonts.sansBold]}>
-                    {selectedQuizChoice === currentQuestion.jawabanBenar
-                      ? 'MasyaAllah, Benar! +1 Bintang'
-                      : 'Hampir tepat!'}
-                  </Text>
-                  <Text style={[styles.quizFeedbackBody, fonts.sansRegular]}>
-                    {currentQuestion.penjelasan}
-                  </Text>
-                  <TouchableOpacity
-                    style={styles.quizPrimaryBtn}
-                    activeOpacity={0.82}
-                    onPress={handleNextQuizStep}
-                  >
-                    <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
-                      {quizIndex < KUIS_SOAL_10.length - 1
-                        ? 'Soal Berikutnya'
-                        : 'Lihat Sertifikat Apresiasi'}
+                <PaperCard variant="ivory" layerColor={COLORS.moss}>
+                  <View style={styles.levelBadge}>
+                    <Text style={[styles.levelBadgeText, fonts.sansBold]}>
+                      {currentQuestion.level}
                     </Text>
-                    <Ionicons
-                      name="arrow-forward"
-                      size={18}
-                      color={COLORS.ivory}
-                    />
-                  </TouchableOpacity>
-                </View>
-              )}
-            </PaperCard>
+                  </View>
+                  <Text style={[styles.questionText, fonts.loraBold]}>
+                    {currentQuestion.pertanyaan}
+                  </Text>
+
+                  {currentQuestion.pilihan.map((opt, idx) => {
+                    const isAnswered = selectedQuizChoice !== undefined;
+                    const isChosen = selectedQuizChoice === idx;
+                    const isRight = idx === currentQuestion.jawabanBenar;
+
+                    let optBg = COLORS.cream;
+                    let optBorder = COLORS.forest;
+                    let letterBg = COLORS.forest;
+                    let textColor = COLORS.textPrimary;
+
+                    if (isAnswered) {
+                      if (isRight) {
+                        optBg = COLORS.sage;
+                        optBorder = COLORS.forest;
+                      } else if (isChosen) {
+                        optBg = COLORS.dangerBg;
+                        optBorder = COLORS.dangerText;
+                        letterBg = COLORS.dangerText;
+                        textColor = COLORS.dangerText;
+                      }
+                    }
+
+                    return (
+                      <TouchableOpacity
+                        key={`${currentQuestion.id}-${idx}`}
+                        style={[
+                          styles.quizOptionBtn,
+                          { backgroundColor: optBg, borderColor: optBorder },
+                        ]}
+                        activeOpacity={isAnswered ? 1 : 0.8}
+                        disabled={isAnswered}
+                        onPress={() => handleSelectQuizAnswer(idx)}
+                      >
+                        <View
+                          style={[
+                            styles.quizOptionLetter,
+                            { backgroundColor: letterBg },
+                          ]}
+                        >
+                          <Text style={[styles.quizOptionLetterText, fonts.sansBold]}>
+                            {['A', 'B', 'C', 'D'][idx]}
+                          </Text>
+                        </View>
+                        <Text
+                          style={[
+                            styles.quizOptionLabel,
+                            fonts.sansSemi,
+                            { color: textColor },
+                          ]}
+                        >
+                          {opt}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+
+                  {selectedQuizChoice !== undefined && (
+                    <View style={styles.quizFeedbackCard}>
+                      <Text style={[styles.quizFeedbackHeading, fonts.sansBold]}>
+                        {selectedQuizChoice === currentQuestion.jawabanBenar
+                          ? 'MasyaAllah, Benar! +1 Bintang'
+                          : 'Hampir tepat!'}
+                      </Text>
+                      <Text style={[styles.quizFeedbackBody, fonts.sansRegular]}>
+                        {currentQuestion.penjelasan}
+                      </Text>
+                      <TouchableOpacity
+                        style={styles.quizPrimaryBtn}
+                        activeOpacity={0.82}
+                        onPress={handleNextQuizStep}
+                      >
+                        <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
+                          {safeQuizIndex < activeQuizQuestions.length - 1
+                            ? 'Soal Berikutnya'
+                            : 'Lihat Sertifikat Apresiasi'}
+                        </Text>
+                        <Ionicons
+                          name="arrow-forward"
+                          size={18}
+                          color={COLORS.ivory}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  )}
+                </PaperCard>
+              </View>
+            )}
           </View>
         )}
       </View>
@@ -3806,7 +4422,9 @@ export default function App() {
                 Data akan tersimpan ke tab Progres Google Sheets.
               </Text>
 
-              <Text style={[styles.inputLabel, fonts.sansBold]}>Tanggal *</Text>
+              <Text style={[styles.inputLabel, fonts.sansBold]}>
+                Tanggal Pertemuan *
+              </Text>
               <TextInput
                 style={[styles.textInput, fonts.sansRegular]}
                 value={progresModal.tanggal}
@@ -3817,7 +4435,7 @@ export default function App() {
                     error: '',
                   }))
                 }
-                placeholder="Contoh: 26 Nov 2026"
+                placeholder="DD/MM/YYYY (contoh: 13/12/2026)"
                 placeholderTextColor={COLORS.textMuted}
               />
 
@@ -4023,6 +4641,164 @@ export default function App() {
                 multiline
                 textAlignVertical="top"
               />
+
+              <TouchableOpacity
+                style={[
+                  styles.laporanToggleRow,
+                  progresModal.isLaporanBulanan &&
+                    styles.laporanToggleRowActive,
+                ]}
+                activeOpacity={0.8}
+                onPress={() => {
+                  setProgresModal((prev) => {
+                    const nextVal = !prev.isLaporanBulanan;
+                    return {
+                      ...prev,
+                      isLaporanBulanan: nextVal,
+                      pickerError: '',
+                      ...(nextVal
+                        ? {}
+                        : {
+                            fotoUri: '',
+                            fotoBase64: '',
+                            fotoName: '',
+                            fotoMimeType: '',
+                          }),
+                    };
+                  });
+                  setShowPhotoSourceChoices(false);
+                }}
+              >
+                <View
+                  style={[
+                    styles.laporanCheckbox,
+                    progresModal.isLaporanBulanan &&
+                      styles.laporanCheckboxChecked,
+                  ]}
+                >
+                  {progresModal.isLaporanBulanan && (
+                    <Feather name="check" size={14} color={COLORS.ivory} />
+                  )}
+                </View>
+                <View style={styles.flexOne}>
+                  <Text style={[styles.laporanToggleTitle, fonts.sansBold]}>
+                    Laporan Bulanan (Sertakan 1 Bukti Foto)
+                  </Text>
+                  <Text style={[styles.laporanToggleDesc, fonts.sansRegular]}>
+                    Centang khusus 1 bulan sekali bila ingin melampirkan foto
+                    kegiatan belajar anak.
+                  </Text>
+                </View>
+              </TouchableOpacity>
+
+              {progresModal.isLaporanBulanan && (
+                <View style={styles.laporanUploadBox}>
+                  <TouchableOpacity
+                    style={styles.photoPickerMainBtn}
+                    activeOpacity={0.82}
+                    onPress={() =>
+                      setShowPhotoSourceChoices((prev) => !prev)
+                    }
+                  >
+                    <Ionicons
+                      name="images-outline"
+                      size={18}
+                      color={COLORS.ivory}
+                    />
+                    <Text style={[styles.photoPickerMainText, fonts.sansBold]}>
+                      Pilih Foto dari Galeri / Kamera
+                    </Text>
+                  </TouchableOpacity>
+
+                  {(showPhotoSourceChoices || !progresModal.fotoUri) && (
+                    <View style={styles.photoSourceDualRow}>
+                      <TouchableOpacity
+                        style={styles.photoSourceBtn}
+                        activeOpacity={0.8}
+                        onPress={() => handlePickLaporanPhoto('gallery')}
+                      >
+                        <Ionicons
+                          name="image-outline"
+                          size={16}
+                          color={COLORS.forest}
+                        />
+                        <Text style={[styles.photoSourceBtnText, fonts.sansBold]}>
+                          Galeri Foto
+                        </Text>
+                      </TouchableOpacity>
+
+                      <TouchableOpacity
+                        style={styles.photoSourceBtn}
+                        activeOpacity={0.8}
+                        onPress={() => handlePickLaporanPhoto('camera')}
+                      >
+                        <Ionicons
+                          name="camera-outline"
+                          size={16}
+                          color={COLORS.forest}
+                        />
+                        <Text style={[styles.photoSourceBtnText, fonts.sansBold]}>
+                          Ambil Kamera
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  )}
+
+                  {progresModal.pickerError ? (
+                    <Text
+                      style={[
+                        styles.errorText,
+                        fonts.sansBold,
+                        { marginTop: 8 },
+                      ]}
+                    >
+                      {progresModal.pickerError}
+                    </Text>
+                  ) : null}
+
+                  {Boolean(progresModal.fotoUri) && (
+                    <View style={styles.progresPreviewWrap}>
+                      <Image
+                        source={{ uri: progresModal.fotoUri }}
+                        style={styles.progresFotoPreview}
+                        resizeMode="cover"
+                      />
+                      <View style={styles.progresPreviewFooter}>
+                        <Text
+                          style={[styles.progresPreviewName, fonts.sansSemi]}
+                          numberOfLines={1}
+                        >
+                          {progresModal.fotoName || 'Bukti Foto Laporan Bulanan'}
+                        </Text>
+                        <TouchableOpacity
+                          style={styles.photoClearBtn}
+                          activeOpacity={0.8}
+                          onPress={() =>
+                            setProgresModal((prev) => ({
+                              ...prev,
+                              fotoUri: '',
+                              fotoBase64: '',
+                              fotoName: '',
+                              fotoMimeType: '',
+                            }))
+                          }
+                        >
+                          <Ionicons
+                            name="trash-outline"
+                            size={14}
+                            color={COLORS.dangerText}
+                          />
+                          <Text
+                            style={[styles.photoClearBtnText, fonts.sansBold]}
+                          >
+                            Hapus
+                          </Text>
+                        </TouchableOpacity>
+                      </View>
+                    </View>
+                  )}
+                </View>
+              )}
 
               {progresModal.error ? (
                 <Text style={[styles.errorText, fonts.sansBold, { marginTop: 8 }]}>
@@ -5264,6 +6040,11 @@ const styles = StyleSheet.create({
   stampMiniCircleActive: {
     backgroundColor: COLORS.forest,
   },
+  stampMiniCircleSelected: {
+    borderWidth: 2.2,
+    borderColor: COLORS.goldBorder,
+    transform: [{ scale: 1.06 }],
+  },
   stampMiniCircleIdle: {
     backgroundColor: COLORS.cream,
     borderWidth: 1,
@@ -5274,6 +6055,54 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     color: COLORS.textMuted,
   },
+  pertemuanHintText: {
+    fontSize: 11.5,
+    color: COLORS.textMuted,
+    marginTop: 10,
+    lineHeight: 17,
+  },
+  pertemuanSummaryBox: {
+    marginTop: 12,
+    backgroundColor: COLORS.sage,
+    borderRadius: 14,
+    borderWidth: 1.2,
+    borderColor: COLORS.forest,
+    padding: 12,
+  },
+  pertemuanSummaryHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginBottom: 4,
+  },
+  pertemuanSummaryTitleRow: {
+    flex: 1,
+    flexShrink: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  pertemuanSummaryTitle: {
+    fontSize: 13,
+    color: COLORS.moss,
+    flexShrink: 1,
+  },
+  pertemuanCloseBtn: {
+    width: 24,
+    height: 24,
+    borderRadius: 8,
+    backgroundColor: COLORS.ivory,
+    borderWidth: 1,
+    borderColor: COLORS.forest,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pertemuanSummaryMeta: {
+    fontSize: 12,
+    color: COLORS.textBody,
+    lineHeight: 18,
+  },
   memberSwitchScroll: {
     paddingBottom: 14,
     gap: 8,
@@ -5282,6 +6111,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: 8,
     marginBottom: 8,
   },
@@ -5290,9 +6120,176 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 5,
   },
+  progresDateBadgePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: COLORS.creamDark,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS.forest,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  progresBadgesRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  laporanBulananBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: COLORS.goldSoft,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS.goldBorder,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  laporanBulananBadgeText: {
+    fontSize: 11,
+    color: COLORS.moss,
+  },
   progresDateText: {
     fontSize: 12,
     color: COLORS.forest,
+  },
+  progresFotoWrap: {
+    marginTop: 10,
+    borderRadius: 14,
+    borderWidth: 1.2,
+    borderColor: COLORS.forest,
+    overflow: 'hidden',
+    backgroundColor: COLORS.cream,
+  },
+  progresFotoImage: {
+    width: '100%',
+    height: 190,
+  },
+  laporanToggleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    backgroundColor: COLORS.cream,
+    borderRadius: 14,
+    borderWidth: 1.2,
+    borderColor: COLORS.sageDark,
+    padding: 12,
+    marginTop: 12,
+  },
+  laporanToggleRowActive: {
+    backgroundColor: COLORS.sage,
+    borderColor: COLORS.forest,
+  },
+  laporanCheckbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 8,
+    borderWidth: 1.4,
+    borderColor: COLORS.forest,
+    backgroundColor: COLORS.ivory,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 2,
+  },
+  laporanCheckboxChecked: {
+    backgroundColor: COLORS.forest,
+  },
+  laporanToggleTitle: {
+    fontSize: 13.5,
+    color: COLORS.moss,
+  },
+  laporanToggleDesc: {
+    fontSize: 11.5,
+    color: COLORS.textMuted,
+    marginTop: 2,
+    lineHeight: 16,
+  },
+  laporanUploadBox: {
+    marginTop: 10,
+    backgroundColor: COLORS.cream,
+    borderRadius: 14,
+    borderWidth: 1.2,
+    borderStyle: 'dashed',
+    borderColor: COLORS.forest,
+    padding: 12,
+  },
+  photoPickerMainBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: COLORS.forest,
+    borderRadius: 12,
+    minHeight: 44,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  photoPickerMainText: {
+    fontSize: 13,
+    color: COLORS.ivory,
+  },
+  photoSourceDualRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+  },
+  photoSourceBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: COLORS.ivory,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: COLORS.forest,
+    minHeight: 40,
+    paddingHorizontal: 10,
+  },
+  photoSourceBtnText: {
+    fontSize: 12,
+    color: COLORS.forest,
+  },
+  progresPreviewWrap: {
+    marginTop: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.forest,
+    backgroundColor: COLORS.ivory,
+    overflow: 'hidden',
+  },
+  progresFotoPreview: {
+    width: '100%',
+    height: 165,
+  },
+  progresPreviewFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  progresPreviewName: {
+    flex: 1,
+    fontSize: 11.5,
+    color: COLORS.textBody,
+  },
+  photoClearBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: COLORS.dangerBg,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+  },
+  photoClearBtnText: {
+    fontSize: 11,
+    color: COLORS.dangerText,
   },
   statusHadirPill: {
     borderRadius: 10,
@@ -5657,6 +6654,58 @@ const styles = StyleSheet.create({
   challengeBtnText: {
     fontSize: 13,
     color: COLORS.forest,
+  },
+  quizTierSelectorWrap: {
+    marginBottom: 14,
+  },
+  quizTierBtnRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  quizTierBtn: {
+    flexGrow: 1,
+    minWidth: 100,
+    minHeight: 42,
+    backgroundColor: COLORS.ivory,
+    borderRadius: 13,
+    borderWidth: 1.2,
+    borderColor: COLORS.forest,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quizTierBtnActive: {
+    backgroundColor: COLORS.forest,
+  },
+  quizTierBtnText: {
+    fontSize: 12.5,
+    color: COLORS.moss,
+    textAlign: 'center',
+  },
+  quizTierBtnTextActive: {
+    color: COLORS.ivory,
+  },
+  quizWaliPackageRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  quizWaliPackageDesc: {
+    fontSize: 12.5,
+    color: COLORS.moss,
+    flexShrink: 1,
+  },
+  quizTopLeftCol: {
+    flex: 1,
+    flexShrink: 1,
+  },
+  quizTierSubNote: {
+    fontSize: 11.5,
+    color: COLORS.forest,
+    marginTop: 2,
   },
   challengeBtnTextDone: {
     color: COLORS.ivory,

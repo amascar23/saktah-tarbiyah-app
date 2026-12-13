@@ -25,7 +25,15 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Izinkan Saktah Tarbiyah mengakses galeri foto untuk memilih bukti foto laporan bulanan anak.",
+          "cameraPermission": "Izinkan Saktah Tarbiyah menggunakan kamera untuk mengambil bukti foto laporan bulanan anak.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "extra": {
       "eas": {
