@@ -831,8 +831,7 @@ function buildProgresWhatsAppReport(studentName, records) {
   } else {
     records.slice(0, 12).forEach((item, index) => {
       lines.push(
-        `${index + 1}. ${item.Tanggal || '-'} • ${item.Status_Hadir} (${
-          item.Pengajar || 'Pengajar'
+        `${index + 1}. ${item.Tanggal || '-'} • ${item.Status_Hadir} (${item.Pengajar || 'Pengajar'
         })`
       );
       if (item.Catatan_Perkembangan) {
@@ -944,8 +943,8 @@ function PaperCard({
     variant === 'sage'
       ? COLORS.sage
       : variant === 'forest'
-      ? COLORS.forest
-      : COLORS.ivory;
+        ? COLORS.forest
+        : COLORS.ivory;
 
   return (
     <View style={[styles.paperWrap, showTape && styles.paperWrapWithTape]}>
@@ -1140,7 +1139,7 @@ export default function App() {
           AsyncStorage.setItem(
             SESSION_STORAGE_KEY,
             JSON.stringify(syncedUser)
-          ).catch(() => {});
+          ).catch(() => { });
         }
       }
       return data;
@@ -1453,9 +1452,9 @@ export default function App() {
         : waliStudentChoices[0]?.namaAnak || '';
     const defaultPengajar =
       currentUser?.Nama_User &&
-      PENGAJAR_OPTIONS.some((p) =>
-        p.toLowerCase().includes(currentUser.Nama_User.toLowerCase())
-      )
+        PENGAJAR_OPTIONS.some((p) =>
+          p.toLowerCase().includes(currentUser.Nama_User.toLowerCase())
+        )
         ? currentUser.Nama_User
         : currentUser?.Nama_User || PENGAJAR_OPTIONS[0];
 
@@ -1942,11 +1941,7 @@ export default function App() {
                   Kode Masuk
                 </Text>
                 <View style={styles.loginInputRow}>
-                  <Ionicons
-                    name="key-outline"
-                    size={19}
-                    color={COLORS.forest}
-                  />
+                  
                   <TextInput
                     style={[styles.loginTextInput, fonts.sansBold]}
                     value={loginCode}
@@ -1964,11 +1959,7 @@ export default function App() {
 
                 {loginError ? (
                   <View style={styles.errorBanner}>
-                    <Ionicons
-                      name="alert-circle-outline"
-                      size={17}
-                      color={COLORS.dangerText}
-                    />
+                    
                     <Text style={[styles.errorBannerText, fonts.sansSemi]}>
                       {loginError}
                     </Text>
@@ -1988,11 +1979,7 @@ export default function App() {
                     <ActivityIndicator size="small" color={COLORS.ivory} />
                   ) : (
                     <>
-                      <Ionicons
-                        name="log-in-outline"
-                        size={20}
-                        color={COLORS.ivory}
-                      />
+                      
                       <Text style={[styles.loginSubmitText, fonts.sansBold]}>
                         Masuk Sekarang
                       </Text>
@@ -2003,11 +1990,7 @@ export default function App() {
 
               <PaperCard variant="sage" layerColor={COLORS.forest}>
                 <View style={styles.loginInfoRow}>
-                  <Ionicons
-                    name="shield-checkmark-outline"
-                    size={20}
-                    color={COLORS.forest}
-                  />
+                  
                   <View style={styles.loginInfoTextCol}>
                     <Text style={[styles.loginInfoTitle, fonts.sansBold]}>
                       Akses Sesuai Peran
@@ -2043,7 +2026,7 @@ export default function App() {
                 scrollToTop();
               }}
             >
-              <Ionicons name="arrow-back" size={18} color={COLORS.ivory} />
+              
             </TouchableOpacity>
             <View style={styles.subHeaderTextCol}>
               <Text style={[styles.subHeaderTitle, fonts.loraBold]}>
@@ -2076,8 +2059,7 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <Ionicons name="refresh" size={16} color={COLORS.ivory} />
-                  <Text style={[styles.headerRefreshText, fonts.sansBold]}>
+                                    <Text style={[styles.headerRefreshText, fonts.sansBold]}>
                     Segarkan
                   </Text>
                 </>
@@ -2116,11 +2098,7 @@ export default function App() {
                 activeOpacity={0.82}
                 onPress={() => setLogoutModalVisible(true)}
               >
-                <Ionicons
-                  name="log-out-outline"
-                  size={15}
-                  color={COLORS.moss}
-                />
+                
                 <Text style={[styles.logoutPillText, fonts.sansBold]}>
                   Keluar
                 </Text>
@@ -2129,11 +2107,7 @@ export default function App() {
 
             <View style={styles.heroGreetingPaper}>
               <View style={styles.heroGreetingRow}>
-                <Ionicons
-                  name={isAdmin ? 'ribbon-outline' : 'heart-outline'}
-                  size={18}
-                  color={COLORS.goldSoft}
-                />
+                
                 <View style={styles.flexOne}>
                   <Text style={[styles.heroUserGreeting, fonts.sansBold]}>
                     Assalamu’alaikum, {currentUser.Nama_User || currentUser.Kode_Masuk}
@@ -2142,11 +2116,9 @@ export default function App() {
                     {isAdmin
                       ? 'Terhubung real-time ke Google Sheets untuk mencatat kurikulum, progres murid, & kotak saran.'
                       : isWaliSekolah
-                      ? `Pantau progres belajar ananda ${
-                          currentUser.Nama_Anak || ''
+                        ? `Pantau progres belajar ananda ${currentUser.Nama_Anak || ''
                         } sesuai materi dari sekolah asal.`
-                      : `Pantau kurikulum khusus Saktah Tarbiyah serta perkembangan ananda ${
-                          currentUser.Nama_Anak || ''
+                        : `Pantau kurikulum khusus Saktah Tarbiyah serta perkembangan ananda ${currentUser.Nama_Anak || ''
                         } secara langsung.`}
                   </Text>
                 </View>
@@ -2229,280 +2201,276 @@ export default function App() {
               </>
             ) : (
               <>
-                <Ionicons name="refresh" size={16} color={COLORS.ivory} />
-                <Text style={[styles.headerRefreshText, fonts.sansBold]}>
+                <Text '800', 15, 16 COLORS.ivory, color: fontSize: fontWeight: lineHeight: style="{{
+                  " }}>↻</Text>
+                    <Text style = { [styles.headerRefreshText, fonts.sansBold] }>
                   Segarkan
                 </Text>
-              </>
+          </>
             )}
-          </TouchableOpacity>
-        </View>
+        </TouchableOpacity>
       </View>
+      </View >
     );
-  };
+};
 
-  const renderSyncBanner = () => {
-    if (!syncingData && !syncError) return null;
-    return (
-      <>
-        {syncingData && (
-          <PaperCard variant="sage" layerColor={COLORS.forest}>
-            <View style={styles.syncLoadingRow}>
-              <ActivityIndicator size="small" color={COLORS.forest} />
-              <View style={styles.flexOne}>
-                <Text style={[styles.syncLoadingTitle, fonts.sansBold]}>
-                  Memuat Data Terbaru...
-                </Text>
-                <Text style={[styles.syncLoadingDesc, fonts.sansRegular]}>
-                  Menyinkronkan data dari Google Sheets secara real-time.
-                </Text>
-              </View>
-            </View>
-          </PaperCard>
-        )}
-        {Boolean(syncError) && (
-          <PaperCard variant="ivory" layerColor={COLORS.dangerText}>
-            <View style={styles.syncErrorRow}>
-              <Ionicons
-                name="cloud-offline-outline"
-                size={20}
-                color={COLORS.dangerText}
-              />
-              <View style={styles.flexOne}>
-                <Text style={[styles.syncErrorTitle, fonts.sansBold]}>
-                  Koneksi Google Sheets Terkendala
-                </Text>
-                <Text style={[styles.syncErrorDesc, fonts.sansRegular]}>
-                  {syncError}
-                </Text>
-              </View>
-              <TouchableOpacity
-                style={styles.syncRetryBtn}
-                activeOpacity={0.8}
-                disabled={syncingData}
-                onPress={refreshLiveData}
-              >
-                <Text style={[styles.syncRetryText, fonts.sansBold]}>
-                  Coba Lagi
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </PaperCard>
-        )}
-      </>
-    );
-  };
-
-  /* Tab 1: Beranda */
-  const renderBerandaTab = () => {
-    const stages = SESI_TEMPLATES[sessionDuration];
-    const completedStages = stages.filter((s) => checkedStages[s.id]).length;
-
-    return (
-      <View style={styles.tabBody}>
-        {/* Status Sinkronisasi Real-Time */}
+const renderSyncBanner = () => {
+  if (!syncingData && !syncError) return null;
+  return (
+    <>
+      {syncingData && (
         <PaperCard variant="sage" layerColor={COLORS.forest}>
-          <View style={styles.syncStripRow}>
-            <View style={styles.syncStripLeft}>
-              <View style={styles.liveDotRow}>
-                <View style={styles.liveDot} />
-                <Text style={[styles.microLabel, fonts.sansBold]}>
-                  SINKRONISASI REAL-TIME
-                </Text>
-              </View>
-              <Text style={[styles.syncStripTitle, fonts.loraBold]}>
-                {isWaliSekolah
-                  ? `${visibleProgres.length} Progres Belajar`
-                  : `${visibleKurikulum.length} Materi • ${visibleProgres.length} Progres`}
-                {isAdmin ? ` • ${unreadSaranCount} Saran Baru` : ''}
+          <View style={styles.syncLoadingRow}>
+            <ActivityIndicator size="small" color={COLORS.forest} />
+            <View style={styles.flexOne}>
+              <Text style={[styles.syncLoadingTitle, fonts.sansBold]}>
+                Memuat Data Terbaru...
               </Text>
-              <Text style={[styles.syncStripTime, fonts.sansRegular]}>
-                {syncingData
-                  ? 'Sedang menyegarkan data...'
-                  : lastSyncedAt
-                  ? `Terakhir disegarkan pukul ${lastSyncedAt}`
-                  : 'Ketuk Segarkan untuk memuat data terbaru'}
+              <Text style={[styles.syncLoadingDesc, fonts.sansRegular]}>
+                Menyinkronkan data dari Google Sheets secara real-time.
+              </Text>
+            </View>
+          </View>
+        </PaperCard>
+      )}
+      {Boolean(syncError) && (
+        <PaperCard variant="ivory" layerColor={COLORS.dangerText}>
+          <View style={styles.syncErrorRow}>
+            
+            <View style={styles.flexOne}>
+              <Text style={[styles.syncErrorTitle, fonts.sansBold]}>
+                Koneksi Google Sheets Terkendala
+              </Text>
+              <Text style={[styles.syncErrorDesc, fonts.sansRegular]}>
+                {syncError}
               </Text>
             </View>
             <TouchableOpacity
-              style={styles.syncNowBtn}
+              style={styles.syncRetryBtn}
               activeOpacity={0.8}
               disabled={syncingData}
               onPress={refreshLiveData}
             >
-              {syncingData ? (
-                <>
-                  <ActivityIndicator size="small" color={COLORS.ivory} />
-                  <Text style={[styles.syncNowText, fonts.sansBold]}>
-                    Memuat...
-                  </Text>
-                </>
-              ) : (
-                <>
-                  <Ionicons name="refresh" size={14} color={COLORS.ivory} />
-                  <Text style={[styles.syncNowText, fonts.sansBold]}>
-                    Segarkan
-                  </Text>
-                </>
-              )}
+              <Text style={[styles.syncRetryText, fonts.sansBold]}>
+                Coba Lagi
+              </Text>
             </TouchableOpacity>
           </View>
         </PaperCard>
+      )}
+    </>
+  );
+};
 
-        {isAdmin && (
-          <>
-            <View style={styles.sectionHeadingRow}>
-              <Text style={[styles.sectionTitle, fonts.loraBold]}>
-                Alur Sesi Mengajar Hari Ini
+/* Tab 1: Beranda */
+const renderBerandaTab = () => {
+  const stages = SESI_TEMPLATES[sessionDuration];
+  const completedStages = stages.filter((s) => checkedStages[s.id]).length;
+
+  return (
+    <View style={styles.tabBody}>
+      {/* Status Sinkronisasi Real-Time */}
+      <PaperCard variant="sage" layerColor={COLORS.forest}>
+        <View style={styles.syncStripRow}>
+          <View style={styles.syncStripLeft}>
+            <View style={styles.liveDotRow}>
+              <View style={styles.liveDot} />
+              <Text style={[styles.microLabel, fonts.sansBold]}>
+                SINKRONISASI REAL-TIME
               </Text>
+            </View>
+            <Text style={[styles.syncStripTitle, fonts.loraBold]}>
+              {isWaliSekolah
+                ? `${visibleProgres.length} Progres Belajar`
+                : `${visibleKurikulum.length} Materi • ${visibleProgres.length} Progres`}
+              {isAdmin ? ` • ${unreadSaranCount} Saran Baru` : ''}
+            </Text>
+            <Text style={[styles.syncStripTime, fonts.sansRegular]}>
+              {syncingData
+                ? 'Sedang menyegarkan data...'
+                : lastSyncedAt
+                  ? `Terakhir disegarkan pukul ${lastSyncedAt}`
+                  : 'Ketuk Segarkan untuk memuat data terbaru'}
+            </Text>
+          </View>
+          <TouchableOpacity
+            style={styles.syncNowBtn}
+            activeOpacity={0.8}
+            disabled={syncingData}
+            onPress={refreshLiveData}
+          >
+            {syncingData ? (
+              <>
+                <ActivityIndicator size="small" color={COLORS.ivory} />
+                <Text style={[styles.syncNowText, fonts.sansBold]}>
+                  Memuat...
+                </Text>
+              </>
+            ) : (
+              <>
+                <Text '800', 13, 14 COLORS.ivory, color: fontSize: fontWeight: lineHeight: style="{{
+                  " }}>↻</Text>
+                    <Text style = { [styles.syncNowText, fonts.sansBold] }>
+                    Segarkan
+                  </Text>
+          </>
+              )}
+        </TouchableOpacity>
+    </View>
+        </PaperCard >
+
+  { isAdmin && (
+    <>
+      <View style={styles.sectionHeadingRow}>
+        <Text style={[styles.sectionTitle, fonts.loraBold]}>
+          Alur Sesi Mengajar Hari Ini
+        </Text>
+        <TouchableOpacity
+          style={styles.resetTextBtn}
+          activeOpacity={0.75}
+          onPress={() =>
+            setCheckedStages({
+              ice: false,
+              inti: false,
+              jeda: false,
+              eval: false,
+            })
+          }
+        >
+          
+          <Text style={[styles.resetTextLabel, fonts.sansBold]}>
+            Reset
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
+        <View style={styles.durationSwitchRow}>
+          {[60, 90].map((minutes) => {
+            const active = sessionDuration === minutes;
+            return (
               <TouchableOpacity
-                style={styles.resetTextBtn}
-                activeOpacity={0.75}
-                onPress={() =>
-                  setCheckedStages({
-                    ice: false,
-                    inti: false,
-                    jeda: false,
-                    eval: false,
-                  })
-                }
+                key={minutes}
+                style={[
+                  styles.durationBtn,
+                  active && styles.durationBtnActive,
+                ]}
+                activeOpacity={0.82}
+                onPress={() => setSessionDuration(minutes)}
               >
-                <Feather name="rotate-ccw" size={13} color={COLORS.forest} />
-                <Text style={[styles.resetTextLabel, fonts.sansBold]}>
-                  Reset
+                
+                <Text
+                  style={[
+                    styles.durationBtnText,
+                    fonts.sansBold,
+                    active && styles.durationBtnTextActive,
+                  ]}
+                >
+                  {minutes} Menit
                 </Text>
               </TouchableOpacity>
-            </View>
+            );
+          })}
+        </View>
 
-            <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
-              <View style={styles.durationSwitchRow}>
-                {[60, 90].map((minutes) => {
-                  const active = sessionDuration === minutes;
-                  return (
-                    <TouchableOpacity
-                      key={minutes}
-                      style={[
-                        styles.durationBtn,
-                        active && styles.durationBtnActive,
-                      ]}
-                      activeOpacity={0.82}
-                      onPress={() => setSessionDuration(minutes)}
-                    >
-                      <Feather
-                        name="clock"
-                        size={15}
-                        color={active ? COLORS.ivory : COLORS.forest}
-                      />
-                      <Text
-                        style={[
-                          styles.durationBtnText,
-                          fonts.sansBold,
-                          active && styles.durationBtnTextActive,
-                        ]}
-                      >
-                        {minutes} Menit
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-
-              <Text style={[styles.sessionProgressText, fonts.sansSemi]}>
-                Tahapan Selesai: {completedStages} / {stages.length}
-              </Text>
-              <View style={styles.sessionMiniTrack}>
-                <View
-                  style={[
-                    styles.sessionMiniFill,
-                    { width: `${(completedStages / stages.length) * 100}%` },
-                  ]}
-                />
-              </View>
-
-              {stages.map((stage, idx) => {
-                const checked = Boolean(checkedStages[stage.id]);
-                return (
-                  <TouchableOpacity
-                    key={stage.id}
-                    style={[
-                      styles.stageItem,
-                      checked && styles.stageItemChecked,
-                      idx === stages.length - 1 && { marginBottom: 0 },
-                    ]}
-                    activeOpacity={0.8}
-                    onPress={() =>
-                      setCheckedStages((prev) => ({
-                        ...prev,
-                        [stage.id]: !prev[stage.id],
-                      }))
-                    }
-                  >
-                    <View
-                      style={[
-                        styles.stageCheckbox,
-                        checked && styles.stageCheckboxChecked,
-                      ]}
-                    >
-                      {checked ? (
-                        <Feather name="check" size={15} color={COLORS.ivory} />
-                      ) : (
-                        <Text style={[styles.stageIndexText, fonts.sansBold]}>
-                          {idx + 1}
-                        </Text>
-                      )}
-                    </View>
-                    <View style={styles.stageContentCol}>
-                      <View style={styles.stageTopLine}>
-                        <Text style={[styles.stageTitle, fonts.sansBold]}>
-                          {stage.judul}
-                        </Text>
-                        <View style={styles.stageDurationBadge}>
-                          <Text style={[styles.stageDurationText, fonts.sansBold]}>
-                            {stage.durasi}
-                          </Text>
-                        </View>
-                      </View>
-                      <Text style={[styles.stageDesc, fonts.sansRegular]}>
-                        {stage.deskripsi}
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                );
-              })}
-            </PaperCard>
-          </>
-        )}
-
-        {/* Pintasan Cepat */}
-        <Text style={[styles.sectionTitle, fonts.loraBold]}>
-          Menu Utama
+        <Text style={[styles.sessionProgressText, fonts.sansSemi]}>
+          Tahapan Selesai: {completedStages} / {stages.length}
         </Text>
+        <View style={styles.sessionMiniTrack}>
+          <View
+            style={[
+              styles.sessionMiniFill,
+              { width: `${(completedStages / stages.length) * 100}%` },
+            ]}
+          />
+        </View>
 
-        {isWaliSekolah ? (
-          <PaperCard variant="ivory" layerColor={COLORS.forest} showTape>
-            <View style={styles.playIntroRow}>
-              <Ionicons name="school-outline" size={24} color={COLORS.forest} />
-              <View style={styles.playIntroTextCol}>
-                <View style={styles.kurikulumHeroBadge}>
-                  <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
-                    JALUR KURIKULUM: SEKOLAH ASAL
+        {stages.map((stage, idx) => {
+          const checked = Boolean(checkedStages[stage.id]);
+          return (
+            <TouchableOpacity
+              key={stage.id}
+              style={[
+                styles.stageItem,
+                checked && styles.stageItemChecked,
+                idx === stages.length - 1 && { marginBottom: 0 },
+              ]}
+              activeOpacity={0.8}
+              onPress={() =>
+                setCheckedStages((prev) => ({
+                  ...prev,
+                  [stage.id]: !prev[stage.id],
+                }))
+              }
+            >
+              <View
+                style={[
+                  styles.stageCheckbox,
+                  checked && styles.stageCheckboxChecked,
+                ]}
+              >
+                {checked ? (
+                  
+                ) : (
+                  <Text style={[styles.stageIndexText, fonts.sansBold]}>
+                    {idx + 1}
                   </Text>
+                )}
+              </View>
+              <View style={styles.stageContentCol}>
+                <View style={styles.stageTopLine}>
+                  <Text style={[styles.stageTitle, fonts.sansBold]}>
+                    {stage.judul}
+                  </Text>
+                  <View style={styles.stageDurationBadge}>
+                    <Text style={[styles.stageDurationText, fonts.sansBold]}>
+                      {stage.durasi}
+                    </Text>
+                  </View>
                 </View>
-                <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 6 }]}>
-                  Target Belajar Menyesuaikan Materi Sekolah Anak
-                </Text>
-                <Text
-                  style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
-                >
-                  Ananda mengikuti target capaian dan materi belajar dari sekolah
-                  asal dengan pendampingan pengajar Saktah Tarbiyah. Menu
-                  Kurikulum Khusus disembunyikan agar Ayah & Bunda fokus memantau
-                  progres harian anak.
+                <Text style={[styles.stageDesc, fonts.sansRegular]}>
+                  {stage.deskripsi}
                 </Text>
               </View>
-            </View>
-          </PaperCard>
-        ) : null}
+            </TouchableOpacity>
+          );
+        })}
+      </PaperCard>
+    </>
+  )}
+
+{/* Pintasan Cepat */ }
+<Text style={[styles.sectionTitle, fonts.loraBold]}>
+  Menu Utama
+</Text>
+
+{
+  isWaliSekolah ? (
+    <PaperCard variant="ivory" layerColor={COLORS.forest} showTape>
+      <View style={styles.playIntroRow}>
+        
+        <View style={styles.playIntroTextCol}>
+          <View style={styles.kurikulumHeroBadge}>
+            <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
+              JALUR KURIKULUM: SEKOLAH ASAL
+            </Text>
+          </View>
+          <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 6 }]}>
+            Target Belajar Menyesuaikan Materi Sekolah Anak
+          </Text>
+          <Text
+            style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
+          >
+            Ananda mengikuti target capaian dan materi belajar dari sekolah
+            asal dengan pendampingan pengajar Saktah Tarbiyah. Menu
+            Kurikulum Khusus disembunyikan agar Ayah & Bunda fokus memantau
+            progres harian anak.
+          </Text>
+        </View>
+      </View>
+    </PaperCard>
+  ) : null
+}
 
         <View style={styles.shortcutDualRow}>
           {!isWaliSekolah && (
@@ -2513,11 +2481,7 @@ export default function App() {
             >
               <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
                 <View style={styles.quickSmallIcon}>
-                  <Ionicons
-                    name="layers-outline"
-                    size={20}
-                    color={COLORS.forest}
-                  />
+                  
                 </View>
                 <Text style={[styles.quickSmallTitle, fonts.loraBold]}>
                   Kurikulum
@@ -2538,11 +2502,7 @@ export default function App() {
           >
             <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
               <View style={styles.quickSmallIcon}>
-                <Ionicons
-                  name="calendar-outline"
-                  size={20}
-                  color={COLORS.forest}
-                />
+                
               </View>
               <Text style={[styles.quickSmallTitle, fonts.loraBold]}>
                 Progres
@@ -2562,11 +2522,7 @@ export default function App() {
           >
             <PaperCard variant="sage" layerColor={COLORS.forest}>
               <View style={styles.quickSmallIcon}>
-                <Ionicons
-                  name="chatbubble-ellipses-outline"
-                  size={20}
-                  color={COLORS.forest}
-                />
+                
               </View>
               <Text style={[styles.quickSmallTitle, fonts.loraBold]}>
                 {isAdmin ? 'Kotak Saran' : 'Kirim Saran'}
@@ -2586,11 +2542,7 @@ export default function App() {
           >
             <PaperCard variant="sage" layerColor={COLORS.forest}>
               <View style={styles.quickSmallIcon}>
-                <Ionicons
-                  name="sparkles-outline"
-                  size={20}
-                  color={COLORS.forest}
-                />
+                
               </View>
               <Text style={[styles.quickSmallTitle, fonts.loraBold]}>
                 Saktah Play
@@ -2602,1028 +2554,878 @@ export default function App() {
           </TouchableOpacity>
         </View>
 
-        {/* Tentang & Logout */}
-        <TouchableOpacity
-          activeOpacity={0.84}
-          onPress={() => {
-            setShowTentang(true);
-            scrollToTop();
-          }}
-        >
-          <PaperCard variant="forest" layerColor={COLORS.moss}>
-            <View style={styles.aboutShortcutRow}>
-              <View style={styles.aboutMiniLogoFrame}>
-                <Image
-                  source={LOGO_SAKTAH}
-                  style={styles.aboutMiniLogo}
-                  resizeMode="contain"
-                />
-              </View>
-              <View style={styles.aboutShortcutCol}>
-                <Text style={[styles.aboutShortcutTitle, fonts.loraBold]}>
-                  Tentang Saktah Tarbiyah
-                </Text>
-                <Text style={[styles.aboutShortcutDesc, fonts.sansRegular]}>
-                  Filosofi belajar tenang, jadwal kelas privat, & konsultasi WA.
-                </Text>
-              </View>
-              <Ionicons name="arrow-forward" size={20} color={COLORS.ivory} />
-            </View>
-          </PaperCard>
-        </TouchableOpacity>
+{/* Tentang & Logout */ }
+<TouchableOpacity
+  activeOpacity={0.84}
+  onPress={() => {
+    setShowTentang(true);
+    scrollToTop();
+  }}
+>
+  <PaperCard variant="forest" layerColor={COLORS.moss}>
+    <View style={styles.aboutShortcutRow}>
+      <View style={styles.aboutMiniLogoFrame}>
+        <Image
+          source={LOGO_SAKTAH}
+          style={styles.aboutMiniLogo}
+          resizeMode="contain"
+        />
       </View>
+      <View style={styles.aboutShortcutCol}>
+        <Text style={[styles.aboutShortcutTitle, fonts.loraBold]}>
+          Tentang Saktah Tarbiyah
+        </Text>
+        <Text style={[styles.aboutShortcutDesc, fonts.sansRegular]}>
+          Filosofi belajar tenang, jadwal kelas privat, & konsultasi WA.
+        </Text>
+      </View>
+      
+    </View>
+  </PaperCard>
+</TouchableOpacity>
+      </View >
     );
   };
 
-  /* Halaman Tentang */
-  const renderTentangPage = () => (
-    <View style={styles.tabBody}>
+/* Halaman Tentang */
+const renderTentangPage = () => (
+  <View style={styles.tabBody}>
+    <TouchableOpacity
+      style={styles.backToListBtn}
+      activeOpacity={0.82}
+      onPress={() => {
+        setShowTentang(false);
+        scrollToTop();
+      }}
+    >
+      
+      <Text style={[styles.backToListText, fonts.sansBold]}>
+        ← Kembali ke Beranda
+      </Text>
+    </TouchableOpacity>
+
+    <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
+      <View style={styles.aboutHeroRow}>
+        <View style={styles.aboutLogoCircle}>
+          <Image
+            source={LOGO_SAKTAH}
+            style={styles.aboutLogoImg}
+            resizeMode="contain"
+          />
+        </View>
+        <View style={styles.aboutHeroCol}>
+          <Text style={[styles.aboutTitle, fonts.loraBold]}>
+            Saktah Tarbiyah
+          </Text>
+          <Text style={[styles.aboutSub, fonts.sansSemi]}>
+            Ruang Tumbuh & Belajar yang Tenang
+          </Text>
+        </View>
+      </View>
+
+      <Text style={[styles.aboutQuote, fonts.loraSemi]}>
+        “Seperti makna saktah—jeda sejenak untuk mengambil napas dengan tenang—kami
+        mendampingi anak TK & SD bertumbuh sesuai ritme terbaiknya, hangat,
+        sabar, dan beradab.”
+      </Text>
+    </PaperCard>
+
+    <PaperCard variant="forest" layerColor={COLORS.moss}>
+      <Text style={[styles.consultTitle, fonts.loraBold]}>
+        Konsultasi Kelas Privat
+      </Text>
+      <Text style={[styles.consultDesc, fonts.sansRegular]}>
+        Tersedia sesi 60 & 90 menit (Senin–Sabtu). Hubungi admin Saktah Tarbiyah
+        untuk informasi jadwal atau penyesuaian program ananda.
+      </Text>
       <TouchableOpacity
-        style={styles.backToListBtn}
+        style={styles.consultBtn}
         activeOpacity={0.82}
-        onPress={() => {
-          setShowTentang(false);
-          scrollToTop();
-        }}
+        onPress={() =>
+          openWhatsAppUrl(
+            'Assalamu’alaikum Kak Admin Saktah Tarbiyah, saya ingin berkonsultasi mengenai kelas belajar anak.'
+          )
+        }
       >
-        <Ionicons name="arrow-back" size={17} color={COLORS.forest} />
-        <Text style={[styles.backToListText, fonts.sansBold]}>
-          ← Kembali ke Beranda
+        
+        <Text style={[styles.consultBtnText, fonts.sansBold]}>
+          Hubungi WhatsApp (081802899219)
         </Text>
       </TouchableOpacity>
+    </PaperCard>
+  </View>
+);
 
-      <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
-        <View style={styles.aboutHeroRow}>
-          <View style={styles.aboutLogoCircle}>
-            <Image
-              source={LOGO_SAKTAH}
-              style={styles.aboutLogoImg}
-              resizeMode="contain"
-            />
-          </View>
-          <View style={styles.aboutHeroCol}>
-            <Text style={[styles.aboutTitle, fonts.loraBold]}>
-              Saktah Tarbiyah
-            </Text>
-            <Text style={[styles.aboutSub, fonts.sansSemi]}>
-              Ruang Tumbuh & Belajar yang Tenang
-            </Text>
-          </View>
-        </View>
-
-        <Text style={[styles.aboutQuote, fonts.loraSemi]}>
-          “Seperti makna saktah—jeda sejenak untuk mengambil napas dengan tenang—kami
-          mendampingi anak TK & SD bertumbuh sesuai ritme terbaiknya, hangat,
-          sabar, dan beradab.”
-        </Text>
-      </PaperCard>
-
-      <PaperCard variant="forest" layerColor={COLORS.moss}>
-        <Text style={[styles.consultTitle, fonts.loraBold]}>
-          Konsultasi Kelas Privat
-        </Text>
-        <Text style={[styles.consultDesc, fonts.sansRegular]}>
-          Tersedia sesi 60 & 90 menit (Senin–Sabtu). Hubungi admin Saktah Tarbiyah
-          untuk informasi jadwal atau penyesuaian program ananda.
-        </Text>
-        <TouchableOpacity
-          style={styles.consultBtn}
-          activeOpacity={0.82}
-          onPress={() =>
-            openWhatsAppUrl(
-              'Assalamu’alaikum Kak Admin Saktah Tarbiyah, saya ingin berkonsultasi mengenai kelas belajar anak.'
-            )
-          }
-        >
-          <Ionicons name="logo-whatsapp" size={20} color={COLORS.forest} />
-          <Text style={[styles.consultBtnText, fonts.sansBold]}>
-            Hubungi WhatsApp (081802899219)
-          </Text>
-        </TouchableOpacity>
-      </PaperCard>
-    </View>
-  );
-
-  /* Tab 2: Kurikulum (Admin: CRUD, Wali Saktah Tarbiyah: Read-Only filtered by Jenjang, Wali Sekolah: Info Card) */
-  const renderKurikulumTab = () => {
-    if (isWaliSekolah) {
-      return (
-        <View style={styles.tabBody}>
-          <PaperCard variant="ivory" layerColor={COLORS.forest} showTape>
-            <View style={styles.playIntroRow}>
-              <Ionicons name="school-outline" size={24} color={COLORS.forest} />
-              <View style={styles.playIntroTextCol}>
-                <Text style={[styles.microLabel, fonts.sansBold]}>
-                  JALUR KURIKULUM: SEKOLAH
-                </Text>
-                <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 3 }]}>
-                  Kurikulum Mengikuti Sekolah Asal
-                </Text>
-                <Text
-                  style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
-                >
-                  Ananda mengikuti target capaian dan materi belajar dari sekolah
-                  asal.
-                </Text>
-              </View>
-            </View>
-          </PaperCard>
-        </View>
-      );
-    }
-
+/* Tab 2: Kurikulum (Admin: CRUD, Wali Saktah Tarbiyah: Read-Only filtered by Jenjang, Wali Sekolah: Info Card) */
+const renderKurikulumTab = () => {
+  if (isWaliSekolah) {
     return (
       <View style={styles.tabBody}>
-        <PaperCard variant="sage" layerColor={COLORS.forest} showTape>
+        <PaperCard variant="ivory" layerColor={COLORS.forest} showTape>
           <View style={styles.playIntroRow}>
-            <Ionicons name="layers-outline" size={22} color={COLORS.forest} />
+            
             <View style={styles.playIntroTextCol}>
-              <View style={styles.kurikulumBadgeRow}>
-                <View style={styles.kurikulumHeroBadge}>
-                  <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
-                    {isWali
-                      ? 'KURIKULUM KHUSUS SAKTAH TARBIYAH'
-                      : 'KURIKULUM SAKTAH TARBIYAH'}
-                  </Text>
-                </View>
-                <View style={styles.kurikulumJenjangPill}>
-                  <Text style={[styles.kurikulumJenjangText, fonts.sansBold]}>
-                    {isWali
-                      ? `Jenjang Anak: ${activeKurikulumJenjang}`
-                      : `Jenjang Aktif: ${selectedKurikulumJenjang}`}
-                  </Text>
-                </View>
-              </View>
-              <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 6 }]}>
-                {isWali
-                  ? `Kurikulum Khusus Saktah Tarbiyah (${activeKurikulumJenjang})`
-                  : 'Kurikulum Belajar per Jenjang'}
+              <Text style={[styles.microLabel, fonts.sansBold]}>
+                JALUR KURIKULUM: SEKOLAH
+              </Text>
+              <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 3 }]}>
+                Kurikulum Mengikuti Sekolah Asal
               </Text>
               <Text
                 style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
               >
-                {isAdmin
-                  ? 'Pilih jenjang di bawah untuk melihat materi dari Bulan 1 Minggu 1 sampai minggu terakhir.'
-                  : `Menampilkan kurikulum khusus jenjang ${activeKurikulumJenjang} milik ${
-                      currentUser.Nama_Anak || 'ananda'
-                    }, tersusun berurutan dari Bulan 1 Minggu 1 hingga akhir.`}
+                Ananda mengikuti target capaian dan materi belajar dari sekolah
+                asal.
               </Text>
             </View>
           </View>
         </PaperCard>
-
-        {isAdmin && (
-          <View style={styles.jenjangTabsWrap}>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.jenjangTabsContent}
-            >
-              {KURIKULUM_JENJANG_TABS.map((jjg) => {
-                const selected = selectedKurikulumJenjang === jjg;
-                return (
-                  <TouchableOpacity
-                    key={jjg}
-                    style={[
-                      styles.jenjangTabChip,
-                      selected && styles.jenjangTabChipActive,
-                    ]}
-                    activeOpacity={0.82}
-                    onPress={() => setSelectedKurikulumJenjang(jjg)}
-                  >
-                    <Text
-                      style={[
-                        styles.jenjangTabChipText,
-                        fonts.sansBold,
-                        selected && styles.jenjangTabChipTextActive,
-                      ]}
-                    >
-                      {jjg}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
-          </View>
-        )}
-
-        <View style={styles.sectionHeadingRow}>
-          <Text style={[styles.sectionTitle, fonts.loraBold]}>
-            Materi {activeKurikulumJenjang} ({activeJenjangKurikulum.length})
-          </Text>
-          {isAdmin && (
-            <TouchableOpacity
-              style={styles.addSmallBtn}
-              activeOpacity={0.82}
-              onPress={() => openAddKurikulum(selectedKurikulumJenjang)}
-            >
-              <Feather name="plus" size={15} color={COLORS.ivory} />
-              <Text style={[styles.addSmallBtnText, fonts.sansBold]}>
-                Tambah Materi
-              </Text>
-            </TouchableOpacity>
-          )}
-        </View>
-
-        {activeJenjangKurikulum.length === 0 ? (
-          <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
-            <Text style={[styles.emptyStateText, fonts.sansRegular]}>
-              Belum ada materi untuk jenjang {activeKurikulumJenjang}.
-              {isAdmin ? ' Tekan "Tambah Materi" untuk menambahkan.' : ''}
-            </Text>
-          </PaperCard>
-        ) : (
-          activeJenjangKurikulum.map((item, idx) => (
-            <PaperCard
-              key={
-                item.ID ||
-                `${item.Jenjang}-${item.Bulan}-${item.Minggu}-${item.Judul_Materi}-${idx}`
-              }
-              variant="ivory"
-              layerColor={COLORS.moss}
-            >
-              <View style={styles.materiTopRow}>
-                <View style={styles.materiBadgeGroup}>
-                  <View style={styles.pekanBadge}>
-                    <Text style={[styles.pekanBadgeText, fonts.sansBold]}>
-                      {canonicalizeBulanLabel(item.Bulan)} •{' '}
-                      {canonicalizeMingguLabel(item.Minggu)}
-                    </Text>
-                  </View>
-                  <View style={styles.jenjangMiniBadge}>
-                    <Text style={[styles.jenjangMiniText, fonts.sansBold]}>
-                      {item.Jenjang || 'Semua'}
-                    </Text>
-                  </View>
-                </View>
-                {item.ID ? (
-                  <Text style={[styles.idTinyText, fonts.sansSemi]}>
-                    {item.ID}
-                  </Text>
-                ) : null}
-              </View>
-
-              <Text style={[styles.materiJudul, fonts.loraBold]}>
-                {item.Judul_Materi || '-'}
-              </Text>
-              <Text style={[styles.materiDesc, fonts.sansRegular]}>
-                {item.Deskripsi || '-'}
-              </Text>
-
-              {isAdmin && (
-                <View style={styles.adminActionRow}>
-                  <TouchableOpacity
-                    style={styles.adminEditBtn}
-                    activeOpacity={0.8}
-                    onPress={() => openEditKurikulum(item)}
-                  >
-                    <Feather name="edit-3" size={15} color={COLORS.forest} />
-                    <Text style={[styles.adminEditBtnText, fonts.sansBold]}>
-                      Edit
-                    </Text>
-                  </TouchableOpacity>
-
-                  <TouchableOpacity
-                    style={styles.adminDeleteBtn}
-                    activeOpacity={0.8}
-                    onPress={() =>
-                      setDeleteConfirmModal({
-                        visible: true,
-                        sheet: 'Kurikulum',
-                        id: item.ID,
-                        label: item.Judul_Materi,
-                      })
-                    }
-                  >
-                    <Ionicons
-                      name="trash-outline"
-                      size={15}
-                      color={COLORS.dangerText}
-                    />
-                    <Text style={[styles.adminDeleteBtnText, fonts.sansBold]}>
-                      Hapus
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              )}
-            </PaperCard>
-          ))
-        )}
       </View>
     );
-  };
+  }
 
-  /* Tab 3: Progres (Admin: CRUD semua murid, Wali: Read-Only Nama_Anak) */
-  const renderProgresTab = () => {
-    const hadirRecords = visibleProgres.filter(
-      (p) => p.Status_Hadir.toLowerCase() === 'hadir'
-    );
-    const hadirTotal = hadirRecords.length;
-    const progressTarget = 12;
-    const progressPct = Math.min(
-      100,
-      Math.round((hadirTotal / progressTarget) * 100)
-    );
-    const activePertemuan =
-      selectedPertemuanIndex !== null ? hadirRecords[selectedPertemuanIndex] : null;
-
-    return (
-      <View style={styles.tabBody}>
-        {/* Header Ringkasan Kehadiran */}
-        <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
-          <View style={styles.memberCardTopBand}>
-            <View style={styles.memberCardBrandLeft}>
-              <View style={styles.memberCardLogoWrap}>
-                <Image
-                  source={LOGO_SAKTAH}
-                  style={styles.memberCardLogo}
-                  resizeMode="contain"
-                />
-              </View>
-              <View style={styles.flexOne}>
-                <Text style={[styles.memberCardOrg, fonts.loraBold]}>
+  return (
+    <View style={styles.tabBody}>
+      <PaperCard variant="sage" layerColor={COLORS.forest} showTape>
+        <View style={styles.playIntroRow}>
+          
+          <View style={styles.playIntroTextCol}>
+            <View style={styles.kurikulumBadgeRow}>
+              <View style={styles.kurikulumHeroBadge}>
+                <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
                   {isWali
-                    ? currentUser.Nama_Anak || 'Ananda'
-                    : selectedAnakFilter === 'Semua'
-                    ? 'Semua Murid'
-                    : selectedAnakFilter}
+                    ? 'KURIKULUM KHUSUS SAKTAH TARBIYAH'
+                    : 'KURIKULUM SAKTAH TARBIYAH'}
                 </Text>
-                <Text style={[styles.memberCardLabel, fonts.sansBold]}>
+              </View>
+              <View style={styles.kurikulumJenjangPill}>
+                <Text style={[styles.kurikulumJenjangText, fonts.sansBold]}>
                   {isWali
-                    ? `LAPORAN PROGRES ANANDA${
-                        currentUser.Jenjang_Kelas
-                          ? ` • ${currentUser.Jenjang_Kelas.toUpperCase()}`
-                          : ''
-                      } (READ-ONLY)`
-                    : selectedAnakFilter !== 'Semua' &&
-                      jenjangByAnak[selectedAnakFilter.trim().toLowerCase()]
-                    ? `REKAP PROGRES MURID • ${jenjangByAnak[
-                        selectedAnakFilter.trim().toLowerCase()
-                      ].toUpperCase()}`
-                    : 'REKAP PROGRES MURID'}
+                    ? `Jenjang Anak: ${activeKurikulumJenjang}`
+                    : `Jenjang Aktif: ${selectedKurikulumJenjang}`}
                 </Text>
               </View>
             </View>
-            <View style={styles.progressBadge}>
-              <Text style={[styles.progressBadgeText, fonts.sansBold]}>
-                {hadirTotal} Hadir
-              </Text>
-            </View>
+            <Text style={[styles.cardHeading, fonts.loraBold, { marginTop: 6 }]}>
+              {isWali
+                ? `Kurikulum Khusus Saktah Tarbiyah (${activeKurikulumJenjang})`
+                : 'Kurikulum Belajar per Jenjang'}
+            </Text>
+            <Text
+              style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
+            >
+              {isAdmin
+                ? 'Pilih jenjang di bawah untuk melihat materi dari Bulan 1 Minggu 1 sampai minggu terakhir.'
+                : `Menampilkan kurikulum khusus jenjang ${activeKurikulumJenjang} milik ${currentUser.Nama_Anak || 'ananda'
+                }, tersusun berurutan dari Bulan 1 Minggu 1 hingga akhir.`}
+            </Text>
           </View>
+        </View>
+      </PaperCard>
 
-          <Text style={[styles.progressLabelLine, fonts.sansBold, { marginTop: 12 }]}>
-            {hadirTotal} / {progressTarget} Pertemuan Hadir ({progressPct}%)
-          </Text>
-          <View style={styles.progressTrack}>
-            <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
-          </View>
-
-          {/* Stempel Pertemuan dari Progres */}
-          <View style={styles.stampMiniWrap}>
-            {Array.from({ length: 12 }, (_, idx) => {
-              const rec = hadirRecords[idx];
-              const isHadir = Boolean(rec);
-              const isSelected = selectedPertemuanIndex === idx && isHadir;
+      {isAdmin && (
+        <View style={styles.jenjangTabsWrap}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.jenjangTabsContent}
+          >
+            {KURIKULUM_JENJANG_TABS.map((jjg) => {
+              const selected = selectedKurikulumJenjang === jjg;
               return (
                 <TouchableOpacity
-                  key={idx}
-                  activeOpacity={isHadir ? 0.78 : 1}
-                  disabled={!isHadir}
-                  onPress={() =>
-                    setSelectedPertemuanIndex((prev) =>
-                      prev === idx ? null : idx
-                    )
-                  }
+                  key={jjg}
                   style={[
-                    styles.stampMiniCircle,
-                    isHadir
-                      ? styles.stampMiniCircleActive
-                      : styles.stampMiniCircleIdle,
-                    isSelected && styles.stampMiniCircleSelected,
+                    styles.jenjangTabChip,
+                    selected && styles.jenjangTabChipActive,
                   ]}
-                  accessibilityLabel={
-                    isHadir
-                      ? `Pertemuan ke-${idx + 1} hadir pada ${
-                          rec.Tanggal || '-'
-                        }`
-                      : `Pertemuan ke-${idx + 1} belum hadir`
-                  }
+                  activeOpacity={0.82}
+                  onPress={() => setSelectedKurikulumJenjang(jjg)}
                 >
-                  {isHadir ? (
-                    <Ionicons
-                      name="checkmark-done"
-                      size={14}
-                      color={COLORS.ivory}
-                    />
-                  ) : (
-                    <Text style={[styles.stampMiniNum, fonts.sansBold]}>
-                      {idx + 1}
-                    </Text>
-                  )}
+                  <Text
+                    style={[
+                      styles.jenjangTabChipText,
+                      fonts.sansBold,
+                      selected && styles.jenjangTabChipTextActive,
+                    ]}
+                  >
+                    {jjg}
+                  </Text>
                 </TouchableOpacity>
               );
             })}
-          </View>
+          </ScrollView>
+        </View>
+      )}
 
-          {activePertemuan ? (
-            <View style={styles.pertemuanSummaryBox}>
-              <View style={styles.pertemuanSummaryHeader}>
-                <View style={styles.pertemuanSummaryTitleRow}>
-                  <Ionicons
-                    name="calendar-outline"
-                    size={15}
-                    color={COLORS.forest}
-                  />
-                  <Text style={[styles.pertemuanSummaryTitle, fonts.sansBold]}>
-                    Pertemuan ke-{selectedPertemuanIndex + 1} •{' '}
-                    {activePertemuan.Tanggal || 'Tanggal belum tercatat'}
-                  </Text>
-                </View>
-                <TouchableOpacity
-                  style={styles.pertemuanCloseBtn}
-                  activeOpacity={0.75}
-                  onPress={() => setSelectedPertemuanIndex(null)}
-                >
-                  <Ionicons name="close" size={14} color={COLORS.forest} />
-                </TouchableOpacity>
-              </View>
-              <Text style={[styles.pertemuanSummaryMeta, fonts.sansRegular]}>
-                Dilaksanakan bersama {activePertemuan.Pengajar || 'Pengajar'}
-                {activePertemuan.Nama_Anak
-                  ? ` untuk ${activePertemuan.Nama_Anak}`
-                  : ''}
-                {activePertemuan.Catatan_Perkembangan
-                  ? ` — “${activePertemuan.Catatan_Perkembangan}”`
-                  : '.'}
-              </Text>
-            </View>
-          ) : hadirTotal > 0 ? (
-            <Text style={[styles.pertemuanHintText, fonts.sansRegular]}>
-              Ketuk lingkaran hijau untuk melihat tanggal pelaksanaan pertemuan
-              ke-1 s/d ke-{Math.min(12, hadirTotal)}.
-            </Text>
-          ) : null}
-        </PaperCard>
-
-        {/* Daftar Murid & Kode Akses Wali + Filter (Admin) */}
-        {isAdmin && (
-          <>
-            <PaperCard variant="ivory" layerColor={COLORS.forest} showTape>
-              <View style={styles.rosterHeaderRow}>
-                <View style={styles.flexOne}>
-                  <Text style={[styles.microLabel, fonts.sansBold]}>
-                    DATA TAB AKUN (WALI)
-                  </Text>
-                  <Text style={[styles.cardHeading, fonts.loraBold, { marginBottom: 0 }]}>
-                    Daftar Murid & Kode Akses Wali ({waliAccounts.length})
-                  </Text>
-                </View>
-                <TouchableOpacity
-                  style={styles.rosterToggleBtn}
-                  activeOpacity={0.8}
-                  onPress={() => setWaliRosterOpen((prev) => !prev)}
-                >
-                  <Feather
-                    name={waliRosterOpen ? 'chevron-up' : 'chevron-down'}
-                    size={16}
-                    color={COLORS.forest}
-                  />
-                  <Text style={[styles.rosterToggleText, fonts.sansBold]}>
-                    {waliRosterOpen ? 'Tutup' : 'Lihat'}
-                  </Text>
-                </TouchableOpacity>
-              </View>
-
-              {waliRosterOpen && (
-                <View style={styles.rosterListWrap}>
-                  {waliAccounts.length === 0 ? (
-                    <Text style={[styles.emptyStateText, fonts.sansRegular]}>
-                      Belum ada akun wali (Peran = wali) di tab Akun Google
-                      Sheets.
-                    </Text>
-                  ) : (
-                    waliAccounts.map((acc) => {
-                      const isCopied = copiedKode === acc.Kode_Masuk;
-                      return (
-                        <View
-                          key={`${acc.Kode_Masuk}-${acc.Nama_Anak}`}
-                          style={styles.rosterItemCard}
-                        >
-                          <View style={styles.rosterItemTop}>
-                            <View style={styles.flexOne}>
-                              <Text style={[styles.rosterChildName, fonts.loraBold]}>
-                                {acc.Nama_Anak}
-                              </Text>
-                              <Text style={[styles.rosterWaliName, fonts.sansSemi]}>
-                                Wali: {acc.Nama_User || '-'}
-                                {acc.Jalur_Kurikulum
-                                  ? ` • Jalur: ${acc.Jalur_Kurikulum}`
-                                  : ''}
-                              </Text>
-                            </View>
-                            {acc.Jenjang_Kelas ? (
-                              <View style={styles.jenjangPill}>
-                                <Text style={[styles.jenjangPillText, fonts.sansBold]}>
-                                  {acc.Jenjang_Kelas}
-                                </Text>
-                              </View>
-                            ) : null}
-                          </View>
-
-                          <View style={styles.rosterBottomRow}>
-                            <View style={styles.kodePillBox}>
-                              <Ionicons
-                                name="key-outline"
-                                size={13}
-                                color={COLORS.forest}
-                              />
-                              <Text style={[styles.kodePillText, fonts.sansBold]}>
-                                {acc.Kode_Masuk || '-'}
-                              </Text>
-                            </View>
-
-                            <View style={styles.rosterActionBtns}>
-                              <TouchableOpacity
-                                style={[
-                                  styles.copyCodeBtn,
-                                  isCopied && styles.copyCodeBtnDone,
-                                ]}
-                                activeOpacity={0.8}
-                                onPress={() => handleCopyKodeMasuk(acc.Kode_Masuk)}
-                              >
-                                <Ionicons
-                                  name={
-                                    isCopied
-                                      ? 'checkmark-circle'
-                                      : 'copy-outline'
-                                  }
-                                  size={14}
-                                  color={isCopied ? COLORS.ivory : COLORS.forest}
-                                />
-                                <Text
-                                  style={[
-                                    styles.copyCodeBtnText,
-                                    fonts.sansBold,
-                                    isCopied && styles.copyCodeBtnTextDone,
-                                  ]}
-                                >
-                                  {isCopied ? 'Tersalin ✓' : 'Salin Kode'}
-                                </Text>
-                              </TouchableOpacity>
-
-                              <TouchableOpacity
-                                style={styles.waShareMiniBtn}
-                                activeOpacity={0.8}
-                                onPress={() => handleShareKodeWhatsApp(acc)}
-                              >
-                                <Ionicons
-                                  name="logo-whatsapp"
-                                  size={16}
-                                  color={COLORS.ivory}
-                                />
-                              </TouchableOpacity>
-                            </View>
-                          </View>
-                        </View>
-                      );
-                    })
-                  )}
-                </View>
-              )}
-            </PaperCard>
-
-            <View style={styles.sectionHeadingRow}>
-              <Text style={[styles.sectionTitle, fonts.loraBold]}>
-                Filter Murid
-              </Text>
-              <TouchableOpacity
-                style={styles.addSmallBtn}
-                activeOpacity={0.82}
-                onPress={openAddProgres}
-              >
-                <Feather name="plus" size={15} color={COLORS.ivory} />
-                <Text style={[styles.addSmallBtnText, fonts.sansBold]}>
-                  Catat Progres
-                </Text>
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.memberSwitchScroll}
-            >
-              {['Semua', ...studentNamesPool].map((name) => {
-                const active = selectedAnakFilter === name;
-                const jenjang =
-                  name !== 'Semua'
-                    ? jenjangByAnak[name.trim().toLowerCase()]
-                    : '';
-                return (
-                  <TouchableOpacity
-                    key={name}
-                    style={[
-                      styles.filterPill,
-                      active && styles.filterPillActive,
-                    ]}
-                    activeOpacity={0.8}
-                    onPress={() => {
-                      setSelectedAnakFilter(name);
-                      setSelectedPertemuanIndex(null);
-                    }}
-                  >
-                    <Text
-                      style={[
-                        styles.filterPillText,
-                        fonts.sansBold,
-                        active && styles.filterPillTextActive,
-                      ]}
-                    >
-                      {jenjang ? `${name} (${jenjang})` : name}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
-          </>
-        )}
-
-        {/* Daftar Catatan Progres */}
+      <View style={styles.sectionHeadingRow}>
         <Text style={[styles.sectionTitle, fonts.loraBold]}>
-          Catatan Pertemuan ({visibleProgres.length})
+          Materi {activeKurikulumJenjang} ({activeJenjangKurikulum.length})
         </Text>
-
-        {visibleProgres.length === 0 ? (
-          <PaperCard variant="sage" layerColor={COLORS.forest}>
-            <Text style={[styles.emptyStateText, fonts.sansRegular]}>
-              {isWali
-                ? `Belum ada catatan progres untuk ${
-                    currentUser.Nama_Anak || 'Ananda'
-                  }.`
-                : 'Belum ada data progres untuk filter ini.'}
-            </Text>
-          </PaperCard>
-        ) : (
-          visibleProgres.map((item) => {
-            const isHadir = item.Status_Hadir.toLowerCase() === 'hadir';
-            return (
-              <PaperCard
-                key={item.ID || `${item.Tanggal}-${item.Nama_Anak}`}
-                variant={isHadir ? 'sage' : 'ivory'}
-                layerColor={isHadir ? COLORS.forest : COLORS.sageDark}
-              >
-                <View style={styles.progresCardTop}>
-                  <View style={styles.progresDateBadgePill}>
-                    <Ionicons
-                      name="calendar-outline"
-                      size={13}
-                      color={COLORS.forest}
-                    />
-                    <Text style={[styles.progresDateText, fonts.sansBold]}>
-                      {item.Tanggal || '-'}
-                    </Text>
-                  </View>
-
-                  <View style={styles.progresBadgesRight}>
-                    {Boolean(item.Foto_Bulanan) && (
-                      <View style={styles.laporanBulananBadge}>
-                        <Ionicons
-                          name="camera-outline"
-                          size={12}
-                          color={COLORS.moss}
-                        />
-                        <Text
-                          style={[styles.laporanBulananBadgeText, fonts.sansBold]}
-                        >
-                          Laporan Bulanan
-                        </Text>
-                      </View>
-                    )}
-                    <View
-                      style={[
-                        styles.statusHadirPill,
-                        isHadir
-                          ? styles.statusHadirYes
-                          : styles.statusHadirOther,
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.statusHadirText,
-                          fonts.sansBold,
-                          isHadir && { color: COLORS.ivory },
-                        ]}
-                      >
-                        {item.Status_Hadir}
-                      </Text>
-                    </View>
-                  </View>
-                </View>
-
-                <View style={styles.progresNameRow}>
-                  <Text style={[styles.progresAnakName, fonts.loraBold]}>
-                    {item.Nama_Anak}
-                  </Text>
-                  {jenjangByAnak[item.Nama_Anak.trim().toLowerCase()] ? (
-                    <View style={styles.jenjangMiniBadge}>
-                      <Text style={[styles.jenjangMiniText, fonts.sansBold]}>
-                        {jenjangByAnak[item.Nama_Anak.trim().toLowerCase()]}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
-                <Text style={[styles.progresCatatan, fonts.sansRegular]}>
-                  {item.Catatan_Perkembangan || 'Tidak ada catatan tambahan.'}
-                </Text>
-
-                {Boolean(item.Foto_Bulanan) && (
-                  <View style={styles.progresFotoWrap}>
-                    <Image
-                      source={{ uri: item.Foto_Bulanan }}
-                      style={styles.progresFotoImage}
-                      resizeMode="cover"
-                    />
-                  </View>
-                )}
-
-                <View style={styles.progresMetaFooter}>
-                  <View style={styles.pengajarBadge}>
-                    <Feather name="user" size={12} color={COLORS.textMuted} />
-                    <Text style={[styles.pengajarBadgeText, fonts.sansSemi]}>
-                      Pengajar: {item.Pengajar || '-'}
-                    </Text>
-                  </View>
-                </View>
-
-                {isAdmin && (
-                  <View style={styles.adminActionRow}>
-                    <TouchableOpacity
-                      style={styles.adminEditBtn}
-                      activeOpacity={0.8}
-                      onPress={() => openEditProgres(item)}
-                    >
-                      <Feather name="edit-3" size={15} color={COLORS.forest} />
-                      <Text style={[styles.adminEditBtnText, fonts.sansBold]}>
-                        Edit
-                      </Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={styles.adminDeleteBtn}
-                      activeOpacity={0.8}
-                      onPress={() =>
-                        setDeleteConfirmModal({
-                          visible: true,
-                          sheet: 'Progres',
-                          id: item.ID,
-                          label: `${item.Nama_Anak} (${item.Tanggal})`,
-                        })
-                      }
-                    >
-                      <Ionicons
-                        name="trash-outline"
-                        size={15}
-                        color={COLORS.dangerText}
-                      />
-                      <Text style={[styles.adminDeleteBtnText, fonts.sansBold]}>
-                        Hapus
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                )}
-              </PaperCard>
-            );
-          })
-        )}
-
-        {isAdmin && visibleProgres.length > 0 && (
+        {isAdmin && (
           <TouchableOpacity
-            style={styles.waPrimaryBtn}
+            style={styles.addSmallBtn}
             activeOpacity={0.82}
-            onPress={() =>
-              openWhatsAppUrl(
-                buildProgresWhatsAppReport(
-                  selectedAnakFilter === 'Semua'
-                    ? 'Murid Saktah Tarbiyah'
-                    : selectedAnakFilter,
-                  visibleProgres
-                )
-              )
-            }
+            onPress={() => openAddKurikulum(selectedKurikulumJenjang)}
           >
-            <Ionicons name="logo-whatsapp" size={20} color={COLORS.ivory} />
-            <Text style={[styles.waPrimaryBtnText, fonts.sansBold]}>
-              Bagikan Rekap Progres ke WhatsApp
+            <Text style={{ color: COLORS.ivory, fontSize: 16, fontWeight: '800', lineHeight: 16 }}>+</Text>
+            <Text style={[styles.addSmallBtnText, fonts.sansBold]}>
+              Tambah Materi
             </Text>
           </TouchableOpacity>
         )}
       </View>
-    );
-  };
 
-  /* Tab 4: Saran (Admin: Kotak Masuk + Ubah Status_Baca, Wali: Kirim Saran) */
-  const renderSaranTab = () => {
-    if (isWali) {
-      return (
-        <View style={styles.tabBody}>
-          <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
-            <View style={styles.playIntroRow}>
-              <Ionicons
-                name="chatbubble-ellipses-outline"
-                size={22}
-                color={COLORS.forest}
-              />
-              <View style={styles.playIntroTextCol}>
-                <Text style={[styles.cardHeading, fonts.loraBold]}>
-                  Kotak Masukan & Saran
-                </Text>
-                <Text
-                  style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
-                >
-                  Sampaikan pertanyaan, catatan khusus di rumah, atau masukan
-                  untuk Kak Annisa & Kak Burhan.
-                </Text>
-              </View>
-            </View>
-
-            <View style={styles.waliSenderInfo}>
-              <Text style={[styles.waliSenderText, fonts.sansSemi]}>
-                Pengirim: {currentUser.Nama_User || 'Wali'} • Ananda:{' '}
-                {currentUser.Nama_Anak || '-'}
-              </Text>
-            </View>
-
-            <Text style={[styles.inputLabel, fonts.sansBold]}>
-              Tulis Masukan atau Saran
-            </Text>
-            <TextInput
-              style={[styles.saranTextArea, fonts.sansRegular]}
-              value={newSaranText}
-              onChangeText={(text) => {
-                setNewSaranText(text);
-                if (saranFeedback) setSaranFeedback('');
-              }}
-              placeholder="Contoh: Mohon minggu depan ananda dibantu mengulang huruf hijaiyah sambung..."
-              placeholderTextColor={COLORS.textMuted}
-              multiline
-              textAlignVertical="top"
-            />
-
-            {saranFeedback ? (
-              <View style={styles.saranFeedbackBox}>
-                <Text style={[styles.saranFeedbackText, fonts.sansSemi]}>
-                  {saranFeedback}
-                </Text>
-              </View>
-            ) : null}
-
-            <TouchableOpacity
-              style={[styles.waPrimaryBtn, mutating && { opacity: 0.7 }]}
-              activeOpacity={0.82}
-              disabled={mutating}
-              onPress={handleSendSaranWali}
-            >
-              {mutating ? (
-                <ActivityIndicator size="small" color={COLORS.ivory} />
-              ) : (
-                <>
-                  <Feather name="send" size={17} color={COLORS.ivory} />
-                  <Text style={[styles.waPrimaryBtnText, fonts.sansBold]}>
-                    Kirim Masukan ke Pengajar
-                  </Text>
-                </>
-              )}
-            </TouchableOpacity>
-          </PaperCard>
-
-          <Text style={[styles.sectionTitle, fonts.loraBold]}>
-            Riwayat Pesan Anda ({visibleSaran.length})
+      {activeJenjangKurikulum.length === 0 ? (
+        <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
+          <Text style={[styles.emptyStateText, fonts.sansRegular]}>
+            Belum ada materi untuk jenjang {activeKurikulumJenjang}.
+            {isAdmin ? ' Tekan "Tambah Materi" untuk menambahkan.' : ''}
           </Text>
-
-          {visibleSaran.length === 0 ? (
-            <PaperCard variant="sage" layerColor={COLORS.forest}>
-              <Text style={[styles.emptyStateText, fonts.sansRegular]}>
-                Anda belum pernah mengirim masukan melalui kotak saran.
-              </Text>
-            </PaperCard>
-          ) : (
-            visibleSaran.map((item) => {
-              const isRead =
-                item.Status_Baca.toLowerCase() === 'sudah dibaca';
-              return (
-                <PaperCard
-                  key={item.ID || `${item.Tanggal}-${item.Isi_Saran}`}
-                  variant="sage"
-                  layerColor={COLORS.forest}
-                >
-                  <View style={styles.progresCardTop}>
-                    <Text style={[styles.progresDateText, fonts.sansBold]}>
-                      {item.Tanggal}
-                    </Text>
-                    <View
-                      style={[
-                        styles.statusHadirPill,
-                        isRead
-                          ? styles.statusHadirYes
-                          : styles.statusHadirOther,
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.statusHadirText,
-                          fonts.sansBold,
-                          isRead && { color: COLORS.ivory },
-                        ]}
-                      >
-                        {item.Status_Baca}
-                      </Text>
-                    </View>
-                  </View>
-                  <Text style={[styles.progresCatatan, fonts.sansRegular]}>
-                    {item.Isi_Saran}
+        </PaperCard>
+      ) : (
+        activeJenjangKurikulum.map((item, idx) => (
+          <PaperCard
+            key={
+              item.ID ||
+              `${item.Jenjang}-${item.Bulan}-${item.Minggu}-${item.Judul_Materi}-${idx}`
+            }
+            variant="ivory"
+            layerColor={COLORS.moss}
+          >
+            <View style={styles.materiTopRow}>
+              <View style={styles.materiBadgeGroup}>
+                <View style={styles.pekanBadge}>
+                  <Text style={[styles.pekanBadgeText, fonts.sansBold]}>
+                    {canonicalizeBulanLabel(item.Bulan)} •{' '}
+                    {canonicalizeMingguLabel(item.Minggu)}
                   </Text>
-                </PaperCard>
-              );
-            })
-          )}
-        </View>
-      );
-    }
+                </View>
+                <View style={styles.jenjangMiniBadge}>
+                  <Text style={[styles.jenjangMiniText, fonts.sansBold]}>
+                    {item.Jenjang || 'Semua'}
+                  </Text>
+                </View>
+              </View>
+              {item.ID ? (
+                <Text style={[styles.idTinyText, fonts.sansSemi]}>
+                  {item.ID}
+                </Text>
+              ) : null}
+            </View>
 
-    /* Admin Inbox Saran */
-    return (
-      <View style={styles.tabBody}>
-        <PaperCard variant="sage" layerColor={COLORS.forest} showTape>
-          <View style={styles.playIntroRow}>
-            <Ionicons
-              name="mail-unread-outline"
-              size={22}
-              color={COLORS.forest}
-            />
-            <View style={styles.playIntroTextCol}>
-              <Text style={[styles.cardHeading, fonts.loraBold]}>
-                Kotak Masuk Orang Tua / Wali
+            <Text style={[styles.materiJudul, fonts.loraBold]}>
+              {item.Judul_Materi || '-'}
+            </Text>
+            <Text style={[styles.materiDesc, fonts.sansRegular]}>
+              {item.Deskripsi || '-'}
+            </Text>
+
+            {isAdmin && (
+              <View style={styles.adminActionRow}>
+                <TouchableOpacity
+                  style={styles.adminEditBtn}
+                  activeOpacity={0.8}
+                  onPress={() => openEditKurikulum(item)}
+                >
+                  
+                  <Text style={[styles.adminEditBtnText, fonts.sansBold]}>
+                    Edit
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.adminDeleteBtn}
+                  activeOpacity={0.8}
+                  onPress={() =>
+                    setDeleteConfirmModal({
+                      visible: true,
+                      sheet: 'Kurikulum',
+                      id: item.ID,
+                      label: item.Judul_Materi,
+                    })
+                  }
+                >
+                  
+                  <Text style={[styles.adminDeleteBtnText, fonts.sansBold]}>
+                    Hapus
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            )}
+          </PaperCard>
+        ))
+      )}
+    </View>
+  );
+};
+
+/* Tab 3: Progres (Admin: CRUD semua murid, Wali: Read-Only Nama_Anak) */
+const renderProgresTab = () => {
+  const hadirRecords = visibleProgres.filter(
+    (p) => p.Status_Hadir.toLowerCase() === 'hadir'
+  );
+  const hadirTotal = hadirRecords.length;
+  const progressTarget = 12;
+  const progressPct = Math.min(
+    100,
+    Math.round((hadirTotal / progressTarget) * 100)
+  );
+  const activePertemuan =
+    selectedPertemuanIndex !== null ? hadirRecords[selectedPertemuanIndex] : null;
+
+  return (
+    <View style={styles.tabBody}>
+      {/* Header Ringkasan Kehadiran */}
+      <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
+        <View style={styles.memberCardTopBand}>
+          <View style={styles.memberCardBrandLeft}>
+            <View style={styles.memberCardLogoWrap}>
+              <Image
+                source={LOGO_SAKTAH}
+                style={styles.memberCardLogo}
+                resizeMode="contain"
+              />
+            </View>
+            <View style={styles.flexOne}>
+              <Text style={[styles.memberCardOrg, fonts.loraBold]}>
+                {isWali
+                  ? currentUser.Nama_Anak || 'Ananda'
+                  : selectedAnakFilter === 'Semua'
+                    ? 'Semua Murid'
+                    : selectedAnakFilter}
               </Text>
-              <Text
-                style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
-              >
-                Baca masukan dari wali murid dan tandai status baca secara
-                real-time.
+              <Text style={[styles.memberCardLabel, fonts.sansBold]}>
+                {isWali
+                  ? `LAPORAN PROGRES ANANDA${currentUser.Jenjang_Kelas
+                    ? ` • ${currentUser.Jenjang_Kelas.toUpperCase()}`
+                    : ''
+                  } (READ-ONLY)`
+                  : selectedAnakFilter !== 'Semua' &&
+                    jenjangByAnak[selectedAnakFilter.trim().toLowerCase()]
+                    ? `REKAP PROGRES MURID • ${jenjangByAnak[
+                      selectedAnakFilter.trim().toLowerCase()
+                    ].toUpperCase()}`
+                    : 'REKAP PROGRES MURID'}
               </Text>
             </View>
           </View>
-        </PaperCard>
+          <View style={styles.progressBadge}>
+            <Text style={[styles.progressBadgeText, fonts.sansBold]}>
+              {hadirTotal} Hadir
+            </Text>
+          </View>
+        </View>
 
-        <View style={styles.chipWrap}>
-          {['Semua', 'Belum Dibaca', 'Sudah Dibaca'].map((flt) => {
-            const active = saranFilter === flt;
+        <Text style={[styles.progressLabelLine, fonts.sansBold, { marginTop: 12 }]}>
+          {hadirTotal} / {progressTarget} Pertemuan Hadir ({progressPct}%)
+        </Text>
+        <View style={styles.progressTrack}>
+          <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
+        </View>
+
+        {/* Stempel Pertemuan dari Progres */}
+        <View style={styles.stampMiniWrap}>
+          {Array.from({ length: 12 }, (_, idx) => {
+            const rec = hadirRecords[idx];
+            const isHadir = Boolean(rec);
+            const isSelected = selectedPertemuanIndex === idx && isHadir;
             return (
               <TouchableOpacity
-                key={flt}
-                style={[styles.filterPill, active && styles.filterPillActive]}
-                activeOpacity={0.8}
-                onPress={() => setSaranFilter(flt)}
+                key={idx}
+                activeOpacity={isHadir ? 0.78 : 1}
+                disabled={!isHadir}
+                onPress={() =>
+                  setSelectedPertemuanIndex((prev) =>
+                    prev === idx ? null : idx
+                  )
+                }
+                style={[
+                  styles.stampMiniCircle,
+                  isHadir
+                    ? styles.stampMiniCircleActive
+                    : styles.stampMiniCircleIdle,
+                  isSelected && styles.stampMiniCircleSelected,
+                ]}
+                accessibilityLabel={
+                  isHadir
+                    ? `Pertemuan ke-${idx + 1} hadir pada ${rec.Tanggal || '-'
+                    }`
+                    : `Pertemuan ke-${idx + 1} belum hadir`
+                }
               >
-                <Text
-                  style={[
-                    styles.filterPillText,
-                    fonts.sansBold,
-                    active && styles.filterPillTextActive,
-                  ]}
-                >
-                  {flt}
-                </Text>
+                {isHadir ? (
+                  
+                ) : (
+                  <Text style={[styles.stampMiniNum, fonts.sansBold]}>
+                    {idx + 1}
+                  </Text>
+                )}
               </TouchableOpacity>
             );
           })}
         </View>
 
+        {activePertemuan ? (
+          <View style={styles.pertemuanSummaryBox}>
+            <View style={styles.pertemuanSummaryHeader}>
+              <View style={styles.pertemuanSummaryTitleRow}>
+                
+                <Text style={[styles.pertemuanSummaryTitle, fonts.sansBold]}>
+                  Pertemuan ke-{selectedPertemuanIndex + 1} •{' '}
+                  {activePertemuan.Tanggal || 'Tanggal belum tercatat'}
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.pertemuanCloseBtn}
+                activeOpacity={0.75}
+                onPress={() => setSelectedPertemuanIndex(null)}
+              >
+                
+              </TouchableOpacity>
+            </View>
+            <Text style={[styles.pertemuanSummaryMeta, fonts.sansRegular]}>
+              Dilaksanakan bersama {activePertemuan.Pengajar || 'Pengajar'}
+              {activePertemuan.Nama_Anak
+                ? ` untuk ${activePertemuan.Nama_Anak}`
+                : ''}
+              {activePertemuan.Catatan_Perkembangan
+                ? ` — “${activePertemuan.Catatan_Perkembangan}”`
+                : '.'}
+            </Text>
+          </View>
+        ) : hadirTotal > 0 ? (
+          <Text style={[styles.pertemuanHintText, fonts.sansRegular]}>
+            Ketuk lingkaran hijau untuk melihat tanggal pelaksanaan pertemuan
+            ke-1 s/d ke-{Math.min(12, hadirTotal)}.
+          </Text>
+        ) : null}
+      </PaperCard>
+
+      {/* Daftar Murid & Kode Akses Wali + Filter (Admin) */}
+      {isAdmin && (
+        <>
+          <PaperCard variant="ivory" layerColor={COLORS.forest} showTape>
+            <View style={styles.rosterHeaderRow}>
+              <View style={styles.flexOne}>
+                <Text style={[styles.microLabel, fonts.sansBold]}>
+                  DATA TAB AKUN (WALI)
+                </Text>
+                <Text style={[styles.cardHeading, fonts.loraBold, { marginBottom: 0 }]}>
+                  Daftar Murid & Kode Akses Wali ({waliAccounts.length})
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.rosterToggleBtn}
+                activeOpacity={0.8}
+                onPress={() => setWaliRosterOpen((prev) => !prev)}
+              >
+                
+                <Text style={[styles.rosterToggleText, fonts.sansBold]}>
+                  {waliRosterOpen ? 'Tutup' : 'Lihat'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {waliRosterOpen && (
+              <View style={styles.rosterListWrap}>
+                {waliAccounts.length === 0 ? (
+                  <Text style={[styles.emptyStateText, fonts.sansRegular]}>
+                    Belum ada akun wali (Peran = wali) di tab Akun Google
+                    Sheets.
+                  </Text>
+                ) : (
+                  waliAccounts.map((acc) => {
+                    const isCopied = copiedKode === acc.Kode_Masuk;
+                    return (
+                      <View
+                        key={`${acc.Kode_Masuk}-${acc.Nama_Anak}`}
+                        style={styles.rosterItemCard}
+                      >
+                        <View style={styles.rosterItemTop}>
+                          <View style={styles.flexOne}>
+                            <Text style={[styles.rosterChildName, fonts.loraBold]}>
+                              {acc.Nama_Anak}
+                            </Text>
+                            <Text style={[styles.rosterWaliName, fonts.sansSemi]}>
+                              Wali: {acc.Nama_User || '-'}
+                              {acc.Jalur_Kurikulum
+                                ? ` • Jalur: ${acc.Jalur_Kurikulum}`
+                                : ''}
+                            </Text>
+                          </View>
+                          {acc.Jenjang_Kelas ? (
+                            <View style={styles.jenjangPill}>
+                              <Text style={[styles.jenjangPillText, fonts.sansBold]}>
+                                {acc.Jenjang_Kelas}
+                              </Text>
+                            </View>
+                          ) : null}
+                        </View>
+
+                        <View style={styles.rosterBottomRow}>
+                          <View style={styles.kodePillBox}>
+                            
+                            <Text style={[styles.kodePillText, fonts.sansBold]}>
+                              {acc.Kode_Masuk || '-'}
+                            </Text>
+                          </View>
+
+                          <View style={styles.rosterActionBtns}>
+                            <TouchableOpacity
+                              style={[
+                                styles.copyCodeBtn,
+                                isCopied && styles.copyCodeBtnDone,
+                              ]}
+                              activeOpacity={0.8}
+                              onPress={() => handleCopyKodeMasuk(acc.Kode_Masuk)}
+                            >
+                              
+                              <Text
+                                style={[
+                                  styles.copyCodeBtnText,
+                                  fonts.sansBold,
+                                  isCopied && styles.copyCodeBtnTextDone,
+                                ]}
+                              >
+                                {isCopied ? 'Tersalin ✓' : 'Salin Kode'}
+                              </Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                              style={styles.waShareMiniBtn}
+                              activeOpacity={0.8}
+                              onPress={() => handleShareKodeWhatsApp(acc)}
+                            >
+                              
+                            </TouchableOpacity>
+                          </View>
+                        </View>
+                      </View>
+                    );
+                  })
+                )}
+              </View>
+            )}
+          </PaperCard>
+
+          <View style={styles.sectionHeadingRow}>
+            <Text style={[styles.sectionTitle, fonts.loraBold]}>
+              Filter Murid
+            </Text>
+            <TouchableOpacity
+              style={styles.addSmallBtn}
+              activeOpacity={0.82}
+              onPress={openAddProgres}
+            >
+              <Text '800', 16 16, COLORS.ivory, color: fontSize: fontWeight: lineHeight: style="{{
+                " }}>+</Text>
+                  <Text style = { [styles.addSmallBtnText, fonts.sansBold] }>
+                  Catat Progres
+                </Text>
+          </TouchableOpacity>
+        </View>
+
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.memberSwitchScroll}
+      >
+        {['Semua', ...studentNamesPool].map((name) => {
+          const active = selectedAnakFilter === name;
+          const jenjang =
+            name !== 'Semua'
+              ? jenjangByAnak[name.trim().toLowerCase()]
+              : '';
+          return (
+            <TouchableOpacity
+              key={name}
+              style={[
+                styles.filterPill,
+                active && styles.filterPillActive,
+              ]}
+              activeOpacity={0.8}
+              onPress={() => {
+                setSelectedAnakFilter(name);
+                setSelectedPertemuanIndex(null);
+              }}
+            >
+              <Text
+                style={[
+                  styles.filterPillText,
+                  fonts.sansBold,
+                  active && styles.filterPillTextActive,
+                ]}
+              >
+                {jenjang ? `${name} (${jenjang})` : name}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </ScrollView>
+    </>
+  )
+}
+
+{/* Daftar Catatan Progres */ }
+<Text style={[styles.sectionTitle, fonts.loraBold]}>
+  Catatan Pertemuan ({visibleProgres.length})
+</Text>
+
+{
+  visibleProgres.length === 0 ? (
+    <PaperCard variant="sage" layerColor={COLORS.forest}>
+      <Text style={[styles.emptyStateText, fonts.sansRegular]}>
+        {isWali
+          ? `Belum ada catatan progres untuk ${currentUser.Nama_Anak || 'Ananda'
+          }.`
+          : 'Belum ada data progres untuk filter ini.'}
+      </Text>
+    </PaperCard>
+  ) : (
+  visibleProgres.map((item) => {
+    const isHadir = item.Status_Hadir.toLowerCase() === 'hadir';
+    return (
+      <PaperCard
+        key={item.ID || `${item.Tanggal}-${item.Nama_Anak}`}
+        variant={isHadir ? 'sage' : 'ivory'}
+        layerColor={isHadir ? COLORS.forest : COLORS.sageDark}
+      >
+        <View style={styles.progresCardTop}>
+          <View style={styles.progresDateBadgePill}>
+            
+            <Text style={[styles.progresDateText, fonts.sansBold]}>
+              {item.Tanggal || '-'}
+            </Text>
+          </View>
+
+          <View style={styles.progresBadgesRight}>
+            {Boolean(item.Foto_Bulanan) && (
+              <View style={styles.laporanBulananBadge}>
+                
+                <Text
+                  style={[styles.laporanBulananBadgeText, fonts.sansBold]}
+                >
+                  Laporan Bulanan
+                </Text>
+              </View>
+            )}
+            <View
+              style={[
+                styles.statusHadirPill,
+                isHadir
+                  ? styles.statusHadirYes
+                  : styles.statusHadirOther,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.statusHadirText,
+                  fonts.sansBold,
+                  isHadir && { color: COLORS.ivory },
+                ]}
+              >
+                {item.Status_Hadir}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        <View style={styles.progresNameRow}>
+          <Text style={[styles.progresAnakName, fonts.loraBold]}>
+            {item.Nama_Anak}
+          </Text>
+          {jenjangByAnak[item.Nama_Anak.trim().toLowerCase()] ? (
+            <View style={styles.jenjangMiniBadge}>
+              <Text style={[styles.jenjangMiniText, fonts.sansBold]}>
+                {jenjangByAnak[item.Nama_Anak.trim().toLowerCase()]}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+        <Text style={[styles.progresCatatan, fonts.sansRegular]}>
+          {item.Catatan_Perkembangan || 'Tidak ada catatan tambahan.'}
+        </Text>
+
+        {Boolean(item.Foto_Bulanan) && (
+          <View style={styles.progresFotoWrap}>
+            <Image
+              source={{ uri: item.Foto_Bulanan }}
+              style={styles.progresFotoImage}
+              resizeMode="cover"
+            />
+          </View>
+        )}
+
+        <View style={styles.progresMetaFooter}>
+          <View style={styles.pengajarBadge}>
+            
+            <Text style={[styles.pengajarBadgeText, fonts.sansSemi]}>
+              Pengajar: {item.Pengajar || '-'}
+            </Text>
+          </View>
+        </View>
+
+        {isAdmin && (
+          <View style={styles.adminActionRow}>
+            <TouchableOpacity
+              style={styles.adminEditBtn}
+              activeOpacity={0.8}
+              onPress={() => openEditProgres(item)}
+            >
+              
+              <Text style={[styles.adminEditBtnText, fonts.sansBold]}>
+                Edit
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.adminDeleteBtn}
+              activeOpacity={0.8}
+              onPress={() =>
+                setDeleteConfirmModal({
+                  visible: true,
+                  sheet: 'Progres',
+                  id: item.ID,
+                  label: `${item.Nama_Anak} (${item.Tanggal})`,
+                })
+              }
+            >
+              
+              <Text style={[styles.adminDeleteBtnText, fonts.sansBold]}>
+                Hapus
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      </PaperCard>
+    );
+  })
+)
+}
+
+{
+  isAdmin && visibleProgres.length > 0 && (
+    <TouchableOpacity
+      style={styles.waPrimaryBtn}
+      activeOpacity={0.82}
+      onPress={() =>
+        openWhatsAppUrl(
+          buildProgresWhatsAppReport(
+            selectedAnakFilter === 'Semua'
+              ? 'Murid Saktah Tarbiyah'
+              : selectedAnakFilter,
+            visibleProgres
+          )
+        )
+      }
+    >
+      
+      <Text style={[styles.waPrimaryBtnText, fonts.sansBold]}>
+        Bagikan Rekap Progres ke WhatsApp
+      </Text>
+    </TouchableOpacity>
+  )
+}
+      </View >
+    );
+  };
+
+/* Tab 4: Saran (Admin: Kotak Masuk + Ubah Status_Baca, Wali: Kirim Saran) */
+const renderSaranTab = () => {
+  if (isWali) {
+    return (
+      <View style={styles.tabBody}>
+        <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
+          <View style={styles.playIntroRow}>
+            
+            <View style={styles.playIntroTextCol}>
+              <Text style={[styles.cardHeading, fonts.loraBold]}>
+                Kotak Masukan & Saran
+              </Text>
+              <Text
+                style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
+              >
+                Sampaikan pertanyaan, catatan khusus di rumah, atau masukan
+                untuk Kak Annisa & Kak Burhan.
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.waliSenderInfo}>
+            <Text style={[styles.waliSenderText, fonts.sansSemi]}>
+              Pengirim: {currentUser.Nama_User || 'Wali'} • Ananda:{' '}
+              {currentUser.Nama_Anak || '-'}
+            </Text>
+          </View>
+
+          <Text style={[styles.inputLabel, fonts.sansBold]}>
+            Tulis Masukan atau Saran
+          </Text>
+          <TextInput
+            style={[styles.saranTextArea, fonts.sansRegular]}
+            value={newSaranText}
+            onChangeText={(text) => {
+              setNewSaranText(text);
+              if (saranFeedback) setSaranFeedback('');
+            }}
+            placeholder="Contoh: Mohon minggu depan ananda dibantu mengulang huruf hijaiyah sambung..."
+            placeholderTextColor={COLORS.textMuted}
+            multiline
+            textAlignVertical="top"
+          />
+
+          {saranFeedback ? (
+            <View style={styles.saranFeedbackBox}>
+              <Text style={[styles.saranFeedbackText, fonts.sansSemi]}>
+                {saranFeedback}
+              </Text>
+            </View>
+          ) : null}
+
+          <TouchableOpacity
+            style={[styles.waPrimaryBtn, mutating && { opacity: 0.7 }]}
+            activeOpacity={0.82}
+            disabled={mutating}
+            onPress={handleSendSaranWali}
+          >
+            {mutating ? (
+              <ActivityIndicator size="small" color={COLORS.ivory} />
+            ) : (
+              <>
+                
+                <Text style={[styles.waPrimaryBtnText, fonts.sansBold]}>
+                  Kirim Masukan ke Pengajar
+                </Text>
+              </>
+            )}
+          </TouchableOpacity>
+        </PaperCard>
+
+        <Text style={[styles.sectionTitle, fonts.loraBold]}>
+          Riwayat Pesan Anda ({visibleSaran.length})
+        </Text>
+
         {visibleSaran.length === 0 ? (
-          <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
+          <PaperCard variant="sage" layerColor={COLORS.forest}>
             <Text style={[styles.emptyStateText, fonts.sansRegular]}>
-              Belum ada pesan pada filter “{saranFilter}”.
+              Anda belum pernah mengirim masukan melalui kotak saran.
             </Text>
           </PaperCard>
         ) : (
           visibleSaran.map((item) => {
-            const isRead = item.Status_Baca.toLowerCase() === 'sudah dibaca';
+            const isRead =
+              item.Status_Baca.toLowerCase() === 'sudah dibaca';
             return (
               <PaperCard
-                key={item.ID || `${item.Tanggal}-${item.Nama_Wali}`}
-                variant={isRead ? 'ivory' : 'sage'}
-                layerColor={isRead ? COLORS.sageDark : COLORS.forest}
+                key={item.ID || `${item.Tanggal}-${item.Isi_Saran}`}
+                variant="sage"
+                layerColor={COLORS.forest}
               >
                 <View style={styles.progresCardTop}>
-                  <View style={styles.progresDateBadge}>
-                    <Ionicons
-                      name="calendar-outline"
-                      size={13}
-                      color={COLORS.forest}
-                    />
-                    <Text style={[styles.progresDateText, fonts.sansBold]}>
-                      {item.Tanggal || '-'}
-                    </Text>
-                  </View>
+                  <Text style={[styles.progresDateText, fonts.sansBold]}>
+                    {item.Tanggal}
+                  </Text>
                   <View
                     style={[
                       styles.statusHadirPill,
@@ -3643,1236 +3445,1216 @@ export default function App() {
                     </Text>
                   </View>
                 </View>
-
-                <Text style={[styles.progresAnakName, fonts.loraBold]}>
-                  {item.Nama_Wali || 'Orang Tua'} • Wali dari{' '}
-                  {item.Nama_Anak || '-'}
-                </Text>
                 <Text style={[styles.progresCatatan, fonts.sansRegular]}>
                   {item.Isi_Saran}
                 </Text>
-
-                <TouchableOpacity
-                  style={[
-                    styles.materiCheckBtn,
-                    isRead && styles.materiCheckBtnActive,
-                  ]}
-                  activeOpacity={0.8}
-                  disabled={mutating}
-                  onPress={() => handleToggleSaranRead(item)}
-                >
-                  <Ionicons
-                    name={isRead ? 'mail-open-outline' : 'checkmark-done'}
-                    size={17}
-                    color={isRead ? COLORS.ivory : COLORS.forest}
-                  />
-                  <Text
-                    style={[
-                      styles.materiCheckBtnText,
-                      fonts.sansBold,
-                      isRead && styles.materiCheckBtnTextActive,
-                    ]}
-                  >
-                    {isRead
-                      ? 'Tandai Belum Dibaca'
-                      : 'Tandai Sudah Dibaca'}
-                  </Text>
-                </TouchableOpacity>
               </PaperCard>
             );
           })
         )}
       </View>
     );
-  };
+  }
 
-  /* Tab 5: Saktah Play */
-  const renderSaktahPlayTab = () => {
-    const filteredCards =
-      doaFilter === 'Semua'
-        ? DOA_ADAB_CARDS
-        : DOA_ADAB_CARDS.filter((item) => item.kategori === doaFilter);
-
-    return (
-      <View style={styles.tabBody}>
-        <View style={styles.playModePillWrap}>
-          <TouchableOpacity
-            style={[
-              styles.playModeBtn,
-              playMode === 'lipat' && styles.playModeBtnActive,
-            ]}
-            activeOpacity={0.82}
-            onPress={() => setPlayMode('lipat')}
-          >
-            <Feather
-              name="book-open"
-              size={16}
-              color={playMode === 'lipat' ? COLORS.ivory : COLORS.textPrimary}
-            />
-            <Text
-              style={[
-                styles.playModeBtnText,
-                fonts.sansBold,
-                playMode === 'lipat' && styles.playModeBtnTextActive,
-              ]}
-            >
-              Kartu Lipat Doa
+  /* Admin Inbox Saran */
+  return (
+    <View style={styles.tabBody}>
+      <PaperCard variant="sage" layerColor={COLORS.forest} showTape>
+        <View style={styles.playIntroRow}>
+          
+          <View style={styles.playIntroTextCol}>
+            <Text style={[styles.cardHeading, fonts.loraBold]}>
+              Kotak Masuk Orang Tua / Wali
             </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.playModeBtn,
-              playMode === 'kuis' && styles.playModeBtnActive,
-            ]}
-            activeOpacity={0.82}
-            onPress={() => setPlayMode('kuis')}
-          >
-            <Ionicons
-              name="star-outline"
-              size={17}
-              color={playMode === 'kuis' ? COLORS.ivory : COLORS.textPrimary}
-            />
             <Text
-              style={[
-                styles.playModeBtnText,
-                fonts.sansBold,
-                playMode === 'kuis' && styles.playModeBtnTextActive,
-              ]}
+              style={[styles.cardSubtext, fonts.sansRegular, { marginBottom: 0 }]}
             >
-              Kuis Bintang (10)
+              Baca masukan dari wali murid dan tandai status baca secara
+              real-time.
             </Text>
-          </TouchableOpacity>
+          </View>
         </View>
+      </PaperCard>
 
-        {playMode === 'lipat' ? (
-          <View>
+      <View style={styles.chipWrap}>
+        {['Semua', 'Belum Dibaca', 'Sudah Dibaca'].map((flt) => {
+          const active = saranFilter === flt;
+          return (
+            <TouchableOpacity
+              key={flt}
+              style={[styles.filterPill, active && styles.filterPillActive]}
+              activeOpacity={0.8}
+              onPress={() => setSaranFilter(flt)}
+            >
+              <Text
+                style={[
+                  styles.filterPillText,
+                  fonts.sansBold,
+                  active && styles.filterPillTextActive,
+                ]}
+              >
+                {flt}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+
+      {visibleSaran.length === 0 ? (
+        <PaperCard variant="ivory" layerColor={COLORS.sageDark}>
+          <Text style={[styles.emptyStateText, fonts.sansRegular]}>
+            Belum ada pesan pada filter “{saranFilter}”.
+          </Text>
+        </PaperCard>
+      ) : (
+        visibleSaran.map((item) => {
+          const isRead = item.Status_Baca.toLowerCase() === 'sudah dibaca';
+          return (
+            <PaperCard
+              key={item.ID || `${item.Tanggal}-${item.Nama_Wali}`}
+              variant={isRead ? 'ivory' : 'sage'}
+              layerColor={isRead ? COLORS.sageDark : COLORS.forest}
+            >
+              <View style={styles.progresCardTop}>
+                <View style={styles.progresDateBadge}>
+                  
+                  <Text style={[styles.progresDateText, fonts.sansBold]}>
+                    {item.Tanggal || '-'}
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    styles.statusHadirPill,
+                    isRead
+                      ? styles.statusHadirYes
+                      : styles.statusHadirOther,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.statusHadirText,
+                      fonts.sansBold,
+                      isRead && { color: COLORS.ivory },
+                    ]}
+                  >
+                    {item.Status_Baca}
+                  </Text>
+                </View>
+              </View>
+
+              <Text style={[styles.progresAnakName, fonts.loraBold]}>
+                {item.Nama_Wali || 'Orang Tua'} • Wali dari{' '}
+                {item.Nama_Anak || '-'}
+              </Text>
+              <Text style={[styles.progresCatatan, fonts.sansRegular]}>
+                {item.Isi_Saran}
+              </Text>
+
+              <TouchableOpacity
+                style={[
+                  styles.materiCheckBtn,
+                  isRead && styles.materiCheckBtnActive,
+                ]}
+                activeOpacity={0.8}
+                disabled={mutating}
+                onPress={() => handleToggleSaranRead(item)}
+              >
+                
+                <Text
+                  style={[
+                    styles.materiCheckBtnText,
+                    fonts.sansBold,
+                    isRead && styles.materiCheckBtnTextActive,
+                  ]}
+                >
+                  {isRead
+                    ? 'Tandai Belum Dibaca'
+                    : 'Tandai Sudah Dibaca'}
+                </Text>
+              </TouchableOpacity>
+            </PaperCard>
+          );
+        })
+      )}
+    </View>
+  );
+};
+
+/* Tab 5: Saktah Play */
+const renderSaktahPlayTab = () => {
+  const filteredCards =
+    doaFilter === 'Semua'
+      ? DOA_ADAB_CARDS
+      : DOA_ADAB_CARDS.filter((item) => item.kategori === doaFilter);
+
+  return (
+    <View style={styles.tabBody}>
+      <View style={styles.playModePillWrap}>
+        <TouchableOpacity
+          style={[
+            styles.playModeBtn,
+            playMode === 'lipat' && styles.playModeBtnActive,
+          ]}
+          activeOpacity={0.82}
+          onPress={() => setPlayMode('lipat')}
+        >
+          
+          <Text
+            style={[
+              styles.playModeBtnText,
+              fonts.sansBold,
+              playMode === 'lipat' && styles.playModeBtnTextActive,
+            ]}
+          >
+            Kartu Lipat Doa
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.playModeBtn,
+            playMode === 'kuis' && styles.playModeBtnActive,
+          ]}
+          activeOpacity={0.82}
+          onPress={() => setPlayMode('kuis')}
+        >
+          
+          <Text
+            style={[
+              styles.playModeBtnText,
+              fonts.sansBold,
+              playMode === 'kuis' && styles.playModeBtnTextActive,
+            ]}
+          >
+            Kuis Bintang (10)
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {playMode === 'lipat' ? (
+        <View>
+          <View style={styles.chipWrap}>
+            {['Semua', 'Doa Harian', 'Adab Anak'].map((cat) => {
+              const active = doaFilter === cat;
+              return (
+                <TouchableOpacity
+                  key={cat}
+                  style={[
+                    styles.filterPill,
+                    active && styles.filterPillActive,
+                  ]}
+                  activeOpacity={0.8}
+                  onPress={() => setDoaFilter(cat)}
+                >
+                  <Text
+                    style={[
+                      styles.filterPillText,
+                      fonts.sansBold,
+                      active && styles.filterPillTextActive,
+                    ]}
+                  >
+                    {cat}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          {filteredCards.map((card, idx) => {
+            const isOpen = Boolean(openDoaIds[card.id]);
+            const isDone = Boolean(doneChallenges[card.id]);
+            return (
+              <PaperCard
+                key={card.id}
+                variant={idx % 2 === 0 ? 'ivory' : 'sage'}
+                layerColor={idx % 2 === 0 ? COLORS.sageDark : COLORS.forest}
+              >
+                <TouchableOpacity
+                  style={styles.foldFrontTouch}
+                  activeOpacity={0.82}
+                  onPress={() =>
+                    setOpenDoaIds((prev) => ({
+                      ...prev,
+                      [card.id]: !prev[card.id],
+                    }))
+                  }
+                >
+                  <View style={styles.foldIconCircle}>
+                    
+                  </View>
+                  <View style={styles.foldFrontTextCol}>
+                    <Text style={[styles.foldTitle, fonts.loraBold]}>
+                      {card.judul}
+                    </Text>
+                    <Text style={[styles.foldTeaser, fonts.sansRegular]}>
+                      {card.teaser}
+                    </Text>
+                  </View>
+                  <View style={styles.foldChevronBox}>
+                    
+                  </View>
+                </TouchableOpacity>
+
+                {isOpen && (
+                  <View style={styles.foldInnerPanel}>
+                    <View style={styles.foldDivider} />
+                    <Text style={[styles.foldSectionLabel, fonts.sansBold]}>
+                      BACAAN LATIN
+                    </Text>
+                    <Text style={[styles.foldLatinText, fonts.loraBold]}>
+                      {card.lafazLatin}
+                    </Text>
+                    <Text style={[styles.foldSectionLabel, fonts.sansBold]}>
+                      ARTI LEMBUT
+                    </Text>
+                    <Text style={[styles.foldMeaningText, fonts.sansRegular]}>
+                      {card.artiLembut}
+                    </Text>
+                    <View style={styles.challengeBox}>
+                      <Text style={[styles.challengeLabel, fonts.sansBold]}>
+                        TANTANGAN PRAKTIK BAIK
+                      </Text>
+                      <Text style={[styles.challengeText, fonts.sansRegular]}>
+                        {card.tantangan}
+                      </Text>
+                      <TouchableOpacity
+                        style={[
+                          styles.challengeBtn,
+                          isDone && styles.challengeBtnDone,
+                        ]}
+                        activeOpacity={0.8}
+                        onPress={() =>
+                          setDoneChallenges((prev) => ({
+                            ...prev,
+                            [card.id]: !prev[card.id],
+                          }))
+                        }
+                      >
+                        
+                        <Text
+                          style={[
+                            styles.challengeBtnText,
+                            fonts.sansBold,
+                            isDone && styles.challengeBtnTextDone,
+                          ]}
+                        >
+                          {isDone
+                            ? 'Alhamdulillah, Sudah Dipraktikkan'
+                            : 'Tandai Tantangan Selesai'}
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                )}
+              </PaperCard>
+            );
+          })}
+        </View>
+      ) : (
+        <View>
+          {isAdmin ? (
+            <View style={styles.quizTierSelectorWrap}>
+              <Text style={[styles.microLabel, fonts.sansBold, { marginBottom: 6 }]}>
+                PILIH TINGKAT SOAL MURID
+              </Text>
+              <View style={styles.quizTierBtnRow}>
+                {KUIS_TIERS.map((tier) => {
+                  const selected = activeQuizTier === tier.key;
+                  return (
+                    <TouchableOpacity
+                      key={tier.key}
+                      style={[
+                        styles.quizTierBtn,
+                        selected && styles.quizTierBtnActive,
+                      ]}
+                      activeOpacity={0.82}
+                      onPress={() => handleSelectAdminQuizTier(tier.key)}
+                    >
+                      <Text
+                        style={[
+                          styles.quizTierBtnText,
+                          fonts.sansBold,
+                          selected && styles.quizTierBtnTextActive,
+                        ]}
+                      >
+                        {tier.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
+          ) : (
+            <PaperCard variant="sage" layerColor={COLORS.forest}>
+              <View style={styles.quizWaliPackageRow}>
+                <View style={styles.kurikulumHeroBadge}>
+                  <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
+                    Paket Kuis: {activeQuizTierMeta.label}
+                  </Text>
+                </View>
+                <Text style={[styles.quizWaliPackageDesc, fonts.sansRegular]}>
+                  Menyesuaikan jenjang{' '}
+                  {currentUser?.Jenjang_Kelas || activeQuizTierMeta.label}
+                </Text>
+              </View>
+            </PaperCard>
+          )}
+
+          {quizFinished ? (
+            <Animated.View style={{ transform: [{ scale: certScale }] }}>
+              <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
+                <View style={styles.certContainer}>
+                  <View style={styles.certTopRibbon}>
+                    
+                  </View>
+                  <Text style={[styles.certOrgTag, fonts.sansBold]}>
+                    SERTIFIKAT APRESIASI SAKTAH PLAY •{' '}
+                    {activeQuizTierMeta.label.toUpperCase()}
+                  </Text>
+                  <Text style={[styles.certHeadline, fonts.loraBold]}>
+                    Hebat! Kamu meraih {quizStarCount} Bintang Hari Ini
+                  </Text>
+                  <Text style={[styles.certRecipient, fonts.sansSemi]}>
+                    Untuk{' '}
+                    {currentUser.Nama_Anak ||
+                      currentUser.Nama_User ||
+                      'Sahabat Saktah'}
+                  </Text>
+                  <View style={styles.certStarsGrid}>
+                    {activeQuizQuestions.map((soal) => {
+                      const earned = quizAnswers[soal.id] === soal.jawabanBenar;
+                      return (
+                        <View
+                          key={soal.id}
+                          style={[
+                            styles.certStarChip,
+                            earned
+                              ? styles.certStarChipEarned
+                              : styles.certStarChipEmpty,
+                          ]}
+                        >
+                          
+                        </View>
+                      );
+                    })}
+                  </View>
+                  <TouchableOpacity
+                    style={styles.quizPrimaryBtn}
+                    activeOpacity={0.82}
+                    onPress={handleRestartQuiz}
+                  >
+                    
+                    <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
+                      Main Kuis Bintang Lagi
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </PaperCard>
+            </Animated.View>
+          ) : (
+            <View>
+              <PaperCard variant="sage" layerColor={COLORS.forest}>
+                <View style={styles.quizTopBar}>
+                  <View style={styles.quizTopLeftCol}>
+                    <Text style={[styles.quizProgressLabel, fonts.sansBold]}>
+                      Soal {safeQuizIndex + 1} dari{' '}
+                      {activeQuizQuestions.length}
+                    </Text>
+                    <Text style={[styles.quizTierSubNote, fonts.sansSemi]}>
+                      Paket Kuis: {activeQuizTierMeta.label}
+                    </Text>
+                  </View>
+                  <Animated.View
+                    style={[
+                      styles.quizStarCounter,
+                      { transform: [{ scale: starPulse }] },
+                    ]}
+                  >
+                    
+                    <Text style={[styles.quizStarCounterText, fonts.sansBold]}>
+                      {quizStarCount} Bintang
+                    </Text>
+                  </Animated.View>
+                </View>
+              </PaperCard>
+
+              <PaperCard variant="ivory" layerColor={COLORS.moss}>
+                <View style={styles.levelBadge}>
+                  <Text style={[styles.levelBadgeText, fonts.sansBold]}>
+                    {currentQuestion.level}
+                  </Text>
+                </View>
+                <Text style={[styles.questionText, fonts.loraBold]}>
+                  {currentQuestion.pertanyaan}
+                </Text>
+
+                {currentQuestion.pilihan.map((opt, idx) => {
+                  const isAnswered = selectedQuizChoice !== undefined;
+                  const isChosen = selectedQuizChoice === idx;
+                  const isRight = idx === currentQuestion.jawabanBenar;
+
+                  let optBg = COLORS.cream;
+                  let optBorder = COLORS.forest;
+                  let letterBg = COLORS.forest;
+                  let textColor = COLORS.textPrimary;
+
+                  if (isAnswered) {
+                    if (isRight) {
+                      optBg = COLORS.sage;
+                      optBorder = COLORS.forest;
+                    } else if (isChosen) {
+                      optBg = COLORS.dangerBg;
+                      optBorder = COLORS.dangerText;
+                      letterBg = COLORS.dangerText;
+                      textColor = COLORS.dangerText;
+                    }
+                  }
+
+                  return (
+                    <TouchableOpacity
+                      key={`${currentQuestion.id}-${idx}`}
+                      style={[
+                        styles.quizOptionBtn,
+                        { backgroundColor: optBg, borderColor: optBorder },
+                      ]}
+                      activeOpacity={isAnswered ? 1 : 0.8}
+                      disabled={isAnswered}
+                      onPress={() => handleSelectQuizAnswer(idx)}
+                    >
+                      <View
+                        style={[
+                          styles.quizOptionLetter,
+                          { backgroundColor: letterBg },
+                        ]}
+                      >
+                        <Text style={[styles.quizOptionLetterText, fonts.sansBold]}>
+                          {['A', 'B', 'C', 'D'][idx]}
+                        </Text>
+                      </View>
+                      <Text
+                        style={[
+                          styles.quizOptionLabel,
+                          fonts.sansSemi,
+                          { color: textColor },
+                        ]}
+                      >
+                        {opt}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+
+                {selectedQuizChoice !== undefined && (
+                  <View style={styles.quizFeedbackCard}>
+                    <Text style={[styles.quizFeedbackHeading, fonts.sansBold]}>
+                      {selectedQuizChoice === currentQuestion.jawabanBenar
+                        ? 'MasyaAllah, Benar! +1 Bintang'
+                        : 'Hampir tepat!'}
+                    </Text>
+                    <Text style={[styles.quizFeedbackBody, fonts.sansRegular]}>
+                      {currentQuestion.penjelasan}
+                    </Text>
+                    <TouchableOpacity
+                      style={styles.quizPrimaryBtn}
+                      activeOpacity={0.82}
+                      onPress={handleNextQuizStep}
+                    >
+                      <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
+                        {safeQuizIndex < activeQuizQuestions.length - 1
+                          ? 'Soal Berikutnya'
+                          : 'Lihat Sertifikat Apresiasi'}
+                      </Text>
+                      
+                    </TouchableOpacity>
+                  </View>
+                )}
+              </PaperCard>
+            </View>
+          )}
+        </View>
+      )}
+    </View>
+  );
+};
+
+/* Floating Bottom Bar */
+const renderFloatingBottomBar = () => {
+  const allTabs = [
+    { key: 'beranda', label: 'Beranda', icon: 'home-outline', activeIcon: 'home' },
+    {
+      key: 'kurikulum',
+      label: 'Kurikulum',
+      icon: 'layers-outline',
+      activeIcon: 'layers',
+    },
+    {
+      key: 'progres',
+      label: 'Progres',
+      icon: 'calendar-outline',
+      activeIcon: 'calendar',
+    },
+    {
+      key: 'saran',
+      label: 'Saran',
+      icon: 'chatbubble-ellipses-outline',
+      activeIcon: 'chatbubble-ellipses',
+    },
+    {
+      key: 'play',
+      label: 'Play',
+      icon: 'sparkles-outline',
+      activeIcon: 'sparkles',
+    },
+  ];
+  const tabs = allTabs.filter(
+    (tab) => !(isWaliSekolah && tab.key === 'kurikulum')
+  );
+
+  return (
+    <View style={styles.floatingDockOuter} pointerEvents="box-none">
+      <View style={styles.floatingPillWrap}>
+        <View style={styles.floatingPillBackLayer} />
+        <View style={styles.floatingPill}>
+          {tabs.map((tab) => {
+            const active = !showTentang && activeTab === tab.key;
+            return (
+              <TouchableOpacity
+                key={tab.key}
+                style={[
+                  styles.floatingTabItem,
+                  active && styles.floatingTabItemActive,
+                ]}
+                activeOpacity={0.82}
+                onPress={() => navigateTab(tab.key)}
+              >
+                
+                <Text
+                  style={[
+                    styles.floatingTabLabel,
+                    fonts.sansBold,
+                    active && styles.floatingTabLabelActive,
+                  ]}
+                >
+                  {tab.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </View>
+    </View>
+  );
+};
+
+return (
+  <SafeAreaView style={styles.safeArea}>
+    <StatusBar style="light" />
+    <KeyboardAvoidingView
+      style={styles.flexOne}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <View style={styles.screenShell}>
+        {renderTopBanner()}
+
+        <ScrollView
+          ref={scrollViewRef}
+          style={styles.scrollArea}
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={syncingData}
+              onRefresh={refreshLiveData}
+              colors={[COLORS.forest]}
+              tintColor={COLORS.forest}
+            />
+          }
+        >
+          <View style={styles.responsiveColumn}>
+            {renderSyncBanner()}
+            {showTentang ? (
+              renderTentangPage()
+            ) : (
+              <>
+                {activeTab === 'beranda' && renderBerandaTab()}
+                {activeTab === 'kurikulum' && renderKurikulumTab()}
+                {activeTab === 'progres' && renderProgresTab()}
+                {activeTab === 'saran' && renderSaranTab()}
+                {activeTab === 'play' && renderSaktahPlayTab()}
+              </>
+            )}
+          </View>
+        </ScrollView>
+
+        {renderFloatingBottomBar()}
+      </View>
+    </KeyboardAvoidingView>
+
+    {/* Modal Tambah / Edit Kurikulum (Admin) */}
+    <Modal
+      visible={kurikulumModal.visible}
+      transparent
+      animationType="fade"
+      onRequestClose={() =>
+        setKurikulumModal((prev) => ({ ...prev, visible: false }))
+      }
+    >
+      <View style={styles.modalOverlay}>
+        <View style={styles.modalCard}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            <Text style={[styles.modalTitle, fonts.loraBold]}>
+              {kurikulumModal.mode === 'edit'
+                ? 'Edit Materi Kurikulum'
+                : 'Tambah Materi Kurikulum'}
+            </Text>
+            <Text style={[styles.modalSub, fonts.sansRegular]}>
+              Perubahan langsung disimpan ke tab Kurikulum di Google Sheets.
+            </Text>
+
+            <Text style={[styles.inputLabel, fonts.sansBold]}>Bulan *</Text>
+            <TextInput
+              style={[styles.textInput, fonts.sansRegular]}
+              value={kurikulumModal.bulan}
+              onChangeText={(text) =>
+                setKurikulumModal((prev) => ({
+                  ...prev,
+                  bulan: text,
+                  error: '',
+                }))
+              }
+              placeholder="Contoh: Bulan 1 atau November 2026"
+              placeholderTextColor={COLORS.textMuted}
+            />
+
+            <Text style={[styles.inputLabel, fonts.sansBold]}>Minggu</Text>
             <View style={styles.chipWrap}>
-              {['Semua', 'Doa Harian', 'Adab Anak'].map((cat) => {
-                const active = doaFilter === cat;
+              {MINGGU_OPTIONS.map((mg) => {
+                const selected = kurikulumModal.minggu === mg;
                 return (
                   <TouchableOpacity
-                    key={cat}
+                    key={mg}
                     style={[
-                      styles.filterPill,
-                      active && styles.filterPillActive,
+                      styles.choiceChip,
+                      selected && styles.choiceChipActive,
                     ]}
                     activeOpacity={0.8}
-                    onPress={() => setDoaFilter(cat)}
+                    onPress={() =>
+                      setKurikulumModal((prev) => ({ ...prev, minggu: mg }))
+                    }
                   >
                     <Text
                       style={[
-                        styles.filterPillText,
+                        styles.choiceChipText,
                         fonts.sansBold,
-                        active && styles.filterPillTextActive,
+                        selected && styles.choiceChipTextActive,
                       ]}
                     >
-                      {cat}
+                      {mg}
                     </Text>
                   </TouchableOpacity>
                 );
               })}
             </View>
 
-            {filteredCards.map((card, idx) => {
-              const isOpen = Boolean(openDoaIds[card.id]);
-              const isDone = Boolean(doneChallenges[card.id]);
-              return (
-                <PaperCard
-                  key={card.id}
-                  variant={idx % 2 === 0 ? 'ivory' : 'sage'}
-                  layerColor={idx % 2 === 0 ? COLORS.sageDark : COLORS.forest}
-                >
+            <Text style={[styles.inputLabel, fonts.sansBold]}>Jenjang</Text>
+            <View style={styles.chipWrap}>
+              {JENJANG_KURIKULUM_OPTIONS.map((jjg) => {
+                const selected = kurikulumModal.jenjang === jjg;
+                return (
                   <TouchableOpacity
-                    style={styles.foldFrontTouch}
-                    activeOpacity={0.82}
+                    key={jjg}
+                    style={[
+                      styles.choiceChip,
+                      selected && styles.choiceChipActive,
+                    ]}
+                    activeOpacity={0.8}
                     onPress={() =>
-                      setOpenDoaIds((prev) => ({
-                        ...prev,
-                        [card.id]: !prev[card.id],
-                      }))
+                      setKurikulumModal((prev) => ({ ...prev, jenjang: jjg }))
                     }
                   >
-                    <View style={styles.foldIconCircle}>
-                      <Ionicons
-                        name={card.ikon}
-                        size={22}
-                        color={COLORS.forest}
-                      />
-                    </View>
-                    <View style={styles.foldFrontTextCol}>
-                      <Text style={[styles.foldTitle, fonts.loraBold]}>
-                        {card.judul}
-                      </Text>
-                      <Text style={[styles.foldTeaser, fonts.sansRegular]}>
-                        {card.teaser}
-                      </Text>
-                    </View>
-                    <View style={styles.foldChevronBox}>
-                      <Feather
-                        name={isOpen ? 'chevron-up' : 'chevron-down'}
-                        size={18}
-                        color={COLORS.forest}
-                      />
-                    </View>
-                  </TouchableOpacity>
-
-                  {isOpen && (
-                    <View style={styles.foldInnerPanel}>
-                      <View style={styles.foldDivider} />
-                      <Text style={[styles.foldSectionLabel, fonts.sansBold]}>
-                        BACAAN LATIN
-                      </Text>
-                      <Text style={[styles.foldLatinText, fonts.loraBold]}>
-                        {card.lafazLatin}
-                      </Text>
-                      <Text style={[styles.foldSectionLabel, fonts.sansBold]}>
-                        ARTI LEMBUT
-                      </Text>
-                      <Text style={[styles.foldMeaningText, fonts.sansRegular]}>
-                        {card.artiLembut}
-                      </Text>
-                      <View style={styles.challengeBox}>
-                        <Text style={[styles.challengeLabel, fonts.sansBold]}>
-                          TANTANGAN PRAKTIK BAIK
-                        </Text>
-                        <Text style={[styles.challengeText, fonts.sansRegular]}>
-                          {card.tantangan}
-                        </Text>
-                        <TouchableOpacity
-                          style={[
-                            styles.challengeBtn,
-                            isDone && styles.challengeBtnDone,
-                          ]}
-                          activeOpacity={0.8}
-                          onPress={() =>
-                            setDoneChallenges((prev) => ({
-                              ...prev,
-                              [card.id]: !prev[card.id],
-                            }))
-                          }
-                        >
-                          <Ionicons
-                            name={
-                              isDone ? 'checkmark-circle' : 'ellipse-outline'
-                            }
-                            size={17}
-                            color={isDone ? COLORS.ivory : COLORS.forest}
-                          />
-                          <Text
-                            style={[
-                              styles.challengeBtnText,
-                              fonts.sansBold,
-                              isDone && styles.challengeBtnTextDone,
-                            ]}
-                          >
-                            {isDone
-                              ? 'Alhamdulillah, Sudah Dipraktikkan'
-                              : 'Tandai Tantangan Selesai'}
-                          </Text>
-                        </TouchableOpacity>
-                      </View>
-                    </View>
-                  )}
-                </PaperCard>
-              );
-            })}
-          </View>
-        ) : (
-          <View>
-            {isAdmin ? (
-              <View style={styles.quizTierSelectorWrap}>
-                <Text style={[styles.microLabel, fonts.sansBold, { marginBottom: 6 }]}>
-                  PILIH TINGKAT SOAL MURID
-                </Text>
-                <View style={styles.quizTierBtnRow}>
-                  {KUIS_TIERS.map((tier) => {
-                    const selected = activeQuizTier === tier.key;
-                    return (
-                      <TouchableOpacity
-                        key={tier.key}
-                        style={[
-                          styles.quizTierBtn,
-                          selected && styles.quizTierBtnActive,
-                        ]}
-                        activeOpacity={0.82}
-                        onPress={() => handleSelectAdminQuizTier(tier.key)}
-                      >
-                        <Text
-                          style={[
-                            styles.quizTierBtnText,
-                            fonts.sansBold,
-                            selected && styles.quizTierBtnTextActive,
-                          ]}
-                        >
-                          {tier.label}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
-              </View>
-            ) : (
-              <PaperCard variant="sage" layerColor={COLORS.forest}>
-                <View style={styles.quizWaliPackageRow}>
-                  <View style={styles.kurikulumHeroBadge}>
-                    <Text style={[styles.kurikulumHeroBadgeText, fonts.sansBold]}>
-                      Paket Kuis: {activeQuizTierMeta.label}
-                    </Text>
-                  </View>
-                  <Text style={[styles.quizWaliPackageDesc, fonts.sansRegular]}>
-                    Menyesuaikan jenjang{' '}
-                    {currentUser?.Jenjang_Kelas || activeQuizTierMeta.label}
-                  </Text>
-                </View>
-              </PaperCard>
-            )}
-
-            {quizFinished ? (
-              <Animated.View style={{ transform: [{ scale: certScale }] }}>
-                <PaperCard variant="ivory" layerColor={COLORS.moss} showTape>
-                  <View style={styles.certContainer}>
-                    <View style={styles.certTopRibbon}>
-                      <Feather name="award" size={32} color={COLORS.gold} />
-                    </View>
-                    <Text style={[styles.certOrgTag, fonts.sansBold]}>
-                      SERTIFIKAT APRESIASI SAKTAH PLAY •{' '}
-                      {activeQuizTierMeta.label.toUpperCase()}
-                    </Text>
-                    <Text style={[styles.certHeadline, fonts.loraBold]}>
-                      Hebat! Kamu meraih {quizStarCount} Bintang Hari Ini
-                    </Text>
-                    <Text style={[styles.certRecipient, fonts.sansSemi]}>
-                      Untuk{' '}
-                      {currentUser.Nama_Anak ||
-                        currentUser.Nama_User ||
-                        'Sahabat Saktah'}
-                    </Text>
-                    <View style={styles.certStarsGrid}>
-                      {activeQuizQuestions.map((soal) => {
-                        const earned = quizAnswers[soal.id] === soal.jawabanBenar;
-                        return (
-                          <View
-                            key={soal.id}
-                            style={[
-                              styles.certStarChip,
-                              earned
-                                ? styles.certStarChipEarned
-                                : styles.certStarChipEmpty,
-                            ]}
-                          >
-                            <Ionicons
-                              name={earned ? 'star' : 'star-outline'}
-                              size={18}
-                              color={earned ? COLORS.gold : COLORS.textMuted}
-                            />
-                          </View>
-                        );
-                      })}
-                    </View>
-                    <TouchableOpacity
-                      style={styles.quizPrimaryBtn}
-                      activeOpacity={0.82}
-                      onPress={handleRestartQuiz}
-                    >
-                      <Ionicons name="refresh" size={18} color={COLORS.ivory} />
-                      <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
-                        Main Kuis Bintang Lagi
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </PaperCard>
-              </Animated.View>
-            ) : (
-              <View>
-                <PaperCard variant="sage" layerColor={COLORS.forest}>
-                  <View style={styles.quizTopBar}>
-                    <View style={styles.quizTopLeftCol}>
-                      <Text style={[styles.quizProgressLabel, fonts.sansBold]}>
-                        Soal {safeQuizIndex + 1} dari{' '}
-                        {activeQuizQuestions.length}
-                      </Text>
-                      <Text style={[styles.quizTierSubNote, fonts.sansSemi]}>
-                        Paket Kuis: {activeQuizTierMeta.label}
-                      </Text>
-                    </View>
-                    <Animated.View
+                    <Text
                       style={[
-                        styles.quizStarCounter,
-                        { transform: [{ scale: starPulse }] },
+                        styles.choiceChipText,
+                        fonts.sansBold,
+                        selected && styles.choiceChipTextActive,
                       ]}
                     >
-                      <Ionicons name="star" size={15} color={COLORS.gold} />
-                      <Text style={[styles.quizStarCounterText, fonts.sansBold]}>
-                        {quizStarCount} Bintang
-                      </Text>
-                    </Animated.View>
-                  </View>
-                </PaperCard>
-
-                <PaperCard variant="ivory" layerColor={COLORS.moss}>
-                  <View style={styles.levelBadge}>
-                    <Text style={[styles.levelBadgeText, fonts.sansBold]}>
-                      {currentQuestion.level}
+                      {jjg}
                     </Text>
-                  </View>
-                  <Text style={[styles.questionText, fonts.loraBold]}>
-                    {currentQuestion.pertanyaan}
-                  </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
 
-                  {currentQuestion.pilihan.map((opt, idx) => {
-                    const isAnswered = selectedQuizChoice !== undefined;
-                    const isChosen = selectedQuizChoice === idx;
-                    const isRight = idx === currentQuestion.jawabanBenar;
+            <Text style={[styles.inputLabel, fonts.sansBold]}>
+              Judul Materi *
+            </Text>
+            <TextInput
+              style={[styles.textInput, fonts.sansRegular]}
+              value={kurikulumModal.judul}
+              onChangeText={(text) =>
+                setKurikulumModal((prev) => ({
+                  ...prev,
+                  judul: text,
+                  error: '',
+                }))
+              }
+              placeholder="Contoh: Huruf Vokal & Doa Belajar"
+              placeholderTextColor={COLORS.textMuted}
+            />
 
-                    let optBg = COLORS.cream;
-                    let optBorder = COLORS.forest;
-                    let letterBg = COLORS.forest;
-                    let textColor = COLORS.textPrimary;
+            <Text style={[styles.inputLabel, fonts.sansBold]}>Deskripsi</Text>
+            <TextInput
+              style={[styles.noteTextInput, fonts.sansRegular]}
+              value={kurikulumModal.deskripsi}
+              onChangeText={(text) =>
+                setKurikulumModal((prev) => ({ ...prev, deskripsi: text }))
+              }
+              placeholder="Kegiatan belajar & media yang digunakan..."
+              placeholderTextColor={COLORS.textMuted}
+              multiline
+              textAlignVertical="top"
+            />
 
-                    if (isAnswered) {
-                      if (isRight) {
-                        optBg = COLORS.sage;
-                        optBorder = COLORS.forest;
-                      } else if (isChosen) {
-                        optBg = COLORS.dangerBg;
-                        optBorder = COLORS.dangerText;
-                        letterBg = COLORS.dangerText;
-                        textColor = COLORS.dangerText;
-                      }
-                    }
+            {kurikulumModal.error ? (
+              <Text style={[styles.errorText, fonts.sansBold, { marginTop: 8 }]}>
+                {kurikulumModal.error}
+              </Text>
+            ) : null}
 
-                    return (
-                      <TouchableOpacity
-                        key={`${currentQuestion.id}-${idx}`}
-                        style={[
-                          styles.quizOptionBtn,
-                          { backgroundColor: optBg, borderColor: optBorder },
-                        ]}
-                        activeOpacity={isAnswered ? 1 : 0.8}
-                        disabled={isAnswered}
-                        onPress={() => handleSelectQuizAnswer(idx)}
-                      >
-                        <View
-                          style={[
-                            styles.quizOptionLetter,
-                            { backgroundColor: letterBg },
-                          ]}
-                        >
-                          <Text style={[styles.quizOptionLetterText, fonts.sansBold]}>
-                            {['A', 'B', 'C', 'D'][idx]}
-                          </Text>
-                        </View>
-                        <Text
-                          style={[
-                            styles.quizOptionLabel,
-                            fonts.sansSemi,
-                            { color: textColor },
-                          ]}
-                        >
-                          {opt}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
+            <TouchableOpacity
+              style={[styles.modalPrimaryBtn, { marginTop: 14 }]}
+              activeOpacity={0.82}
+              disabled={mutating}
+              onPress={handleSubmitKurikulum}
+            >
+              {mutating ? (
+                <ActivityIndicator size="small" color={COLORS.ivory} />
+              ) : (
+                <Text style={[styles.modalPrimaryBtnText, fonts.sansBold]}>
+                  Simpan ke Google Sheets
+                </Text>
+              )}
+            </TouchableOpacity>
 
-                  {selectedQuizChoice !== undefined && (
-                    <View style={styles.quizFeedbackCard}>
-                      <Text style={[styles.quizFeedbackHeading, fonts.sansBold]}>
-                        {selectedQuizChoice === currentQuestion.jawabanBenar
-                          ? 'MasyaAllah, Benar! +1 Bintang'
-                          : 'Hampir tepat!'}
-                      </Text>
-                      <Text style={[styles.quizFeedbackBody, fonts.sansRegular]}>
-                        {currentQuestion.penjelasan}
-                      </Text>
-                      <TouchableOpacity
-                        style={styles.quizPrimaryBtn}
-                        activeOpacity={0.82}
-                        onPress={handleNextQuizStep}
-                      >
-                        <Text style={[styles.quizPrimaryBtnText, fonts.sansBold]}>
-                          {safeQuizIndex < activeQuizQuestions.length - 1
-                            ? 'Soal Berikutnya'
-                            : 'Lihat Sertifikat Apresiasi'}
-                        </Text>
-                        <Ionicons
-                          name="arrow-forward"
-                          size={18}
-                          color={COLORS.ivory}
-                        />
-                      </TouchableOpacity>
-                    </View>
-                  )}
-                </PaperCard>
-              </View>
-            )}
-          </View>
-        )}
-      </View>
-    );
-  };
-
-  /* Floating Bottom Bar */
-  const renderFloatingBottomBar = () => {
-    const allTabs = [
-      { key: 'beranda', label: 'Beranda', icon: 'home-outline', activeIcon: 'home' },
-      {
-        key: 'kurikulum',
-        label: 'Kurikulum',
-        icon: 'layers-outline',
-        activeIcon: 'layers',
-      },
-      {
-        key: 'progres',
-        label: 'Progres',
-        icon: 'calendar-outline',
-        activeIcon: 'calendar',
-      },
-      {
-        key: 'saran',
-        label: 'Saran',
-        icon: 'chatbubble-ellipses-outline',
-        activeIcon: 'chatbubble-ellipses',
-      },
-      {
-        key: 'play',
-        label: 'Play',
-        icon: 'sparkles-outline',
-        activeIcon: 'sparkles',
-      },
-    ];
-    const tabs = allTabs.filter(
-      (tab) => !(isWaliSekolah && tab.key === 'kurikulum')
-    );
-
-    return (
-      <View style={styles.floatingDockOuter} pointerEvents="box-none">
-        <View style={styles.floatingPillWrap}>
-          <View style={styles.floatingPillBackLayer} />
-          <View style={styles.floatingPill}>
-            {tabs.map((tab) => {
-              const active = !showTentang && activeTab === tab.key;
-              return (
-                <TouchableOpacity
-                  key={tab.key}
-                  style={[
-                    styles.floatingTabItem,
-                    active && styles.floatingTabItemActive,
-                  ]}
-                  activeOpacity={0.82}
-                  onPress={() => navigateTab(tab.key)}
-                >
-                  <Ionicons
-                    name={active ? tab.activeIcon : tab.icon}
-                    size={19}
-                    color={active ? COLORS.moss : COLORS.cream}
-                  />
-                  <Text
-                    style={[
-                      styles.floatingTabLabel,
-                      fonts.sansBold,
-                      active && styles.floatingTabLabelActive,
-                    ]}
-                  >
-                    {tab.label}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+            <TouchableOpacity
+              style={styles.modalSecondaryBtn}
+              activeOpacity={0.82}
+              disabled={mutating}
+              onPress={() =>
+                setKurikulumModal((prev) => ({ ...prev, visible: false }))
+              }
+            >
+              <Text style={[styles.modalSecondaryBtnText, fonts.sansBold]}>
+                Batal
+              </Text>
+            </TouchableOpacity>
+          </ScrollView>
         </View>
       </View>
-    );
-  };
+    </Modal>
 
-  return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="light" />
-      <KeyboardAvoidingView
-        style={styles.flexOne}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <View style={styles.screenShell}>
-          {renderTopBanner()}
-
+    {/* Modal Tambah / Edit Progres (Admin) */}
+    <Modal
+      visible={progresModal.visible}
+      transparent
+      animationType="fade"
+      onRequestClose={() =>
+        setProgresModal((prev) => ({ ...prev, visible: false }))
+      }
+    >
+      <View style={styles.modalOverlay}>
+        <View style={styles.modalCard}>
           <ScrollView
-            ref={scrollViewRef}
-            style={styles.scrollArea}
-            contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
-            refreshControl={
-              <RefreshControl
-                refreshing={syncingData}
-                onRefresh={refreshLiveData}
-                colors={[COLORS.forest]}
-                tintColor={COLORS.forest}
-              />
-            }
           >
-            <View style={styles.responsiveColumn}>
-              {renderSyncBanner()}
-              {showTentang ? (
-                renderTentangPage()
-              ) : (
-                <>
-                  {activeTab === 'beranda' && renderBerandaTab()}
-                  {activeTab === 'kurikulum' && renderKurikulumTab()}
-                  {activeTab === 'progres' && renderProgresTab()}
-                  {activeTab === 'saran' && renderSaranTab()}
-                  {activeTab === 'play' && renderSaktahPlayTab()}
-                </>
-              )}
-            </View>
-          </ScrollView>
+            <Text style={[styles.modalTitle, fonts.loraBold]}>
+              {progresModal.mode === 'edit'
+                ? 'Edit Catatan Progres'
+                : 'Catat Progres Murid'}
+            </Text>
+            <Text style={[styles.modalSub, fonts.sansRegular]}>
+              Data akan tersimpan ke tab Progres Google Sheets.
+            </Text>
 
-          {renderFloatingBottomBar()}
-        </View>
-      </KeyboardAvoidingView>
+            <Text style={[styles.inputLabel, fonts.sansBold]}>
+              Tanggal Pertemuan *
+            </Text>
+            <TextInput
+              style={[styles.textInput, fonts.sansRegular]}
+              value={progresModal.tanggal}
+              onChangeText={(text) =>
+                setProgresModal((prev) => ({
+                  ...prev,
+                  tanggal: text,
+                  error: '',
+                }))
+              }
+              placeholder="DD/MM/YYYY (contoh: 13/12/2026)"
+              placeholderTextColor={COLORS.textMuted}
+            />
 
-      {/* Modal Tambah / Edit Kurikulum (Admin) */}
-      <Modal
-        visible={kurikulumModal.visible}
-        transparent
-        animationType="fade"
-        onRequestClose={() =>
-          setKurikulumModal((prev) => ({ ...prev, visible: false }))
-        }
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <ScrollView
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-            >
-              <Text style={[styles.modalTitle, fonts.loraBold]}>
-                {kurikulumModal.mode === 'edit'
-                  ? 'Edit Materi Kurikulum'
-                  : 'Tambah Materi Kurikulum'}
-              </Text>
-              <Text style={[styles.modalSub, fonts.sansRegular]}>
-                Perubahan langsung disimpan ke tab Kurikulum di Google Sheets.
-              </Text>
+            <Text style={[styles.inputLabel, fonts.sansBold]}>
+              Pilih Murid (dari tab Akun) *
+            </Text>
+            {(() => {
+              const choices = [...waliStudentChoices];
+              if (
+                progresModal.namaAnak &&
+                !choices.some(
+                  (c) =>
+                    c.namaAnak.trim().toLowerCase() ===
+                    progresModal.namaAnak.trim().toLowerCase()
+                )
+              ) {
+                choices.unshift({
+                  namaAnak: progresModal.namaAnak,
+                  jenjangKelas: 'Data Tersimpan',
+                });
+              }
 
-              <Text style={[styles.inputLabel, fonts.sansBold]}>Bulan *</Text>
-              <TextInput
-                style={[styles.textInput, fonts.sansRegular]}
-                value={kurikulumModal.bulan}
-                onChangeText={(text) =>
-                  setKurikulumModal((prev) => ({
-                    ...prev,
-                    bulan: text,
-                    error: '',
-                  }))
-                }
-                placeholder="Contoh: Bulan 1 atau November 2026"
-                placeholderTextColor={COLORS.textMuted}
-              />
-
-              <Text style={[styles.inputLabel, fonts.sansBold]}>Minggu</Text>
-              <View style={styles.chipWrap}>
-                {MINGGU_OPTIONS.map((mg) => {
-                  const selected = kurikulumModal.minggu === mg;
-                  return (
-                    <TouchableOpacity
-                      key={mg}
-                      style={[
-                        styles.choiceChip,
-                        selected && styles.choiceChipActive,
-                      ]}
-                      activeOpacity={0.8}
-                      onPress={() =>
-                        setKurikulumModal((prev) => ({ ...prev, minggu: mg }))
-                      }
-                    >
-                      <Text
-                        style={[
-                          styles.choiceChipText,
-                          fonts.sansBold,
-                          selected && styles.choiceChipTextActive,
-                        ]}
-                      >
-                        {mg}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-
-              <Text style={[styles.inputLabel, fonts.sansBold]}>Jenjang</Text>
-              <View style={styles.chipWrap}>
-                {JENJANG_KURIKULUM_OPTIONS.map((jjg) => {
-                  const selected = kurikulumModal.jenjang === jjg;
-                  return (
-                    <TouchableOpacity
-                      key={jjg}
-                      style={[
-                        styles.choiceChip,
-                        selected && styles.choiceChipActive,
-                      ]}
-                      activeOpacity={0.8}
-                      onPress={() =>
-                        setKurikulumModal((prev) => ({ ...prev, jenjang: jjg }))
-                      }
-                    >
-                      <Text
-                        style={[
-                          styles.choiceChipText,
-                          fonts.sansBold,
-                          selected && styles.choiceChipTextActive,
-                        ]}
-                      >
-                        {jjg}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-
-              <Text style={[styles.inputLabel, fonts.sansBold]}>
-                Judul Materi *
-              </Text>
-              <TextInput
-                style={[styles.textInput, fonts.sansRegular]}
-                value={kurikulumModal.judul}
-                onChangeText={(text) =>
-                  setKurikulumModal((prev) => ({
-                    ...prev,
-                    judul: text,
-                    error: '',
-                  }))
-                }
-                placeholder="Contoh: Huruf Vokal & Doa Belajar"
-                placeholderTextColor={COLORS.textMuted}
-              />
-
-              <Text style={[styles.inputLabel, fonts.sansBold]}>Deskripsi</Text>
-              <TextInput
-                style={[styles.noteTextInput, fonts.sansRegular]}
-                value={kurikulumModal.deskripsi}
-                onChangeText={(text) =>
-                  setKurikulumModal((prev) => ({ ...prev, deskripsi: text }))
-                }
-                placeholder="Kegiatan belajar & media yang digunakan..."
-                placeholderTextColor={COLORS.textMuted}
-                multiline
-                textAlignVertical="top"
-              />
-
-              {kurikulumModal.error ? (
-                <Text style={[styles.errorText, fonts.sansBold, { marginTop: 8 }]}>
-                  {kurikulumModal.error}
-                </Text>
-              ) : null}
-
-              <TouchableOpacity
-                style={[styles.modalPrimaryBtn, { marginTop: 14 }]}
-                activeOpacity={0.82}
-                disabled={mutating}
-                onPress={handleSubmitKurikulum}
-              >
-                {mutating ? (
-                  <ActivityIndicator size="small" color={COLORS.ivory} />
-                ) : (
-                  <Text style={[styles.modalPrimaryBtnText, fonts.sansBold]}>
-                    Simpan ke Google Sheets
-                  </Text>
-                )}
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.modalSecondaryBtn}
-                activeOpacity={0.82}
-                disabled={mutating}
-                onPress={() =>
-                  setKurikulumModal((prev) => ({ ...prev, visible: false }))
-                }
-              >
-                <Text style={[styles.modalSecondaryBtnText, fonts.sansBold]}>
-                  Batal
-                </Text>
-              </TouchableOpacity>
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
-
-      {/* Modal Tambah / Edit Progres (Admin) */}
-      <Modal
-        visible={progresModal.visible}
-        transparent
-        animationType="fade"
-        onRequestClose={() =>
-          setProgresModal((prev) => ({ ...prev, visible: false }))
-        }
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <ScrollView
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-            >
-              <Text style={[styles.modalTitle, fonts.loraBold]}>
-                {progresModal.mode === 'edit'
-                  ? 'Edit Catatan Progres'
-                  : 'Catat Progres Murid'}
-              </Text>
-              <Text style={[styles.modalSub, fonts.sansRegular]}>
-                Data akan tersimpan ke tab Progres Google Sheets.
-              </Text>
-
-              <Text style={[styles.inputLabel, fonts.sansBold]}>
-                Tanggal Pertemuan *
-              </Text>
-              <TextInput
-                style={[styles.textInput, fonts.sansRegular]}
-                value={progresModal.tanggal}
-                onChangeText={(text) =>
-                  setProgresModal((prev) => ({
-                    ...prev,
-                    tanggal: text,
-                    error: '',
-                  }))
-                }
-                placeholder="DD/MM/YYYY (contoh: 13/12/2026)"
-                placeholderTextColor={COLORS.textMuted}
-              />
-
-              <Text style={[styles.inputLabel, fonts.sansBold]}>
-                Pilih Murid (dari tab Akun) *
-              </Text>
-              {(() => {
-                const choices = [...waliStudentChoices];
-                if (
-                  progresModal.namaAnak &&
-                  !choices.some(
-                    (c) =>
-                      c.namaAnak.trim().toLowerCase() ===
-                      progresModal.namaAnak.trim().toLowerCase()
-                  )
-                ) {
-                  choices.unshift({
-                    namaAnak: progresModal.namaAnak,
-                    jenjangKelas: 'Data Tersimpan',
-                  });
-                }
-
-                if (choices.length === 0) {
-                  return (
-                    <View style={styles.emptyStudentBox}>
-                      <Text style={[styles.emptyStudentText, fonts.sansRegular]}>
-                        Belum ada data murid dengan Peran “wali” di tab Akun
-                        Google Sheets.
-                      </Text>
-                    </View>
-                  );
-                }
-
+              if (choices.length === 0) {
                 return (
-                  <View style={styles.studentPickerList}>
-                    {choices.map((opt) => {
-                      const selected =
-                        progresModal.namaAnak.trim().toLowerCase() ===
-                        opt.namaAnak.trim().toLowerCase();
-                      return (
-                        <TouchableOpacity
-                          key={opt.namaAnak}
-                          style={[
-                            styles.studentPickerCard,
-                            selected && styles.studentPickerCardActive,
-                          ]}
-                          activeOpacity={0.8}
-                          onPress={() =>
-                            setProgresModal((prev) => ({
-                              ...prev,
-                              namaAnak: opt.namaAnak,
-                              error: '',
-                            }))
-                          }
-                        >
-                          <Ionicons
-                            name={
-                              selected ? 'checkmark-circle' : 'ellipse-outline'
-                            }
-                            size={19}
-                            color={selected ? COLORS.ivory : COLORS.forest}
-                          />
-                          <Text
-                            style={[
-                              styles.studentPickerName,
-                              fonts.sansBold,
-                              selected && styles.studentPickerNameActive,
-                            ]}
-                          >
-                            {opt.namaAnak}
-                          </Text>
-                          {opt.jenjangKelas ? (
-                            <View
-                              style={[
-                                styles.studentPickerJenjang,
-                                selected && styles.studentPickerJenjangActive,
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  styles.studentPickerJenjangText,
-                                  fonts.sansBold,
-                                  selected &&
-                                    styles.studentPickerJenjangTextActive,
-                                ]}
-                              >
-                                {opt.jenjangKelas}
-                              </Text>
-                            </View>
-                          ) : null}
-                        </TouchableOpacity>
-                      );
-                    })}
+                  <View style={styles.emptyStudentBox}>
+                    <Text style={[styles.emptyStudentText, fonts.sansRegular]}>
+                      Belum ada data murid dengan Peran “wali” di tab Akun
+                      Google Sheets.
+                    </Text>
                   </View>
                 );
-              })()}
+              }
 
-              <Text style={[styles.inputLabel, fonts.sansBold]}>
-                Status Hadir
-              </Text>
-              <View style={styles.chipWrap}>
-                {STATUS_HADIR_OPTIONS.map((st) => {
-                  const selected = progresModal.statusHadir === st;
-                  return (
-                    <TouchableOpacity
-                      key={st}
+              return (
+                <View style={styles.studentPickerList}>
+                  {choices.map((opt) => {
+                    const selected =
+                      progresModal.namaAnak.trim().toLowerCase() ===
+                      opt.namaAnak.trim().toLowerCase();
+                    return (
+                      <TouchableOpacity
+                        key={opt.namaAnak}
+                        style={[
+                          styles.studentPickerCard,
+                          selected && styles.studentPickerCardActive,
+                        ]}
+                        activeOpacity={0.8}
+                        onPress={() =>
+                          setProgresModal((prev) => ({
+                            ...prev,
+                            namaAnak: opt.namaAnak,
+                            error: '',
+                          }))
+                        }
+                      >
+                        
+                        <Text
+                          style={[
+                            styles.studentPickerName,
+                            fonts.sansBold,
+                            selected && styles.studentPickerNameActive,
+                          ]}
+                        >
+                          {opt.namaAnak}
+                        </Text>
+                        {opt.jenjangKelas ? (
+                          <View
+                            style={[
+                              styles.studentPickerJenjang,
+                              selected && styles.studentPickerJenjangActive,
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                styles.studentPickerJenjangText,
+                                fonts.sansBold,
+                                selected &&
+                                styles.studentPickerJenjangTextActive,
+                              ]}
+                            >
+                              {opt.jenjangKelas}
+                            </Text>
+                          </View>
+                        ) : null}
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              );
+            })()}
+
+            <Text style={[styles.inputLabel, fonts.sansBold]}>
+              Status Hadir
+            </Text>
+            <View style={styles.chipWrap}>
+              {STATUS_HADIR_OPTIONS.map((st) => {
+                const selected = progresModal.statusHadir === st;
+                return (
+                  <TouchableOpacity
+                    key={st}
+                    style={[
+                      styles.choiceChip,
+                      selected && styles.choiceChipActive,
+                    ]}
+                    activeOpacity={0.8}
+                    onPress={() =>
+                      setProgresModal((prev) => ({ ...prev, statusHadir: st }))
+                    }
+                  >
+                    <Text
                       style={[
-                        styles.choiceChip,
-                        selected && styles.choiceChipActive,
+                        styles.choiceChipText,
+                        fonts.sansBold,
+                        selected && styles.choiceChipTextActive,
                       ]}
-                      activeOpacity={0.8}
-                      onPress={() =>
-                        setProgresModal((prev) => ({ ...prev, statusHadir: st }))
-                      }
                     >
-                      <Text
-                        style={[
-                          styles.choiceChipText,
-                          fonts.sansBold,
-                          selected && styles.choiceChipTextActive,
-                        ]}
-                      >
-                        {st}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
+                      {st}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
 
-              <Text style={[styles.inputLabel, fonts.sansBold]}>Pengajar</Text>
-              <View style={styles.chipWrap}>
-                {PENGAJAR_OPTIONS.map((pg) => {
-                  const selected = progresModal.pengajar === pg;
-                  return (
-                    <TouchableOpacity
-                      key={pg}
+            <Text style={[styles.inputLabel, fonts.sansBold]}>Pengajar</Text>
+            <View style={styles.chipWrap}>
+              {PENGAJAR_OPTIONS.map((pg) => {
+                const selected = progresModal.pengajar === pg;
+                return (
+                  <TouchableOpacity
+                    key={pg}
+                    style={[
+                      styles.choiceChip,
+                      selected && styles.choiceChipActive,
+                    ]}
+                    activeOpacity={0.8}
+                    onPress={() =>
+                      setProgresModal((prev) => ({ ...prev, pengajar: pg }))
+                    }
+                  >
+                    <Text
                       style={[
-                        styles.choiceChip,
-                        selected && styles.choiceChipActive,
+                        styles.choiceChipText,
+                        fonts.sansSemi,
+                        selected && styles.choiceChipTextActive,
                       ]}
-                      activeOpacity={0.8}
-                      onPress={() =>
-                        setProgresModal((prev) => ({ ...prev, pengajar: pg }))
-                      }
                     >
-                      <Text
-                        style={[
-                          styles.choiceChipText,
-                          fonts.sansSemi,
-                          selected && styles.choiceChipTextActive,
-                        ]}
-                      >
-                        {pg}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-              <TextInput
-                style={[styles.textInput, fonts.sansRegular]}
-                value={progresModal.pengajar}
-                onChangeText={(text) =>
-                  setProgresModal((prev) => ({ ...prev, pengajar: text }))
-                }
-                placeholder="Nama pengajar"
-                placeholderTextColor={COLORS.textMuted}
-              />
+                      {pg}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <TextInput
+              style={[styles.textInput, fonts.sansRegular]}
+              value={progresModal.pengajar}
+              onChangeText={(text) =>
+                setProgresModal((prev) => ({ ...prev, pengajar: text }))
+              }
+              placeholder="Nama pengajar"
+              placeholderTextColor={COLORS.textMuted}
+            />
 
-              <Text style={[styles.inputLabel, fonts.sansBold]}>
-                Catatan Perkembangan
-              </Text>
-              <View style={styles.tagRow}>
-                {CAPAIAN_TAGS.map((tag) => {
-                  const active = progresModal.catatan.includes(tag);
-                  return (
-                    <TouchableOpacity
-                      key={tag}
-                      style={[styles.tagChip, active && styles.tagChipActive]}
-                      activeOpacity={0.78}
-                      onPress={() => toggleProgresTag(tag)}
+            <Text style={[styles.inputLabel, fonts.sansBold]}>
+              Catatan Perkembangan
+            </Text>
+            <View style={styles.tagRow}>
+              {CAPAIAN_TAGS.map((tag) => {
+                const active = progresModal.catatan.includes(tag);
+                return (
+                  <TouchableOpacity
+                    key={tag}
+                    style={[styles.tagChip, active && styles.tagChipActive]}
+                    activeOpacity={0.78}
+                    onPress={() => toggleProgresTag(tag)}
+                  >
+                    <Text
+                      style={[
+                        styles.tagChipText,
+                        fonts.sansSemi,
+                        active && styles.tagChipTextActive,
+                      ]}
                     >
-                      <Text
-                        style={[
-                          styles.tagChipText,
-                          fonts.sansSemi,
-                          active && styles.tagChipTextActive,
-                        ]}
-                      >
-                        {tag}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-              <TextInput
-                style={[styles.noteTextInput, fonts.sansRegular]}
-                value={progresModal.catatan}
-                onChangeText={(text) =>
-                  setProgresModal((prev) => ({ ...prev, catatan: text }))
-                }
-                placeholder="Tulis catatan capaian belajar murid..."
-                placeholderTextColor={COLORS.textMuted}
-                multiline
-                textAlignVertical="top"
-              />
+                      {tag}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <TextInput
+              style={[styles.noteTextInput, fonts.sansRegular]}
+              value={progresModal.catatan}
+              onChangeText={(text) =>
+                setProgresModal((prev) => ({ ...prev, catatan: text }))
+              }
+              placeholder="Tulis catatan capaian belajar murid..."
+              placeholderTextColor={COLORS.textMuted}
+              multiline
+              textAlignVertical="top"
+            />
 
-              <TouchableOpacity
+            <TouchableOpacity
+              style={[
+                styles.laporanToggleRow,
+                progresModal.isLaporanBulanan &&
+                styles.laporanToggleRowActive,
+              ]}
+              activeOpacity={0.8}
+              onPress={() => {
+                setProgresModal((prev) => {
+                  const nextVal = !prev.isLaporanBulanan;
+                  return {
+                    ...prev,
+                    isLaporanBulanan: nextVal,
+                    pickerError: '',
+                    ...(nextVal
+                      ? {}
+                      : {
+                        fotoUri: '',
+                        fotoBase64: '',
+                        fotoName: '',
+                        fotoMimeType: '',
+                      }),
+                  };
+                });
+                setShowPhotoSourceChoices(false);
+              }}
+            >
+              <View
                 style={[
-                  styles.laporanToggleRow,
+                  styles.laporanCheckbox,
                   progresModal.isLaporanBulanan &&
-                    styles.laporanToggleRowActive,
+                  styles.laporanCheckboxChecked,
                 ]}
-                activeOpacity={0.8}
-                onPress={() => {
-                  setProgresModal((prev) => {
-                    const nextVal = !prev.isLaporanBulanan;
-                    return {
-                      ...prev,
-                      isLaporanBulanan: nextVal,
-                      pickerError: '',
-                      ...(nextVal
-                        ? {}
-                        : {
+              >
+                {progresModal.isLaporanBulanan && (
+                  
+                )}
+              </View>
+              <View style={styles.flexOne}>
+                <Text style={[styles.laporanToggleTitle, fonts.sansBold]}>
+                  Laporan Bulanan (Sertakan 1 Bukti Foto)
+                </Text>
+                <Text style={[styles.laporanToggleDesc, fonts.sansRegular]}>
+                  Centang khusus 1 bulan sekali bila ingin melampirkan foto
+                  kegiatan belajar anak.
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            {progresModal.isLaporanBulanan && (
+              <View style={styles.laporanUploadBox}>
+                <TouchableOpacity
+                  style={styles.photoPickerMainBtn}
+                  activeOpacity={0.82}
+                  onPress={() =>
+                    setShowPhotoSourceChoices((prev) => !prev)
+                  }
+                >
+                  
+                  <Text style={[styles.photoPickerMainText, fonts.sansBold]}>
+                    Pilih Foto dari Galeri / Kamera
+                  </Text>
+                </TouchableOpacity>
+
+                {(showPhotoSourceChoices || !progresModal.fotoUri) && (
+                  <View style={styles.photoSourceDualRow}>
+                    <TouchableOpacity
+                      style={styles.photoSourceBtn}
+                      activeOpacity={0.8}
+                      onPress={() => handlePickLaporanPhoto('gallery')}
+                    >
+                      
+                      <Text style={[styles.photoSourceBtnText, fonts.sansBold]}>
+                        Galeri Foto
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={styles.photoSourceBtn}
+                      activeOpacity={0.8}
+                      onPress={() => handlePickLaporanPhoto('camera')}
+                    >
+                      
+                      <Text style={[styles.photoSourceBtnText, fonts.sansBold]}>
+                        Ambil Kamera
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
+
+                {progresModal.pickerError ? (
+                  <Text
+                    style={[
+                      styles.errorText,
+                      fonts.sansBold,
+                      { marginTop: 8 },
+                    ]}
+                  >
+                    {progresModal.pickerError}
+                  </Text>
+                ) : null}
+
+                {Boolean(progresModal.fotoUri) && (
+                  <View style={styles.progresPreviewWrap}>
+                    <Image
+                      source={{ uri: progresModal.fotoUri }}
+                      style={styles.progresFotoPreview}
+                      resizeMode="cover"
+                    />
+                    <View style={styles.progresPreviewFooter}>
+                      <Text
+                        style={[styles.progresPreviewName, fonts.sansSemi]}
+                        numberOfLines={1}
+                      >
+                        {progresModal.fotoName || 'Bukti Foto Laporan Bulanan'}
+                      </Text>
+                      <TouchableOpacity
+                        style={styles.photoClearBtn}
+                        activeOpacity={0.8}
+                        onPress={() =>
+                          setProgresModal((prev) => ({
+                            ...prev,
                             fotoUri: '',
                             fotoBase64: '',
                             fotoName: '',
                             fotoMimeType: '',
-                          }),
-                    };
-                  });
-                  setShowPhotoSourceChoices(false);
-                }}
-              >
-                <View
-                  style={[
-                    styles.laporanCheckbox,
-                    progresModal.isLaporanBulanan &&
-                      styles.laporanCheckboxChecked,
-                  ]}
-                >
-                  {progresModal.isLaporanBulanan && (
-                    <Feather name="check" size={14} color={COLORS.ivory} />
-                  )}
-                </View>
-                <View style={styles.flexOne}>
-                  <Text style={[styles.laporanToggleTitle, fonts.sansBold]}>
-                    Laporan Bulanan (Sertakan 1 Bukti Foto)
-                  </Text>
-                  <Text style={[styles.laporanToggleDesc, fonts.sansRegular]}>
-                    Centang khusus 1 bulan sekali bila ingin melampirkan foto
-                    kegiatan belajar anak.
-                  </Text>
-                </View>
-              </TouchableOpacity>
-
-              {progresModal.isLaporanBulanan && (
-                <View style={styles.laporanUploadBox}>
-                  <TouchableOpacity
-                    style={styles.photoPickerMainBtn}
-                    activeOpacity={0.82}
-                    onPress={() =>
-                      setShowPhotoSourceChoices((prev) => !prev)
-                    }
-                  >
-                    <Ionicons
-                      name="images-outline"
-                      size={18}
-                      color={COLORS.ivory}
-                    />
-                    <Text style={[styles.photoPickerMainText, fonts.sansBold]}>
-                      Pilih Foto dari Galeri / Kamera
-                    </Text>
-                  </TouchableOpacity>
-
-                  {(showPhotoSourceChoices || !progresModal.fotoUri) && (
-                    <View style={styles.photoSourceDualRow}>
-                      <TouchableOpacity
-                        style={styles.photoSourceBtn}
-                        activeOpacity={0.8}
-                        onPress={() => handlePickLaporanPhoto('gallery')}
+                          }))
+                        }
                       >
-                        <Ionicons
-                          name="image-outline"
-                          size={16}
-                          color={COLORS.forest}
-                        />
-                        <Text style={[styles.photoSourceBtnText, fonts.sansBold]}>
-                          Galeri Foto
-                        </Text>
-                      </TouchableOpacity>
-
-                      <TouchableOpacity
-                        style={styles.photoSourceBtn}
-                        activeOpacity={0.8}
-                        onPress={() => handlePickLaporanPhoto('camera')}
-                      >
-                        <Ionicons
-                          name="camera-outline"
-                          size={16}
-                          color={COLORS.forest}
-                        />
-                        <Text style={[styles.photoSourceBtnText, fonts.sansBold]}>
-                          Ambil Kamera
-                        </Text>
-                      </TouchableOpacity>
-                    </View>
-                  )}
-
-                  {progresModal.pickerError ? (
-                    <Text
-                      style={[
-                        styles.errorText,
-                        fonts.sansBold,
-                        { marginTop: 8 },
-                      ]}
-                    >
-                      {progresModal.pickerError}
-                    </Text>
-                  ) : null}
-
-                  {Boolean(progresModal.fotoUri) && (
-                    <View style={styles.progresPreviewWrap}>
-                      <Image
-                        source={{ uri: progresModal.fotoUri }}
-                        style={styles.progresFotoPreview}
-                        resizeMode="cover"
-                      />
-                      <View style={styles.progresPreviewFooter}>
+                        
                         <Text
-                          style={[styles.progresPreviewName, fonts.sansSemi]}
-                          numberOfLines={1}
+                          style={[styles.photoClearBtnText, fonts.sansBold]}
                         >
-                          {progresModal.fotoName || 'Bukti Foto Laporan Bulanan'}
+                          Hapus
                         </Text>
-                        <TouchableOpacity
-                          style={styles.photoClearBtn}
-                          activeOpacity={0.8}
-                          onPress={() =>
-                            setProgresModal((prev) => ({
-                              ...prev,
-                              fotoUri: '',
-                              fotoBase64: '',
-                              fotoName: '',
-                              fotoMimeType: '',
-                            }))
-                          }
-                        >
-                          <Ionicons
-                            name="trash-outline"
-                            size={14}
-                            color={COLORS.dangerText}
-                          />
-                          <Text
-                            style={[styles.photoClearBtnText, fonts.sansBold]}
-                          >
-                            Hapus
-                          </Text>
-                        </TouchableOpacity>
-                      </View>
+                      </TouchableOpacity>
                     </View>
-                  )}
-                </View>
-              )}
-
-              {progresModal.error ? (
-                <Text style={[styles.errorText, fonts.sansBold, { marginTop: 8 }]}>
-                  {progresModal.error}
-                </Text>
-              ) : null}
-
-              <TouchableOpacity
-                style={[styles.modalPrimaryBtn, { marginTop: 14 }]}
-                activeOpacity={0.82}
-                disabled={mutating}
-                onPress={handleSubmitProgres}
-              >
-                {mutating ? (
-                  <ActivityIndicator size="small" color={COLORS.ivory} />
-                ) : (
-                  <Text style={[styles.modalPrimaryBtnText, fonts.sansBold]}>
-                    Simpan ke Google Sheets
-                  </Text>
+                  </View>
                 )}
-              </TouchableOpacity>
+              </View>
+            )}
 
-              <TouchableOpacity
-                style={styles.modalSecondaryBtn}
-                activeOpacity={0.82}
-                disabled={mutating}
-                onPress={() =>
-                  setProgresModal((prev) => ({ ...prev, visible: false }))
-                }
-              >
-                <Text style={[styles.modalSecondaryBtnText, fonts.sansBold]}>
-                  Batal
-                </Text>
-              </TouchableOpacity>
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
-
-      {/* Modal Konfirmasi Hapus (Admin) */}
-      <Modal
-        visible={deleteConfirmModal.visible}
-        transparent
-        animationType="fade"
-        onRequestClose={() =>
-          setDeleteConfirmModal({
-            visible: false,
-            sheet: '',
-            id: '',
-            label: '',
-          })
-        }
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={[styles.modalTitle, fonts.loraBold]}>
-              Hapus Data {deleteConfirmModal.sheet}?
-            </Text>
-            <Text style={[styles.modalBody, fonts.sansRegular]}>
-              Apakah Anda yakin ingin menghapus “{deleteConfirmModal.label}” dari
-              Google Sheets?
-            </Text>
+            {progresModal.error ? (
+              <Text style={[styles.errorText, fonts.sansBold, { marginTop: 8 }]}>
+                {progresModal.error}
+              </Text>
+            ) : null}
 
             <TouchableOpacity
-              style={styles.modalDangerBtn}
+              style={[styles.modalPrimaryBtn, { marginTop: 14 }]}
               activeOpacity={0.82}
               disabled={mutating}
-              onPress={handleConfirmDelete}
+              onPress={handleSubmitProgres}
             >
               {mutating ? (
-                <ActivityIndicator size="small" color={COLORS.white} />
+                <ActivityIndicator size="small" color={COLORS.ivory} />
               ) : (
-                <Text style={[styles.modalDangerBtnText, fonts.sansBold]}>
-                  Ya, Hapus Data
+                <Text style={[styles.modalPrimaryBtnText, fonts.sansBold]}>
+                  Simpan ke Google Sheets
                 </Text>
               )}
             </TouchableOpacity>
@@ -4882,95 +4664,151 @@ export default function App() {
               activeOpacity={0.82}
               disabled={mutating}
               onPress={() =>
-                setDeleteConfirmModal({
-                  visible: false,
-                  sheet: '',
-                  id: '',
-                  label: '',
-                })
+                setProgresModal((prev) => ({ ...prev, visible: false }))
               }
             >
               <Text style={[styles.modalSecondaryBtnText, fonts.sansBold]}>
                 Batal
               </Text>
             </TouchableOpacity>
-          </View>
+          </ScrollView>
         </View>
-      </Modal>
+      </View>
+    </Modal>
 
-      {/* Modal Konfirmasi Keluar (Logout) */}
-      <Modal
-        visible={logoutModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setLogoutModalVisible(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={[styles.modalTitle, fonts.loraBold]}>
-              Keluar dari Akun?
-            </Text>
-            <Text style={[styles.modalBody, fonts.sansRegular]}>
-              Sesi atas nama “{currentUser.Nama_User || currentUser.Kode_Masuk}”
-              akan dihapus dari perangkat ini.
-            </Text>
+    {/* Modal Konfirmasi Hapus (Admin) */}
+    <Modal
+      visible={deleteConfirmModal.visible}
+      transparent
+      animationType="fade"
+      onRequestClose={() =>
+        setDeleteConfirmModal({
+          visible: false,
+          sheet: '',
+          id: '',
+          label: '',
+        })
+      }
+    >
+      <View style={styles.modalOverlay}>
+        <View style={styles.modalCard}>
+          <Text style={[styles.modalTitle, fonts.loraBold]}>
+            Hapus Data {deleteConfirmModal.sheet}?
+          </Text>
+          <Text style={[styles.modalBody, fonts.sansRegular]}>
+            Apakah Anda yakin ingin menghapus “{deleteConfirmModal.label}” dari
+            Google Sheets?
+          </Text>
 
-            <TouchableOpacity
-              style={styles.modalDangerBtn}
-              activeOpacity={0.82}
-              onPress={handleConfirmLogout}
-            >
+          <TouchableOpacity
+            style={styles.modalDangerBtn}
+            activeOpacity={0.82}
+            disabled={mutating}
+            onPress={handleConfirmDelete}
+          >
+            {mutating ? (
+              <ActivityIndicator size="small" color={COLORS.white} />
+            ) : (
               <Text style={[styles.modalDangerBtnText, fonts.sansBold]}>
-                Ya, Keluar
+                Ya, Hapus Data
               </Text>
-            </TouchableOpacity>
+            )}
+          </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.modalSecondaryBtn}
-              activeOpacity={0.82}
-              onPress={() => setLogoutModalVisible(false)}
-            >
-              <Text style={[styles.modalSecondaryBtnText, fonts.sansBold]}>
-                Batal
-              </Text>
-            </TouchableOpacity>
-          </View>
+          <TouchableOpacity
+            style={styles.modalSecondaryBtn}
+            activeOpacity={0.82}
+            disabled={mutating}
+            onPress={() =>
+              setDeleteConfirmModal({
+                visible: false,
+                sheet: '',
+                id: '',
+                label: '',
+              })
+            }
+          >
+            <Text style={[styles.modalSecondaryBtnText, fonts.sansBold]}>
+              Batal
+            </Text>
+          </TouchableOpacity>
         </View>
-      </Modal>
+      </View>
+    </Modal>
 
-      {/* Modal Informasi Umum */}
-      <Modal
-        visible={infoModal.visible}
-        transparent
-        animationType="fade"
-        onRequestClose={() =>
-          setInfoModal({ visible: false, title: '', message: '' })
-        }
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={[styles.modalTitle, fonts.loraBold]}>
-              {infoModal.title}
+    {/* Modal Konfirmasi Keluar (Logout) */}
+    <Modal
+      visible={logoutModalVisible}
+      transparent
+      animationType="fade"
+      onRequestClose={() => setLogoutModalVisible(false)}
+    >
+      <View style={styles.modalOverlay}>
+        <View style={styles.modalCard}>
+          <Text style={[styles.modalTitle, fonts.loraBold]}>
+            Keluar dari Akun?
+          </Text>
+          <Text style={[styles.modalBody, fonts.sansRegular]}>
+            Sesi atas nama “{currentUser.Nama_User || currentUser.Kode_Masuk}”
+            akan dihapus dari perangkat ini.
+          </Text>
+
+          <TouchableOpacity
+            style={styles.modalDangerBtn}
+            activeOpacity={0.82}
+            onPress={handleConfirmLogout}
+          >
+            <Text style={[styles.modalDangerBtnText, fonts.sansBold]}>
+              Ya, Keluar
             </Text>
-            <Text style={[styles.modalBody, fonts.sansRegular]}>
-              {infoModal.message}
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.modalSecondaryBtn}
+            activeOpacity={0.82}
+            onPress={() => setLogoutModalVisible(false)}
+          >
+            <Text style={[styles.modalSecondaryBtnText, fonts.sansBold]}>
+              Batal
             </Text>
-            <TouchableOpacity
-              style={styles.modalPrimaryBtn}
-              activeOpacity={0.82}
-              onPress={() =>
-                setInfoModal({ visible: false, title: '', message: '' })
-              }
-            >
-              <Text style={[styles.modalPrimaryBtnText, fonts.sansBold]}>
-                Mengerti
-              </Text>
-            </TouchableOpacity>
-          </View>
+          </TouchableOpacity>
         </View>
-      </Modal>
-    </SafeAreaView>
-  );
+      </View>
+    </Modal>
+
+    {/* Modal Informasi Umum */}
+    <Modal
+      visible={infoModal.visible}
+      transparent
+      animationType="fade"
+      onRequestClose={() =>
+        setInfoModal({ visible: false, title: '', message: '' })
+      }
+    >
+      <View style={styles.modalOverlay}>
+        <View style={styles.modalCard}>
+          <Text style={[styles.modalTitle, fonts.loraBold]}>
+            {infoModal.title}
+          </Text>
+          <Text style={[styles.modalBody, fonts.sansRegular]}>
+            {infoModal.message}
+          </Text>
+          <TouchableOpacity
+            style={styles.modalPrimaryBtn}
+            activeOpacity={0.82}
+            onPress={() =>
+              setInfoModal({ visible: false, title: '', message: '' })
+            }
+          >
+            <Text style={[styles.modalPrimaryBtnText, fonts.sansBold]}>
+              Mengerti
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </Modal>
+  </SafeAreaView>
+);
 }
 
 const styles = StyleSheet.create({
